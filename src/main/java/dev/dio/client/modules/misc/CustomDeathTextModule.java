@@ -55,13 +55,13 @@ public class CustomDeathTextModule extends Module {
          Setting<String> messageSettingSnapshot = this.messageSetting;
          String message = messageSettingSnapshot.getValue();
          String trimmedMessage = message.trim();
-         return Component.nullToEmpty(trimmedMessage);
+         return Component.nullToEmpty(dev.dio.client.render.text.LanguageTable.tr(trimmedMessage));
       } else {
          String[] messagesSnapshot = randomMessages;
          ThreadLocalRandom randomSnapshot = ThreadLocalRandom.current();
          int messageCount = randomMessages.length;
          String randomMessage = messagesSnapshot[randomSnapshot.nextInt(messageCount)];
-         return Component.literal(randomMessage);
+         return Component.literal(dev.dio.client.render.text.LanguageTable.tr(randomMessage));
       }
    }
 

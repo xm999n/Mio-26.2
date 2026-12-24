@@ -32,7 +32,7 @@ public class ModuleImportConfirmationScreen extends ClientScreen {
       Panel confirmationPanel = new Panel("Confirmation");
       ButtonComponent moduleLabel = new ButtonComponent(
          confirmationPanel,
-         "Module: " + targetModule.getName()
+         "Module: " + targetModule.getDisplayName()
       );
       ActionButtonComponent importButton = new ActionButtonComponent(
          confirmationPanel, "Import", this::importModule

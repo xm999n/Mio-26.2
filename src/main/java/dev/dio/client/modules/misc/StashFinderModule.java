@@ -276,7 +276,7 @@ public class StashFinderModule extends Module {
          Setting<Boolean> notifyOption = this.notifySetting;
          Boolean notify = notifyOption.getValue();
          if (notify) {
-            String moduleName = this.getName();
+            String moduleName = this.getDisplayName();
             MutableComponent moduleNameComponent = Component.literal(moduleName);
 
             String foundDescription = " has found " + (description) + " at: ";

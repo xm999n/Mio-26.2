@@ -22,7 +22,6 @@ public final class LegacyBranding {
         return switch (name.toLowerCase(Locale.ROOT)) {
             case "antivoid" -> "Avoid";
             case "autoupgrade" -> "AutoTemplate";
-            case "discordnotifs" -> "WebhookNotifs";
             default -> name;
         };
     }
@@ -34,7 +33,6 @@ public final class LegacyBranding {
         return switch (moduleName) {
             case "Avoid" -> config.get("AntiVoid");
             case "AutoTemplate" -> config.get("AutoUpgrade");
-            case "WebhookNotifs" -> config.get("DiscordNotifs");
             default -> null;
         };
     }
@@ -44,8 +42,7 @@ public final class LegacyBranding {
             return input;
         }
         if (!"Watermark".equals(moduleName) && !"Welcomer".equals(moduleName)
-                && !"AutoSign".equals(moduleName) && !"DiscordNotifs".equals(moduleName)
-                && !"WebhookNotifs".equals(moduleName) && !"FeetPlace".equals(moduleName)
+                && !"AutoSign".equals(moduleName) && !"FeetPlace".equals(moduleName)
                 && !"AutoFarm".equals(moduleName) && !"EntityControl".equals(moduleName)) {
             return input;
         }
@@ -92,12 +89,6 @@ public final class LegacyBranding {
                         settings.addProperty("Line3", DioClient.PROJECT_URL);
                     }
                 }
-            }
-            case "DiscordNotifs", "WebhookNotifs" -> {
-                if (!settings.has("IgnoreDio") && settings.has("IgnoreMio")) {
-                    settings.add("IgnoreDio", settings.get("IgnoreMio"));
-                }
-                settings.remove("IgnoreMio");
             }
             default -> throw new AssertionError(moduleName);
         }

@@ -255,7 +255,7 @@ public class HUDModule extends Module {
 
       UIModule.LanguageChoice initialLanguage = UIModule.INSTANCE != null
          ? UIModule.INSTANCE.getLanguage()
-         : UIModule.LanguageChoice.ENGLISH;
+         : UIModule.LanguageChoice.CHINESE;
       EnumSetting<UIModule.LanguageChoice> languageOption = new EnumSetting<>("Language", initialLanguage);
       languageOption.setExcludedFromConfig(true);
       this.languageSetting = this.add(languageOption);

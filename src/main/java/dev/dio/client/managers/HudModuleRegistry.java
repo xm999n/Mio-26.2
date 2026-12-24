@@ -19,7 +19,6 @@ import dev.dio.client.modules.HudWidgetModule;
 import dev.dio.client.modules.Module;
 import dev.dio.client.modules.hud.ArmorModule;
 import dev.dio.client.modules.hud.ChatModule;
-import dev.dio.client.modules.hud.CryptoModule;
 import dev.dio.client.modules.hud.DirectionModule;
 import dev.dio.client.modules.hud.EffectsModule;
 import dev.dio.client.modules.hud.EntityListModule;
@@ -73,7 +72,6 @@ public final class HudModuleRegistry implements ClientAccess, JsonConfigurable {
       ClientContext.moduleRegistry.registerModule(new EntityListModule());
       ClientContext.moduleRegistry.registerModule(new ChatModule());
       ClientContext.moduleRegistry.registerModule(new MapModule());
-      ClientContext.moduleRegistry.registerModule(new CryptoModule());
       ClientContext.moduleRegistry.registerModule(new IndicatorModule());
    }
 

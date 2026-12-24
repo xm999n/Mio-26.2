@@ -44,7 +44,7 @@ public final class DrawnCommand extends Command {
             boolean nextDrawn = !module.isDrawn();
 
             module.setDrawn(nextDrawn);
-            String moduleName = module.getName();
+            String moduleName = module.getDisplayName();
 
             String confirmationText = "Drawing for " + String.valueOf(moduleName) + " has been set to " + String.valueOf(module.isDrawn()) + ".";
             MutableComponent confirmation = Component.literal(confirmationText);
@@ -113,7 +113,7 @@ public final class DrawnCommand extends Command {
             }
 
             Object[] formatArguments = new Object[2];
-            formatArguments[0] = category.getName();
+            formatArguments[0] = category.getDisplayName();
             formatArguments[1] = drawn;
             String formattedText = ("Drawing for all %s modules has been set to %b.").formatted(formatArguments);
             MutableComponent confirmation = Component.literal(formattedText);

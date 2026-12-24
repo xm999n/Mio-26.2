@@ -15,6 +15,7 @@ import dev.dio.client.ClientContext;
 import dev.dio.client.utils.collections.NamedRegistryEntry;
 import dev.dio.client.render.ColorUtils;
 import dev.dio.client.render.FontRenderer;
+import dev.dio.client.render.text.LanguageTable;
 import dev.dio.client.utils.chat.ChatUtils;
 import dev.dio.client.utils.collections.RegistryGroupMatcher;
 import dev.dio.client.utils.collections.NamedIdentifier;
@@ -71,7 +72,7 @@ public final class ModuleCommand extends Command {
 
    @NotNull
    private MutableComponent createModuleTitle() {
-      String moduleName = this.module.getName();
+      String moduleName = this.module.getDisplayName();
       MutableComponent title = Component.literal(moduleName);
       UnaryOperator<Style> titleColorStyle = titleStyle -> {
          Supplier<Integer> titleDynamicColor = () -> {
@@ -166,10 +167,10 @@ public final class ModuleCommand extends Command {
             NotificationsModule notificationsForCheck = notifications;
             if (NotificationsModule.shouldNotifyCommands(notificationsForCheck)) {
                Module moduleForName = this.module;
-               String moduleName = moduleForName.getName();
+               String moduleName = moduleForName.getDisplayName();
                MutableComponent moduleNameText = Component.literal(moduleName);
                MutableComponent spaceText = Component.literal(" ");
-               String settingName = setting.getName();
+               String settingName = setting.getDisplayName();
                MutableComponent clearedSettingNameText = spaceText.append(settingName);
                UnaryOperator<Style> clearedSettingNameStyle = grayStyle -> {
                   ChatFormatting grayFormatting = ChatFormatting.GRAY;
@@ -260,10 +261,10 @@ public final class ModuleCommand extends Command {
             NotificationsModule notificationsForCheck = notifications;
             if (NotificationsModule.shouldNotifyCommands(notificationsForCheck)) {
                Module moduleForName = this.module;
-               String moduleName = moduleForName.getName();
+               String moduleName = moduleForName.getDisplayName();
                MutableComponent moduleNameText = Component.literal(moduleName);
                MutableComponent spaceText = Component.literal(" ");
-               String settingName = setting.getName();
+               String settingName = setting.getDisplayName();
                MutableComponent changedSettingNameText = spaceText.append(settingName);
                UnaryOperator<Style> changedSettingNameStyle = grayStyle -> {
                   ChatFormatting grayFormatting = ChatFormatting.GRAY;
@@ -307,10 +308,10 @@ public final class ModuleCommand extends Command {
          Module moduleForLookup = this.module;
          Setting<?> setting = ModuleSettingArgumentType.getSetting(querySettingContext, moduleForLookup, "setting");
          Module moduleForName = this.module;
-         String moduleName = moduleForName.getName();
+         String moduleName = moduleForName.getDisplayName();
          MutableComponent queryMessage = Component.literal(moduleName);
          MutableComponent spaceText = Component.literal(" ");
-         String settingName = setting.getName();
+         String settingName = setting.getDisplayName();
          MutableComponent querySettingNameText = spaceText.append(settingName);
          UnaryOperator<Style> querySettingNameStyle = grayStyle -> {
             ChatFormatting grayFormatting = ChatFormatting.GRAY;
@@ -348,7 +349,7 @@ public final class ModuleCommand extends Command {
 
          MutableComponent enabledMessage = Component.literal("Module ");
          Module moduleForName = this.module;
-         String moduleName = moduleForName.getName();
+         String moduleName = moduleForName.getDisplayName();
          MutableComponent enabledModuleNameText = Component.literal(moduleName);
          UnaryOperator<Style> enabledModuleNameStyle = grayStyle -> {
             ChatFormatting grayFormatting = ChatFormatting.GRAY;
@@ -403,7 +404,7 @@ public final class ModuleCommand extends Command {
          Keybind capturedKeybind = this.module.getKeybind();
 
          Keybind.Mode keybindMode = capturedKeybind.mode();
-         keybindArguments[1] = keybindMode.getName();
+         keybindArguments[1] = LanguageTable.displayValue(keybindMode);
          String keybindText = " [%s - %s]".formatted(keybindArguments);
          titleForKeybind.append(keybindText);
          Module moduleForSettings = this.module;
@@ -412,14 +413,15 @@ public final class ModuleCommand extends Command {
 
          while (settingsIterator.hasNext()) {
             Setting<?> setting = (Setting<?>)settingsIterator.next();
-            String settingLabel = "\n" + String.valueOf(setting.getName()) + ": ";
+            String settingLabel = "\n" + String.valueOf(setting.getDisplayName()) + ": ";
             MutableComponent settingLine = Component.literal(settingLabel);
             switch (setting) {
                case EnumSetting<?> enumSetting:
                   Enum enumValue = enumSetting.getValue();
-                  String enumName = FontRenderer.capitalize(
-                     enumValue.name()
-                  );
+                  String translatedEnumValue = enumSetting.getTranslatedValueText();
+                  String enumName = translatedEnumValue != null
+                     ? translatedEnumValue
+                     : FontRenderer.capitalize(enumValue.name());
                   MutableComponent enumText = Component.literal(enumName);
                   ChatFormatting enumFormatting = ChatFormatting.GRAY;
                   Component overviewEnumValue = enumText.withStyle(enumFormatting);
@@ -451,7 +453,9 @@ public final class ModuleCommand extends Command {
                   break;
                default:
                   Object settingValue = setting.getValue();
-                  String settingValueString = settingValue.toString();
+                  String settingValueString = settingValue instanceof Boolean
+                     ? LanguageTable.tr(String.valueOf(settingValue))
+                     : String.valueOf(settingValue);
                   MutableComponent settingValueText = Component.literal(settingValueString);
                   ChatFormatting valueFormatting = ChatFormatting.GRAY;
                   Component overviewOtherValue = settingValueText.withStyle(valueFormatting);
@@ -514,7 +518,7 @@ public final class ModuleCommand extends Command {
 
    private Component createSettingValueText(Setting<?> setting) {
       Object value = setting.getValue();
-      String valueString = value.toString();
+      String valueString = value instanceof Boolean ? LanguageTable.tr(String.valueOf(value)) : String.valueOf(value);
       MutableComponent text = Component.literal(valueString);
       if (setting instanceof ColorSetting colorSetting) {
 

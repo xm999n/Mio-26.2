@@ -212,8 +212,7 @@ public final class UIModule extends Module {
       BooleanSetting descriptionsOption = new BooleanSetting("Descriptions", true);
       descriptionsOption.markVisibilityDependency();
       this.descriptionsSetting = this.add(descriptionsOption);
-      this.languageSetting = this.add(new EnumSetting<>("Language", UIModule.LanguageChoice.ENGLISH)
-         .dependsOn(this.descriptionsSetting));
+      this.languageSetting = this.add(new EnumSetting<>("Language", UIModule.LanguageChoice.CHINESE));
       this.settingsSetting = this.add(new BooleanSetting("Settings", true)
          .dependsOn(this.descriptionsSetting));
       BooleanSetting elementsOption = new BooleanSetting("Elements", true);

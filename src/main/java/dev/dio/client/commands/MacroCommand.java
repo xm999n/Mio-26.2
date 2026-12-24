@@ -17,6 +17,7 @@ import dev.dio.client.events.InputPressEvent;
 import dev.dio.client.events.EventHandler;
 import dev.dio.client.managers.MacroRegistry;
 import dev.dio.client.render.FontRenderer;
+import dev.dio.client.render.text.LanguageTable;
 import dev.dio.client.utils.chat.ChatUtils;
 import dev.dio.client.config.JsonUtils;
 import dev.dio.client.modules.misc.Macro;
@@ -315,7 +316,7 @@ public final class MacroCommand extends Command {
             String removeErrorColorText = String.valueOf(removeErrorColor);
             ChatFormatting removeResetColor = ChatFormatting.WHITE;
             String removeResetColorText = String.valueOf(removeResetColor);
-            String removeError = removeErrorColorText + "Invalid index" + removeResetColorText + "\n";
+            String removeError = removeErrorColorText + LanguageTable.tr("Invalid index") + removeResetColorText + "\n";
             MutableComponent removeErrorMessage = Component.literal(removeError);
             removeErrorMessage.append(this.formatCommands(removeMacro));
             ChatUtils.printChat(removeErrorMessage, ChatUtils.DEFAULT_SIGNATURE);
@@ -350,7 +351,7 @@ public final class MacroCommand extends Command {
                String editErrorColorText = String.valueOf(editErrorColor);
                ChatFormatting editResetColor = ChatFormatting.WHITE;
                String editResetColorText = String.valueOf(editResetColor);
-               String editError = editErrorColorText + "Invalid index" + editResetColorText + "\n";
+               String editError = editErrorColorText + LanguageTable.tr("Invalid index") + editResetColorText + "\n";
                MutableComponent editErrorMessage = Component.literal(editError);
                editErrorMessage.append(this.formatCommands(editMacro));
                ChatUtils.printChat(editErrorMessage, ChatUtils.DEFAULT_SIGNATURE);
@@ -373,7 +374,7 @@ public final class MacroCommand extends Command {
    }
 
    private Component formatCommands(Macro macro) {
-      String header = String.valueOf(macro.getName()) + "' command list: \n";
+      String header = String.valueOf(macro.getName()) + LanguageTable.tr("' command list: ") + "\n";
       MutableComponent message = Component.literal(header);
       int lineNumber = 1;
 

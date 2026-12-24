@@ -140,7 +140,7 @@ public class AutoLogModule extends Module {
       componentSnapshot = Component.literal(timeText);
       ChatFormatting timeColor = ChatFormatting.GRAY;
       message.append(componentSnapshot.withStyle(timeColor));
-      return message;
+      return dev.dio.client.render.text.LanguageTable.localize(message);
    }
 
    static {

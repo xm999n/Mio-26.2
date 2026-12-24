@@ -242,7 +242,7 @@ public class Module extends NamedFeature implements Toggleable, ClientAccess, Re
       if (this.getInfo() != null) {
          String openingColor = String.valueOf(ChatFormatting.GRAY);
          String infoColor = String.valueOf(ChatFormatting.WHITE);
-         String info = this.getInfo();
+         String info = LanguageTable.trModuleInfo(this.getInfo());
          String closingColor = String.valueOf(ChatFormatting.GRAY);
          infoSuffix = openingColor + " [" + infoColor + info + closingColor + "]";
       } else {

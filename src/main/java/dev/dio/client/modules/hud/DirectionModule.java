@@ -12,6 +12,7 @@ package dev.dio.client.modules.hud;
 import dev.dio.client.ClientAccess;
 import dev.dio.client.managers.RotationManager;
 import dev.dio.client.modules.HudWidgetModule;
+import dev.dio.client.render.text.LanguageTable;
 import dev.dio.client.settings.BooleanSetting;
 import dev.dio.client.settings.Setting;
 import dev.dio.client.settings.options.HudAnchor;
@@ -73,14 +74,14 @@ public class DirectionModule extends HudWidgetModule {
       }
 
       return switch (sector) {
-         case 0 -> "South";
-         case 1 -> "SouthWest";
-         case 2 -> "West";
-         case 3 -> "NorthWest";
-         case 4 -> "North";
-         case 5 -> "NorthEast";
-         case 6 -> "East";
-         case 7 -> "SouthEast";
+         case 0 -> LanguageTable.tr("South");
+         case 1 -> LanguageTable.tr("SouthWest");
+         case 2 -> LanguageTable.tr("West");
+         case 3 -> LanguageTable.tr("NorthWest");
+         case 4 -> LanguageTable.tr("North");
+         case 5 -> LanguageTable.tr("NorthEast");
+         case 6 -> LanguageTable.tr("East");
+         case 7 -> LanguageTable.tr("SouthEast");
          default -> throw new IllegalStateException("Invalid index.");
       };
    }
@@ -95,7 +96,7 @@ public class DirectionModule extends HudWidgetModule {
          case 5 -> "+X -Z";
          case 6 -> "+X";
          case 7 -> "+X +Z";
-         default -> "Waiting...";
+         default -> LanguageTable.tr("Waiting...");
       };
    }
 

@@ -266,7 +266,7 @@ public class TooltipsModule extends Module {
                   Boolean overlayEnabled = this.mapOverlaySetting.getValue();
                   if (overlayEnabled) {
 
-                     String overlayHintText = "Hold Left-Alt to hide item amount.";
+                     String overlayHintText = dev.dio.client.render.text.LanguageTable.tr("Hold Left-Alt to hide item amount.");
                      MutableComponent overlayHint = Component.literal(overlayHintText);
                      UnaryOperator<Style> hintStyle = style -> {
                         ChatFormatting formatting = ChatFormatting.YELLOW;
@@ -301,7 +301,7 @@ public class TooltipsModule extends Module {
                         BlockPos flowerPosition = flowerResult.orElse(null);
                         if (flowerPosition != null) {
                            List<ClientTooltipComponent> flowerTooltipComponents = event.getTooltipComponents();
-                           String flowerText = "Position " + flowerPosition.toShortString();
+                           String flowerText = dev.dio.client.render.text.LanguageTable.tr("Position %s".formatted(flowerPosition.toShortString()));
                            MutableComponent flowerComponent = Component.literal(flowerText);
                            FormattedCharSequence flowerTextSequence = flowerComponent.getVisualOrderText();
                            flowerTooltipComponents.add(ClientTooltipComponent.create(flowerTextSequence));

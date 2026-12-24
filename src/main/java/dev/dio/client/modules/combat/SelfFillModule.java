@@ -447,7 +447,7 @@ public class SelfFillModule extends Module {
 
                int previousSlot = ClientAccess.dioMinecraft.player.getInventory().getSelectedSlot();
                if (!fillSlot.isFound()) {
-                  String moduleName = this.getName();
+                  String moduleName = this.getDisplayName();
                   MutableComponent message = Component.literal(moduleName);
 
                   MutableComponent outOfBlocksMessage = message.append(" is out of blocks!");

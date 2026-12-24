@@ -129,8 +129,6 @@ public final class ModuleRegistry extends Registry<Module> implements ClientAcce
       if (!this.registerModule(new dev.dio.client.modules.combat.CriticalsModule())) throw new IllegalStateException("Registration rejected CriticalsModule");
       if (!this.registerModule(new dev.dio.client.modules.render.CrosshairModule())) throw new IllegalStateException("Registration rejected CrosshairModule");
       if (!this.registerModule(new dev.dio.client.modules.misc.CustomDeathTextModule())) throw new IllegalStateException("Registration rejected CustomDeathTextModule");
-      if (!this.registerModule(new dev.dio.client.modules.client.DiscordModule())) throw new IllegalStateException("Registration rejected DiscordModule");
-      if (!this.registerModule(new dev.dio.client.modules.misc.WebhookNotifsModule())) throw new IllegalStateException("Registration rejected WebhookNotifsModule");
       if (!this.registerModule(new dev.dio.client.modules.render.ESPModule())) throw new IllegalStateException("Registration rejected ESPModule");
       if (!this.registerModule(new dev.dio.client.modules.movement.ElytraFlyModule())) throw new IllegalStateException("Registration rejected ElytraFlyModule");
       if (!this.registerModule(new dev.dio.client.modules.movement.EntityControlModule())) throw new IllegalStateException("Registration rejected EntityControlModule");
@@ -271,8 +269,13 @@ public final class ModuleRegistry extends Registry<Module> implements ClientAcce
       return super.unregisterEntry(module);
    }
 
+   private static final String LANGUAGE_VERSION_KEY = "languageVersion";
+   private static final int CURRENT_LANGUAGE_VERSION = 2;
+
    @Override
    public void fromJson(JsonElement config) {
+      JsonObject configObject = config.getAsJsonObject();
+      this.migrateDefaultLanguage(configObject);
       List<Module> registeredModules = (List<Module>)this.getRegistry();
       Iterator<Module> modulesIterator = registeredModules.iterator();
 
@@ -280,13 +283,36 @@ public final class ModuleRegistry extends Registry<Module> implements ClientAcce
          Module module = modulesIterator.next();
          if (!(module instanceof HudWidgetModule)) {
             try {
-               JsonObject configObject = config.getAsJsonObject();
                String moduleConfigName = module.getConfigName();
                JsonElement moduleConfig = dev.dio.client.config.LegacyBranding.findModuleConfig(configObject, moduleConfigName);
                module.fromJson(moduleConfig);
             } catch (Exception ignoredFailure) {
             }
          }
+      }
+   }
+
+   private void migrateDefaultLanguage(JsonObject config) {
+      if (config.has(LANGUAGE_VERSION_KEY)) {
+         try {
+            if (config.get(LANGUAGE_VERSION_KEY).getAsInt() >= CURRENT_LANGUAGE_VERSION) {
+               return;
+            }
+         } catch (Exception ignoredFailure) {
+         }
+      }
+      JsonElement uiElement = config.get("UI");
+      if (uiElement == null || !uiElement.isJsonObject()) {
+         return;
+      }
+      JsonElement settingsElement = uiElement.getAsJsonObject().get("settings");
+      if (settingsElement == null || !settingsElement.isJsonObject()) {
+         return;
+      }
+      JsonObject settings = settingsElement.getAsJsonObject();
+      JsonElement language = settings.get("Language");
+      if (language != null && language.isJsonPrimitive() && "English".equalsIgnoreCase(language.getAsString())) {
+         settings.addProperty("Language", "Chinese");
       }
    }
 
@@ -297,6 +323,7 @@ public final class ModuleRegistry extends Registry<Module> implements ClientAcce
       config.addProperty("client", "dio");
 
       config.addProperty("category", "all");
+      config.addProperty(LANGUAGE_VERSION_KEY, CURRENT_LANGUAGE_VERSION);
       List<Module> registeredModules = (List<Module>)this.getRegistry();
       Iterator<Module> modulesIterator = registeredModules.iterator();
 

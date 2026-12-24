@@ -147,8 +147,8 @@ public class CoordLoggerModule extends Module {
       formatArguments[(2)] = blockZ;
 
       DimensionType dimension = WorldUtils.getDimension();
-      formatArguments[(3)] = dimension.getDisplayName();
-      this.coordinateText = ("X: %d, Y: %d, Z: %d in The %s").formatted(formatArguments);
+      formatArguments[(3)] = dev.dio.client.render.text.LanguageTable.trModuleInfo(dimension.getDisplayName());
+      this.coordinateText = dev.dio.client.render.text.LanguageTable.tr(("X: %d, Y: %d, Z: %d in The %s").formatted(formatArguments));
    }
 
    @EventHandler

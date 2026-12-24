@@ -40,7 +40,6 @@ import dev.dio.client.managers.TaskScheduler;
 import dev.dio.client.managers.TickRateController;
 import dev.dio.client.managers.TradeRegistry;
 import dev.dio.client.managers.WaypointRegistry;
-import dev.dio.client.managers.WebhookManager;
 import dev.dio.client.managers.WorldStateManager;
 import dev.dio.client.modules.Module;
 import dev.dio.client.render.FeatureBoxRenderer;
@@ -76,7 +75,6 @@ public final class ClientContext {
    public static StashRegistry stashRegistry;
    public static TaskScheduler taskScheduler;
    public static HudModuleRegistry hudModuleRegistry;
-   public static WebhookManager webhookManager;
    public static WorldStateManager worldStateManager;
    public static CrystalInteractionManager crystalInteractionManager;
    public static MapDataCache mapDataCache;

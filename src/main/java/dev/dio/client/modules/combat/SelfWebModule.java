@@ -129,7 +129,7 @@ public class SelfWebModule extends Module {
 
       int previousSlot = ClientAccess.dioMinecraft.player.getInventory().getSelectedSlot();
       if (webSlot == -1) {
-         String moduleName = this.getName();
+         String moduleName = this.getDisplayName();
          MutableComponent messageBaseSnapshot = Component.literal(moduleName);
 
          MutableComponent outOfBlocksMessage = messageBaseSnapshot.append(" is out of blocks!");

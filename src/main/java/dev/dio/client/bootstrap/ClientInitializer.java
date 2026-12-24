@@ -42,7 +42,6 @@ import dev.dio.client.managers.TaskScheduler;
 import dev.dio.client.managers.TickRateController;
 import dev.dio.client.managers.TradeRegistry;
 import dev.dio.client.managers.WaypointRegistry;
-import dev.dio.client.managers.WebhookManager;
 import dev.dio.client.managers.WorldStateManager;
 import dev.dio.client.render.FeatureBoxRenderer;
 import dev.dio.client.render.FontSupport;
@@ -100,7 +99,6 @@ public final class ClientInitializer {
       ClientContext.soundManager = new SoundManager();
       ClientContext.inventoryStateManager = new InventoryStateManager();
       ClientContext.stashRegistry = new StashRegistry();
-      ClientContext.webhookManager = new WebhookManager();
       ClientContext.worldStateManager = new WorldStateManager();
       ClientContext.crystalInteractionManager = new CrystalInteractionManager();
       ClientContext.mapDataCache = new MapDataCache();

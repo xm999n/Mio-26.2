@@ -13,6 +13,7 @@ import dev.dio.client.ClientAccess;
 import dev.dio.client.ClientContext;
 import dev.dio.client.NamedFeature;
 import dev.dio.client.gui.screens.PresetScreen;
+import dev.dio.client.render.text.LanguageTable;
 import dev.dio.client.config.PresetData;
 import dev.dio.client.config.PresetUndoState;
 import dev.dio.client.config.PresetUndoAction;
@@ -69,7 +70,7 @@ public final class PresetCommand extends Command {
 
          if (!keybind.isUnbound()) {
             message.append("\n");
-            String moduleName = module.getName();
+            String moduleName = module.getDisplayName();
             message.append(moduleName);
 
             message.append(" - ");
@@ -78,7 +79,7 @@ public final class PresetCommand extends Command {
             message.append(" ");
 
             Keybind.Mode keybindMode = keybind.mode();
-            String modeName = keybindMode.getName();
+            String modeName = LanguageTable.displayValue(keybindMode);
 
             message.append(ChatUtils.bracketedText(modeName));
          }
@@ -302,7 +303,7 @@ public final class PresetCommand extends Command {
 
       String presetName = preset.getName();
 
-      String loadedMessage = "Preset " + String.valueOf(presetName) + " for " + String.valueOf(moduleCategory.getName()) + " has been loaded.";
+      String loadedMessage = "Preset " + String.valueOf(presetName) + " for " + String.valueOf(moduleCategory.getDisplayName()) + " has been loaded.";
       MutableComponent loadedMessageComponent = Component.literal(loadedMessage);
 
       ChatUtils.printChat(loadedMessageComponent, ChatUtils.createSignature(-1));
@@ -358,7 +359,7 @@ public final class PresetCommand extends Command {
       keyboard.setClipboard(encodedModuleConfig);
 
       MutableComponent messagePrefix = Component.literal("Successfully copied ");
-      String moduleName = module.getName();
+      String moduleName = module.getDisplayName();
       MutableComponent moduleNameComponent = Component.literal(moduleName);
       ChatFormatting nameColor = ChatFormatting.GRAY;
       MutableComponent messageWithModuleName = messagePrefix.append(moduleNameComponent.withStyle(nameColor));
@@ -377,7 +378,7 @@ public final class PresetCommand extends Command {
       module.fromJson(moduleConfig);
 
       MutableComponent messagePrefix = Component.literal("Successfully loaded ");
-      String moduleName = module.getName();
+      String moduleName = module.getDisplayName();
       MutableComponent moduleNameComponent = Component.literal(moduleName);
       ChatFormatting nameColor = ChatFormatting.GRAY;
       MutableComponent messageWithModuleName = messagePrefix.append(moduleNameComponent.withStyle(nameColor));
@@ -434,7 +435,7 @@ public final class PresetCommand extends Command {
 
    private String joinSelectedModuleNames(Predicate matchesModule) {
       ModuleRegistry moduleRegistry = ClientContext.moduleRegistry;
-      Stream moduleNames = ((List)moduleRegistry.getRegistry()).stream().filter(matchesModule).map((Function<Module, String>)NamedFeature::getName);
+      Stream moduleNames = ((List)moduleRegistry.getRegistry()).stream().filter(matchesModule).map((Function<Module, String>)Module::getDisplayName);
 
       return (String)moduleNames.collect(Collectors.joining(", "));
    }

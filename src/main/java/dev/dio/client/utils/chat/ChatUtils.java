@@ -11,6 +11,7 @@ package dev.dio.client.utils.chat;
 
 import dev.dio.client.render.ColorUtils;
 import dev.dio.client.render.DynamicColorStyle;
+import dev.dio.client.render.text.LanguageTable;
 
 import dev.dio.client.ClientAccess;
 import dev.dio.client.ClientContext;
@@ -144,10 +145,11 @@ public final class ChatUtils implements ClientAccess {
    }
 
    public static void printChat(Component message, MessageSignature signature) {
+      Component localizedMessage = LanguageTable.localize(message);
       ClientAccess.dioMinecraft.execute(() -> {
          try {
             ClientAccess.dioMinecraft.gui.hud.getChat().addPlayerMessage(
-               Component.empty().append(createPrefix()).append(" ").append(message), signature, MESSAGE_TAG);
+               Component.empty().append(createPrefix()).append(" ").append(localizedMessage), signature, MESSAGE_TAG);
          } catch (RuntimeException failure) {
             LOGGER.warn("Could not display chat message", failure);
          }

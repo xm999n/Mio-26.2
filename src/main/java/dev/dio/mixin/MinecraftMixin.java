@@ -21,7 +21,6 @@ import dev.dio.client.ClientAccess;
 import dev.dio.client.ClientContext;
 import dev.dio.client.gui.screens.ConfirmGameCloseScreen;
 import dev.dio.client.events.MinecraftTickEvent;
-import dev.dio.client.modules.client.DiscordModule;
 import dev.dio.client.events.MinecraftDisconnectEvent;
 import dev.dio.client.events.MinecraftRunTickEvent;
 import dev.dio.client.managers.ModuleRegistry;
@@ -58,7 +57,6 @@ public class MinecraftMixin {
    private static ArrowsModule arrowsModule = ClientContext.getModule(ArrowsModule.class);
    private static AutoCrystalModule autoCrystalModule = ClientContext.getModule(AutoCrystalModule.class);
    private static NoRenderModule noRenderModule = ClientContext.getModule(NoRenderModule.class);
-   private static DiscordModule discordModule = ClientContext.getModule(DiscordModule.class);
    private static FreecamModule freecam = ClientContext.getModule(FreecamModule.class);
    private static FreeLookModule freelook = ClientContext.getModule(FreeLookModule.class);
    @Shadow
@@ -239,11 +237,6 @@ public class MinecraftMixin {
       }
    }
 
-   @Inject(method = "close", at = @At("HEAD"))
-   public void closeDiscordClient(CallbackInfo callback) {
-      discordModule.closeClient();
-   }
-
    @Unique
    private static void dio$bindMinecraftModules(ModuleRegistry moduleRegistry) {
       uiModule = (UIModule)moduleRegistry.getModule(
@@ -272,9 +265,6 @@ public class MinecraftMixin {
       );
       noRenderModule = (NoRenderModule)moduleRegistry.getModule(
          NoRenderModule.class
-      );
-      discordModule = (DiscordModule)moduleRegistry.getModule(
-         DiscordModule.class
       );
       freecam = (FreecamModule)moduleRegistry.getModule(
          FreecamModule.class

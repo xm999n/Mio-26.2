@@ -13,6 +13,7 @@ import dev.dio.client.ClientAccess;
 import dev.dio.client.ClientContext;
 import dev.dio.client.modules.client.FontsModule;
 import dev.dio.client.modules.player.NameProtectModule;
+import dev.dio.client.render.text.LanguageTable;
 import dev.dio.client.settings.options.FontsStyleChoice;
 
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -88,6 +89,7 @@ public final class FontRenderer implements ClientAccess {
    }
 
    public float getWidth(String text) {
+      text = LanguageTable.tr(text);
       if (nameProtect.isToggled()
          && !this.isWorldUnavailable()) {
          text = nameProtect.protectNames(text);
@@ -151,6 +153,7 @@ public final class FontRenderer implements ClientAccess {
       if (ARGB.alpha(argb) == 0) {
          return;
       }
+      text = LanguageTable.localize(text);
       if (FontsModule.INSTANCE.isToggled()) {
          this.getRenderer()
             .draw(
@@ -179,6 +182,7 @@ public final class FontRenderer implements ClientAccess {
       if (ARGB.alpha(argb) == 0) {
          return;
       }
+      text = LanguageTable.localize(text);
       if (FontsModule.INSTANCE.isToggled()) {
          this.getRenderer()
             .draw(
@@ -204,7 +208,7 @@ public final class FontRenderer implements ClientAccess {
       buffers.endBatch();
    }
    public float getWidth(Component component) {
-      return this.getWidth(component.getString());
+      return this.getWidth(LanguageTable.localize(component).getString());
    }
 
    public void drawWithShadow(

@@ -100,21 +100,17 @@ public final class CommandRegistry extends Registry<Command> implements ClientAc
       this.registerCommand(new dev.dio.client.commands.NbtCommand());
       this.registerCommand(new dev.dio.client.commands.PanicCommand());
       this.registerCommand(new dev.dio.client.commands.PitchCommand());
-      this.registerCommand(new dev.dio.client.commands.PlaytimeCommand());
       this.registerCommand(new dev.dio.client.commands.PluginsCommand());
       this.registerCommand(new dev.dio.client.commands.PrefixCommand());
       this.registerCommand(new dev.dio.client.commands.PresetCommand());
       this.registerCommand(new dev.dio.client.commands.PrintCommand());
-      this.registerCommand(new dev.dio.client.commands.QueueCommand());
       this.registerCommand(new dev.dio.client.commands.ReloadCommand());
       this.registerCommand(new dev.dio.client.commands.SayCommand());
-      this.registerCommand(new dev.dio.client.commands.SeenCommand());
       this.registerCommand(new dev.dio.client.commands.SessionCommand());
       this.registerCommand(new dev.dio.client.commands.ToggleCommand());
       this.registerCommand(new dev.dio.client.commands.TradeCommand());
       this.registerCommand(new dev.dio.client.commands.WaitCommand());
       this.registerCommand(new dev.dio.client.commands.WaypointsCommand());
-      this.registerCommand(new dev.dio.client.commands.WebhookCommand());
       this.registerCommand(new dev.dio.client.commands.YawCommand());
 
       this.registerPathfindingCommand();

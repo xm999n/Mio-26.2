@@ -305,7 +305,7 @@ public class BurrowModule extends Module {
 
       InventoryUtils.SwapSlot blockSlot = this.findBlockSlot();
       if (!blockSlot.isFound()) {
-         ChatUtils.printChat(Component.literal(this.getName() + " is out of blocks!"), ChatUtils.createSignature(-1));
+         ChatUtils.printChat(Component.literal(this.getDisplayName() + " is out of blocks!"), ChatUtils.createSignature(-1));
          this.disable();
          return;
       }

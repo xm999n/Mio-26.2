@@ -19,7 +19,6 @@ public final class ConfigurableRegistry implements Iterable<JsonConfigurable> {
    private final List<JsonConfigurable> configurables = new ArrayList<>();
 
    ConfigurableRegistry() {
-      this.register(ClientContext.webhookManager);
       this.register(ClientContext.moduleRegistry);
       this.register(ClientContext.socialRegistry);
       this.register(ClientContext.waypointRegistry);

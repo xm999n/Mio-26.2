@@ -845,7 +845,7 @@ public abstract class PlacementModule extends Module {
       if (this.missingBlockAttempts >= 30
          && !this.ignoreMissingBlocks) {
          this.missingBlockAttempts = 0;
-         String moduleName = this.getName();
+         String moduleName = this.getDisplayName();
          MutableComponent nameComponentSnapshot = Component.literal(moduleName);
 
          MutableComponent warningText = nameComponentSnapshot.append(" is out of blocks!");

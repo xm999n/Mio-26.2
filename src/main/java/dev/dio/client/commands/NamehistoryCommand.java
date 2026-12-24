@@ -11,6 +11,7 @@ package dev.dio.client.commands;
 
 import dev.dio.client.ClientContext;
 import dev.dio.client.managers.TaskScheduler;
+import dev.dio.client.render.text.LanguageTable;
 import dev.dio.client.utils.chat.ChatUtils;
 import dev.dio.client.utils.network.HttpRequests;
 
@@ -182,7 +183,7 @@ public final class NamehistoryCommand extends Command {
             NamehistoryCommand formatCommand = this;
             message.append(formatCommand.formatText(lastUsername));
 
-            message.append(("'s Name History: \n"));
+            message.append(LanguageTable.tr("'s Name History: ") + "\n");
             StringBuilder lines = new StringBuilder();
 
             for (int index = 0; index < history.size(); index++) {

@@ -10,6 +10,7 @@
 package dev.dio.client.commands;
 
 import dev.dio.client.ClientAccess;
+import dev.dio.client.render.text.LanguageTable;
 import dev.dio.client.utils.chat.ChatUtils;
 import dev.dio.client.utils.world.WorldUtils;
 import dev.dio.client.settings.options.DimensionType;
@@ -39,12 +40,12 @@ public final class CoordsCommand extends Command {
       int z = (int)playerForZ.getZ();
 
       DimensionType dimension = WorldUtils.getDimension();
-      String dimensionName = dimension.getDisplayName();
+      String dimensionName = LanguageTable.trModuleInfo(dimension.getDisplayName());
       double randomValue = Math.random();
 
       double scaledRandom = randomValue * 10000.0D;
       int randomSuffix = (int)Math.floor(scaledRandom);
-      return "X: " + x + ", Y: " + y + ", Z: " + z + " in The " + dimensionName + " [" + randomSuffix + "]";
+      return LanguageTable.tr("X: " + x + ", Y: " + y + ", Z: " + z + " in The " + dimensionName + " [" + randomSuffix + "]");
    }
 
    public CoordsCommand() {

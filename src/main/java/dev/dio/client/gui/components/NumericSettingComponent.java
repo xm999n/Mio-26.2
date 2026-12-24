@@ -205,8 +205,8 @@ public class NumericSettingComponent<N extends Number> extends SettingComponent<
          .replaceFirst("\u0001", Matcher.quoteReplacement(String.valueOf(unitText)));
       if (this.setting
          .shouldDisplayBoundaryLabel()) {
-         valueText = this.setting
-            .getBoundaryLabel();
+         valueText = dev.dio.client.render.text.LanguageTable.tr(this.setting
+            .getBoundaryLabel());
       }
 
       String displayText;

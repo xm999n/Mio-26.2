@@ -40,7 +40,7 @@ public final class DisconnectCommand extends Command {
          if (!this.isWorldUnavailable()) {
             ClientPacketListener listener = ClientAccess.dioMinecraft.player.connection;
             Connection connection = listener.getConnection();
-            Component reason = Component.nullToEmpty("Disconnected");
+            Component reason = Component.literal(dev.dio.client.render.text.LanguageTable.tr("Disconnected"));
             connection.disconnect(reason);
          }
          return 1;

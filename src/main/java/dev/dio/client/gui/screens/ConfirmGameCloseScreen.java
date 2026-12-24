@@ -10,6 +10,7 @@
 package dev.dio.client.gui.screens;
 
 import dev.dio.client.ClientAccess;
+import dev.dio.client.render.text.LanguageTable;
 import dev.dio.mixin.MinecraftAccessor;
 import it.unimi.dsi.fastutil.booleans.BooleanConsumer;
 import net.minecraft.client.Minecraft;
@@ -21,8 +22,10 @@ public class ConfirmGameCloseScreen extends ConfirmScreen {
    public ConfirmGameCloseScreen() {
       super(
          new CloseConfirmationHandler(),
-         Component.literal("Confirm Game Close"),
-         Component.literal("Are you sure that you want to close minecraft?")
+         Component.literal(LanguageTable.tr("Confirm Game Close")),
+         Component.literal(LanguageTable.tr("Are you sure that you want to close minecraft?")),
+         Component.literal(LanguageTable.tr("Yes")),
+         Component.literal(LanguageTable.tr("No"))
       );
    }
 

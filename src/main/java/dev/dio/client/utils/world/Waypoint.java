@@ -14,6 +14,7 @@ import net.minecraft.network.chat.TextColor;
 import dev.dio.client.utils.chat.ChatUtils;
 
 import dev.dio.client.managers.CommandRegistry;
+import dev.dio.client.render.text.LanguageTable;
 import dev.dio.client.settings.NamedEntry;
 import dev.dio.client.utils.math.MathUtils;
 
@@ -138,13 +139,20 @@ public class Waypoint implements NamedEntry {
       double infoZ = this.z;
       infoArguments[3] = infoZ;
 
-      infoArguments[4] = this.dimension;
+      String capitalizedDimension = this.dimension.isEmpty()
+         ? this.dimension
+         : Character.toUpperCase(this.dimension.charAt(0)) + this.dimension.substring(1);
+      String translatedDimension = LanguageTable.trModuleInfo(capitalizedDimension);
+      infoArguments[4] = translatedDimension.equals(capitalizedDimension) ? this.dimension : translatedDimension;
 
       infoArguments[5] = this.server;
       boolean infoToggled = this.toggled;
-      infoArguments[6] = infoToggled;
+      infoArguments[6] = LanguageTable.tr(infoToggled ? "true" : "false");
       Object[] infoFormatArguments = infoArguments;
-      String infoFormat = "%s's info:\nx: %.1f\ny: %.1f\nz: %.1f\ndimension: %s\nserver: %s\ntoggled: %b";
+      String infoFormat = LanguageTable.translate(
+         "ui.WaypointInfo",
+         "%s's info:\nx: %.1f\ny: %.1f\nz: %.1f\ndimension: %s\nserver: %s\ntoggled: %s"
+      );
       String infoText = String.format(infoFormat, infoFormatArguments);
       Object[] commandArguments = new Object[2];
 
