@@ -9,16 +9,12 @@
 
 package dev.dio.mixin;
 
-import net.minecraft.client.gui.Gui;
-import net.minecraft.client.renderer.state.gui.GuiRenderState;
+import net.minecraft.client.Minecraft;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 
-@Mixin(Gui.class)
+@Mixin(Minecraft.class)
 public interface GuiAccessor {
-   @Accessor("guiRenderState")
-   GuiRenderState dio$getGuiRenderState();
-
    @Accessor("clientLevelTeardownInProgress")
    boolean dio$isDisconnecting();
 }

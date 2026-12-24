@@ -35,7 +35,7 @@ public class AutoRespawnModule extends Module {
 
    @EventHandler
    private void onLocalPlayerTickEvent(LocalPlayerTickEvent event) {
-      if (ClientAccess.dioMinecraft.gui.screen() instanceof DeathScreen) {
+      if (ClientAccess.dioMinecraft.screen instanceof DeathScreen) {
          ElapsedTimer timer = this.respawnTimer;
          if (timer.hasElapsed(100L)) {
             LocalPlayer player = ClientAccess.dioMinecraft.player;

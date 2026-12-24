@@ -89,7 +89,7 @@ public abstract class LoadingOverlayMixin extends Overlay {
       return 0;
    }
 
-   @Inject(method = "render", at = @At("HEAD"))
+   @Inject(method = "extractRenderState", at = @At("HEAD"))
    private void handleStartupEffects(
       GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick, CallbackInfo callback
    ) {
@@ -117,25 +117,7 @@ public abstract class LoadingOverlayMixin extends Overlay {
       loadingRenderStarted = true;
    }
 
-   @WrapWithCondition(
-      method = "render",
-      at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/systems/CommandEncoder;clearColorTexture(Lcom/mojang/blaze3d/textures/GpuTexture;Lorg/joml/Vector4fc;)V")
-   )
-   private boolean replaceDefaultThemeClear(
-      CommandEncoder encoder, GpuTexture texture, org.joml.Vector4fc originalColor
-   ) {
-      if (this.loadingTheme == LoadingOverlayTheme.DEFAULT) {
-         encoder.clearColorTexture(
-            texture,
-            new org.joml.Vector4f(25.0F / 255.0F, 25.0F / 255.0F, 25.0F / 255.0F, 1.0F)
-         );
-         return false;
-      } else {
-         return true;
-      }
-   }
-
-   @WrapWithCondition(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;fill(IIIII)V"))
+   @WrapWithCondition(method = "extractRenderState", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;fill(IIIII)V"))
    private boolean allowVanillaBackgroundFill(
       GuiGraphicsExtractor graphics, int left, int top, int right, int bottom, int color
    ) {
@@ -143,7 +125,7 @@ public abstract class LoadingOverlayMixin extends Overlay {
    }
 
    @WrapWithCondition(
-      method = "render",
+      method = "extractRenderState",
       at = @At(
          value = "INVOKE",
          target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blit(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIFFIIIIIII)V"
@@ -169,7 +151,7 @@ public abstract class LoadingOverlayMixin extends Overlay {
    }
 
    @Inject(
-      method = "render",
+      method = "extractRenderState",
       at = @At(
          value = "INVOKE",
          target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blit(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIFFIIIIIII)V",
@@ -194,6 +176,7 @@ public abstract class LoadingOverlayMixin extends Overlay {
       }
 
       if (this.loadingTheme == LoadingOverlayTheme.DEFAULT) {
+         graphics.fill(0, 0, screenWidth, screenHeight, net.minecraft.util.ARGB.color(opacityByte, 25, 25, 25));
          LoadingOverlayRenderer.render(graphics, opacityByte / 255.0F, 1.0F, 0.75F);
       } else {
          for (int stripeIndex = 0;
@@ -232,7 +215,7 @@ public abstract class LoadingOverlayMixin extends Overlay {
       }
    }
 
-   @Inject(method = "drawProgressBar", at = @At("HEAD"), cancellable = true)
+   @Inject(method = "extractProgressBar", at = @At("HEAD"), cancellable = true)
    private void renderDefaultThemeProgressBar(
       GuiGraphicsExtractor graphics, int left, int top, int right, int bottom, float opacity, CallbackInfo callback
    ) {

@@ -56,7 +56,7 @@ public class HUDModule extends Module {
    public static HUDModule INSTANCE;
    private static NoRenderModule noRenderModule = ClientContext.getModule(NoRenderModule.class);
    private final Predicate hudEditorVisible = ignored -> {
-      if (ClientAccess.dioMinecraft.gui.screen() instanceof ClientScreen screen) {
+      if (ClientAccess.dioMinecraft.screen instanceof ClientScreen screen) {
 
          return screen.getParentScreen() == null;
       } else {
@@ -150,7 +150,7 @@ public class HUDModule extends Module {
       int effectRows = 0;
       Setting<EffectIconMode> iconModeSetting = this.iconsSetting;
       if (iconModeSetting.getValue() == HUDModule.EffectIconMode.MOVE
-         && !(ClientAccess.dioMinecraft.gui.screen() instanceof InventoryScreen)) {
+         && !(ClientAccess.dioMinecraft.screen instanceof InventoryScreen)) {
          LocalPlayer player = ClientAccess.dioMinecraft.player;
          Collection activeEffects = player.getActiveEffects();
          Iterator effects = activeEffects.iterator();
@@ -180,8 +180,8 @@ public class HUDModule extends Module {
          }
       }
 
-      if (ClientAccess.dioMinecraft.gui.screen() != null) {
-         Screen screen = ClientAccess.dioMinecraft.gui.screen();
+      if (ClientAccess.dioMinecraft.screen != null) {
+         Screen screen = ClientAccess.dioMinecraft.screen;
          if (screen.showsActiveEffects()) {
             effectRows = 0;
          }
@@ -194,7 +194,7 @@ public class HUDModule extends Module {
       searchHeightBase -= hud.getSafeY();
 
       int searchHeight = searchHeightBase + (2);
-      if (ClientAccess.dioMinecraft.gui.screen() instanceof ClickGuiScreen clickGui) {
+      if (ClientAccess.dioMinecraft.screen instanceof ClickGuiScreen clickGui) {
 
             EditBox searchBox = clickGui.getSearchBox();
             moveForSearch = !searchBox.isFocused();
@@ -211,7 +211,7 @@ public class HUDModule extends Module {
       this.effectIconOffset.updateAndGet();
       HudWidgetRenderer.renderingHud = true;
       try {
-         if (!(ClientAccess.dioMinecraft.gui.screen() instanceof HudEditorScreen)) {
+         if (!(ClientAccess.dioMinecraft.screen instanceof HudEditorScreen)) {
             HudEditorScreen editor = ClientContext.getHudEditor();
             editor.renderWidgets(event.getPoseStack(), -999.0D, -999.0D);
             GuiDrawUtils.flush();
@@ -417,7 +417,7 @@ public class HUDModule extends Module {
                Minecraft editorCallbackCapturedMinecraft = ClientAccess.dioMinecraft;
 
                HudEditorScreen editor = ClientContext.getHudEditor();
-               editorCallbackCapturedMinecraft.gui.setScreen(editor);
+               editorCallbackCapturedMinecraft.setScreen(editor);
             }
          }
       };

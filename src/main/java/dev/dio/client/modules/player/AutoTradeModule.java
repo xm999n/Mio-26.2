@@ -9,8 +9,6 @@
 
 package dev.dio.client.modules.player;
 
-import net.minecraft.world.entity.EntityTypes;
-
 import dev.dio.client.ClientAccess;
 import dev.dio.client.ClientContext;
 import dev.dio.client.events.ClientLevelAddEntityEvent;
@@ -84,7 +82,7 @@ public class AutoTradeModule extends Module {
    private int villagerId;
 
    private Entity findVillagerToOpen() {
-      Camera camera = ClientAccess.dioMinecraft.gameRenderer.mainCamera();
+      Camera camera = ClientAccess.dioMinecraft.gameRenderer.getMainCamera();
       Entity selectedVillager = null;
 
       float smallestYawDifference = 3.6e+02F;
@@ -130,7 +128,7 @@ public class AutoTradeModule extends Module {
    }
 
    private boolean isTradeExperienceOrb(Entity entity) {
-      if (entity.getType() == EntityTypes.EXPERIENCE_ORB
+      if (entity.getType() == EntityType.EXPERIENCE_ORB
          && this.villagerId != -1) {
          AABB orbBounds = entity.getBoundingBox();
 
@@ -262,7 +260,7 @@ public class AutoTradeModule extends Module {
       long closeDelayMillis = closeDelay;
       if (this.closeQuietTimer.hasElapsed(closeDelayMillis)) {
          if (this.closeSetting.getValue()) {
-            Screen screen = ClientAccess.dioMinecraft.gui.screen();
+            Screen screen = ClientAccess.dioMinecraft.screen;
             screen.onClose();
          }
       }
@@ -323,7 +321,7 @@ public class AutoTradeModule extends Module {
    }
 
    private void selectTrade(int offerIndex) {
-      if (ClientAccess.dioMinecraft.gui.screen() instanceof MerchantScreen screen) {
+      if (ClientAccess.dioMinecraft.screen instanceof MerchantScreen screen) {
          ((MerchantScreenAccessor)screen).dio$setSelected(offerIndex);
          ((MerchantScreenAccessor)screen).dio$syncRecipe();
       } else {
@@ -338,7 +336,7 @@ public class AutoTradeModule extends Module {
       if (!autoOpen) {
          return;
       }
-      if (ClientAccess.dioMinecraft.gui.screen() != null) {
+      if (ClientAccess.dioMinecraft.screen != null) {
          return;
       }
       if (this.resetOpenTimer) {

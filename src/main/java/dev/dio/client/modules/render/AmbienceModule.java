@@ -83,7 +83,7 @@ public class AmbienceModule extends Module {
          Setting<BrightnessChoice> brightnessOption = this.brightnessSetting;
          if (brightnessOption.getValue() == AmbienceModule.BrightnessChoice.SCREEN) {
             LevelRenderer levelRenderer = ClientAccess.dioMinecraft.levelRenderer;
-            levelRenderer.invalidateCompiledGeometry(ClientAccess.dioMinecraft.level, ClientAccess.dioMinecraft.options, ClientAccess.dioMinecraft.gameRenderer.mainCamera(), ClientAccess.dioMinecraft.getBlockColors());
+            levelRenderer.allChanged();
          }
       }
    }
@@ -188,7 +188,7 @@ public class AmbienceModule extends Module {
    public void onBeforeDepthClear(WorldRenderEvent.BeforeDepthClear event) {
       Setting<Boolean> depthOption = this.fieldDepthSetting;
       if (depthOption.getValue()) {
-         this.depthRenderTarget = ClientAccess.dioMinecraft.gameRenderer.mainRenderTarget();
+         this.depthRenderTarget = ClientAccess.dioMinecraft.getMainRenderTarget();
          RenderUtils renderUtils = RenderUtils.INSTANCE;
          renderUtils.fillRect(
             event.getPoseStack(), 0.0F, 0.0F, 0.0F, 0.0F, -1

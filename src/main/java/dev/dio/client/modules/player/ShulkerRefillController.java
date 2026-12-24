@@ -123,7 +123,7 @@ public class ShulkerRefillController extends ChestStealerController {
          this.pendingClose = false;
          return;
       }
-      if (!InventoryUtils.isEnderChestScreen(ClientAccess.dioMinecraft.gui.screen())) {
+      if (!InventoryUtils.isEnderChestScreen(ClientAccess.dioMinecraft.screen)) {
          this.restoreSelectedSlot();
          return;
       }

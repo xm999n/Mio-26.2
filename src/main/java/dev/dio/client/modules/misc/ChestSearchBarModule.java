@@ -80,14 +80,14 @@ public class ChestSearchBarModule extends Module {
          if (KeyUtils.isPhysicalKeyDown(70)) {
 
             if (KeyUtils.isControlDown()) {
-               Screen focusScreen = ClientAccess.dioMinecraft.gui.screen();
+               Screen focusScreen = ClientAccess.dioMinecraft.screen;
                EditBox focusTarget = ChestSearchController.searchBox;
                focusScreen.setFocused(focusTarget);
             }
          }
 
          if (KeyUtils.isPhysicalKeyDown(257)) {
-            Screen focusScreen = ClientAccess.dioMinecraft.gui.screen();
+            Screen focusScreen = ClientAccess.dioMinecraft.screen;
             focusScreen.setFocused(null);
          }
       }

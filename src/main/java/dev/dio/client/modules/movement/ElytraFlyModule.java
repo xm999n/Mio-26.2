@@ -9,7 +9,6 @@
 
 package dev.dio.client.modules.movement;
 
-import net.minecraft.world.entity.EntityTypes;
 
 
 import dev.dio.client.ClientAccess;
@@ -518,7 +517,7 @@ public class ElytraFlyModule extends Module {
 
    @EventHandler
    private void onIncomingPacket(PacketEvent.Receive event) {
-      if (event.getPacket() instanceof ClientboundAddEntityPacket packet && packet.getType() == EntityTypes.FIREWORK_ROCKET) {
+      if (event.getPacket() instanceof ClientboundAddEntityPacket packet && packet.getType() == EntityType.FIREWORK_ROCKET) {
          Vec3 rocketPosition = new Vec3(packet.getX(), packet.getY(), packet.getZ());
          if (rocketPosition.distanceToSqr(ClientAccess.dioMinecraft.player.position()) <= 36.0D) {
             this.durabilitySwapTimer.reset();

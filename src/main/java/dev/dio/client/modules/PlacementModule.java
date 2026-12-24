@@ -9,8 +9,6 @@
 
 package dev.dio.client.modules;
 
-import net.minecraft.world.entity.EntityTypes;
-
 import dev.dio.client.events.EventStage;
 import dev.dio.client.managers.CrystalInteractionManager;
 import dev.dio.client.managers.RotationManager;
@@ -427,7 +425,7 @@ public abstract class PlacementModule extends Module {
       PacketEvent.Receive event
    ) {
       if (this.placementAttackSetting.getValue() && event.getPacket() instanceof ClientboundAddEntityPacket spawnPacket) {
-         if (spawnPacket.getType() == EntityTypes.END_CRYSTAL && this.shouldHandleCrystalSpawn()) {
+         if (spawnPacket.getType() == EntityType.END_CRYSTAL && this.shouldHandleCrystalSpawn()) {
             if (OffhandModule.isRecentSwapWindowActive()) {
                return;
             }

@@ -55,7 +55,7 @@ public class ShulkerCleanupController extends ChestStealerController {
    }
 
    public void tick() {
-      boolean shulkerScreenOpen = ClientAccess.dioMinecraft.gui.screen() instanceof ShulkerBoxScreen;
+      boolean shulkerScreenOpen = ClientAccess.dioMinecraft.screen instanceof ShulkerBoxScreen;
       if (this.wasShulkerScreenOpen && !shulkerScreenOpen) {
          BlockPos position = this.findOpenShulkerToBreak();
          if (position != null) {

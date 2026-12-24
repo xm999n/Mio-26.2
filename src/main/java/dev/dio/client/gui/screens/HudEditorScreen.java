@@ -380,7 +380,7 @@ public class HudEditorScreen extends ClientScreen implements ClientAccess {
       MaskShaderRenderer.setParameters(
          hud.bloomRadiusSetting.getValue(), hud.bloomStrengthSetting.getValue(), 1.0F, 1.0F
       );
-      RenderTarget mainTarget = ClientAccess.dioMinecraft.gameRenderer.mainRenderTarget();
+      RenderTarget mainTarget = ClientAccess.dioMinecraft.getMainRenderTarget();
       try {
          MaskShaderRenderer.captureMask(() -> {
             this.renderWidgetContents(poseStack, mouseX, mouseY);

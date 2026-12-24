@@ -36,13 +36,13 @@ public abstract class PauseScreenMixin extends Screen {
    }
 
    // Mojang leaves the disconnect lambda unnamed.
-   @Inject(method = "method_72129()V", at = @At("HEAD"), cancellable = true)
+   @Inject(method = "lambda$createPauseMenu$7()V", at = @At("HEAD"), cancellable = true)
    private void confirmOrInterceptDisconnect(CallbackInfo callback) {
       Minecraft client = Minecraft.getInstance();
       if (antiQuitModule.isToggled()
          && antiQuitModule.disconnectSetting.getValue()
          && !disconnectConfirmed) {
-         client.gui.setScreen(new DisconnectConfirmationScreen(() -> {
+         client.setScreen(new DisconnectConfirmationScreen(() -> {
             disconnectConfirmed = true;
             client.getReportingContext().draftReportHandled(client, this, () -> this.minecraft.disconnectFromWorld(ClientLevel.DEFAULT_QUIT_MESSAGE), true);
          }));

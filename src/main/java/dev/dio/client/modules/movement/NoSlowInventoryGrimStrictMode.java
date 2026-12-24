@@ -117,7 +117,7 @@ public class NoSlowInventoryGrimStrictMode extends NoSlowInventoryMode {
       }
       this.inputActive = this.hasPlayerInput();
       boolean keepPendingFlush = false;
-      if (this.inputActive && ClientAccess.dioMinecraft.gui.screen() instanceof AbstractContainerScreen) {
+      if (this.inputActive && ClientAccess.dioMinecraft.screen instanceof AbstractContainerScreen) {
          ItemStack cursorStack = InventoryUtils.getCarriedStack();
          keepPendingFlush = !cursorStack.isEmpty();
       }
@@ -142,7 +142,7 @@ public class NoSlowInventoryGrimStrictMode extends NoSlowInventoryMode {
    }
 
    private boolean canQueueInCurrentScreen() {
-      if (ClientAccess.dioMinecraft.gui.screen() instanceof AbstractContainerScreen screen) {
+      if (ClientAccess.dioMinecraft.screen instanceof AbstractContainerScreen screen) {
          if (!this.noSlow.containersSetting.getValue()) {
             return screen.getMenu() == ClientAccess.dioMinecraft.player.inventoryMenu;
          }

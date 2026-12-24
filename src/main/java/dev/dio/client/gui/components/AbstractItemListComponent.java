@@ -81,7 +81,7 @@ public abstract class AbstractItemListComponent<T> extends AbstractComponent {
       super.mouseScrolled(mouseX, mouseY, (double)scrollAmount);
       if (this.isMouseOver(mouseX, mouseY)) {
          this.scrollOffset -= (int)scrollAmount;
-         Objects.requireNonNull((ClientScreen)ClientAccess.dioMinecraft.gui.screen());
+         Objects.requireNonNull((ClientScreen)ClientAccess.dioMinecraft.screen);
       }
    }
 

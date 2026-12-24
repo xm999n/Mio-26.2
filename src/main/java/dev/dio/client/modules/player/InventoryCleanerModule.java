@@ -66,7 +66,7 @@ public class InventoryCleanerModule extends Module {
             != ClientAccess.dioMinecraft.player.containerMenu) {
          return;
       }
-      Screen screen = ClientAccess.dioMinecraft.gui.screen();
+      Screen screen = ClientAccess.dioMinecraft.screen;
       boolean supportedScreen = screen instanceof InventoryScreen || screen instanceof ContainerScreen
          || (screen instanceof ShulkerBoxScreen && !(screen instanceof ShulkerPreviewScreen));
       if ((this.onlyUISetting.getValue()) && !supportedScreen) {

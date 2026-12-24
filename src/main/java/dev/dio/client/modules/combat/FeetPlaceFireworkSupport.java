@@ -9,8 +9,6 @@
 
 package dev.dio.client.modules.combat;
 
-import net.minecraft.world.entity.EntityTypes;
-
 import dev.dio.client.ClientAccess;
 import dev.dio.client.ClientContext;
 import dev.dio.client.events.PacketEvent;
@@ -232,7 +230,7 @@ public final class FeetPlaceFireworkSupport implements ClientAccess {
       long receivedAt = System.currentTimeMillis();
       Packet packet = event.getPacket();
       if (packet instanceof ClientboundAddEntityPacket itemPacket) {
-         if (itemPacket.getType() == EntityTypes.ITEM) {
+         if (itemPacket.getType() == EntityType.ITEM) {
             double itemX = itemPacket.getX();
             double itemY = itemPacket.getY();
             double itemZ = itemPacket.getZ();

@@ -52,7 +52,7 @@ public final class TaskScheduler implements ClientAccess {
 
    public void scheduleScreenChange(Screen screen) {
       this.scheduleRunTickTask(() -> {
-         ClientAccess.dioMinecraft.gui.setScreen(screen);
+         ClientAccess.dioMinecraft.setScreen(screen);
       });
    }
 

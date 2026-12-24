@@ -70,7 +70,7 @@ public abstract class ChatScreenMixin extends Screen {
    private void resetChatLineAnimations(CallbackInfo callback) {
       if (betterChatModule.alwaysSetting.getValue()
          && betterChatModule.isAnimationEnabled()) {
-         for (Line line : Minecraft.getInstance().gui.hud.getChat().trimmedMessages) {
+         for (Line line : Minecraft.getInstance().gui.getChat().trimmedMessages) {
             ((ChatLineAccess)(Object)line)
                .getProgress()
                .setValue(
@@ -81,14 +81,14 @@ public abstract class ChatScreenMixin extends Screen {
       }
    }
 
-   @WrapWithCondition(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;fill(IIIII)V"))
+   @WrapWithCondition(method = "extractRenderState", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;fill(IIIII)V"))
    private boolean allowChatInputBackgroundFill(
       GuiGraphicsExtractor graphics, int left, int top, int right, int bottom, int color
    ) {
       return false;
    }
 
-   @WrapWithCondition(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/Screen;render(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V"))
+   @WrapWithCondition(method = "extractRenderState", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/Screen;extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V"))
    private boolean allowChatSuperclassRender(
       Screen screen, GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick
    ) {
@@ -98,8 +98,8 @@ public abstract class ChatScreenMixin extends Screen {
    }
 
    @Inject(
-      method = "render",
-      at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/components/CommandSuggestions;render(Lnet/minecraft/client/gui/GuiGraphicsExtractor;II)V", shift = Shift.BEFORE)
+      method = "extractRenderState",
+      at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/components/CommandSuggestions;extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;II)V", shift = Shift.BEFORE)
    )
    private void updateInlineCommandSuggestion(
       GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick, CallbackInfo callback
@@ -165,7 +165,7 @@ public abstract class ChatScreenMixin extends Screen {
          && fontsModule.chatSetting.getValue()) {
          int screenHeight = this.minecraft.getWindow().getGuiScaledHeight();
          FontActiveTextCollector.ClickableStyleFinder styleFinder = new FontActiveTextCollector.ClickableStyleFinder(mouseEvent.x(), mouseEvent.y(), this.insertionClickMode());
-         this.minecraft.gui.hud.getChat().captureClickableText(styleFinder, screenHeight, this.minecraft.gui.hud.getGuiTicks(), net.minecraft.client.gui.components.ChatComponent.DisplayMode.FOREGROUND_RESTRICTED);
+         this.minecraft.gui.getChat().captureClickableText(styleFinder, screenHeight, this.minecraft.gui.getGuiTicks(), net.minecraft.client.gui.components.ChatComponent.DisplayMode.FOREGROUND_RESTRICTED);
          return styleFinder.result();
       } else {
          return originalStyle;

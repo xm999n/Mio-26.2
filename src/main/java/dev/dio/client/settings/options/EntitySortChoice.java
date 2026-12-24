@@ -28,7 +28,7 @@ public enum EntitySortChoice implements NamedEntry {
    })),
    CROSSHAIR("Crosshair", Comparator.comparingDouble((Entity entity) -> {
       GameRenderer renderer = ClientAccess.dioMinecraft.gameRenderer;
-      Camera camera = renderer.mainCamera();
+      Camera camera = renderer.getMainCamera();
       float cameraYaw = camera.yaw();
       float targetYaw = RotationManager.getRotationsToEntity(entity)[0];
       return Mth.degreesDifferenceAbs(cameraYaw, targetYaw);

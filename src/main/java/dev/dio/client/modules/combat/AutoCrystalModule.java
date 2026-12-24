@@ -9,8 +9,6 @@
 
 package dev.dio.client.modules.combat;
 
-import net.minecraft.world.entity.EntityTypes;
-
 import dev.dio.client.ClientAccess;
 import dev.dio.client.ClientContext;
 import dev.dio.client.events.PacketEvent;
@@ -1498,7 +1496,7 @@ public class AutoCrystalModule extends Module {
    }
 
    private void onCrystalSpawn(ClientboundAddEntityPacket packet) {
-      if (packet.getType() != EntityTypes.END_CRYSTAL || this.target == null) {
+      if (packet.getType() != EntityType.END_CRYSTAL || this.target == null) {
          return;
       }
 

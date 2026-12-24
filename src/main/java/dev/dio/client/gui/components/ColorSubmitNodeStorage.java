@@ -25,7 +25,6 @@ import net.minecraft.client.renderer.feature.ModelFeatureRenderer.CrumblingOverl
 import net.minecraft.client.renderer.item.ItemStackRenderState.FoilType;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
-import net.minecraft.client.renderer.state.level.QuadParticleRenderState;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.geometry.BakedQuad;
 import net.minecraft.network.chat.Component;
@@ -45,7 +44,7 @@ public class ColorSubmitNodeStorage extends SubmitNodeStorage {
 
    @Override
    public SubmitNodeCollection order(int order) {
-      return this.getSubmitsPerOrder().computeIfAbsent(order, ignoredOrder -> new ColorSubmitNodeStorage.ColoredSubmitNodeCollection());
+      return this.getSubmitsPerOrder().computeIfAbsent(order, ignoredOrder -> new ColorSubmitNodeStorage.ColoredSubmitNodeCollection(this));
    }
 
    public void setColorArgb(int argb) {
@@ -57,8 +56,8 @@ public class ColorSubmitNodeStorage extends SubmitNodeStorage {
    }
 
    private class ColoredSubmitNodeCollection extends SubmitNodeCollection {
-      public ColoredSubmitNodeCollection() {
-         super();
+      public ColoredSubmitNodeCollection(SubmitNodeStorage storage) {
+         super(storage);
       }
 
       @Override
@@ -67,7 +66,7 @@ public class ColorSubmitNodeStorage extends SubmitNodeStorage {
 
       @Override
       public void submitNameTag(
-         PoseStack poseStack, Vec3 nameTagAttachment, int offset, Component nameTag, boolean seeThrough, int packedLight, CameraRenderState cameraState
+         PoseStack poseStack, Vec3 nameTagAttachment, int offset, Component nameTag, boolean seeThrough, int packedLight, double scale, CameraRenderState cameraState
       ) {
       }
 
@@ -104,7 +103,7 @@ public class ColorSubmitNodeStorage extends SubmitNodeStorage {
       }
 
       @Override
-      public void submitMovingBlock(PoseStack poseStack, MovingBlockRenderState movingBlockState, int outlineColor) {
+      public void submitMovingBlock(PoseStack poseStack, MovingBlockRenderState movingBlockState) {
       }
 
       @Override
@@ -151,7 +150,7 @@ public class ColorSubmitNodeStorage extends SubmitNodeStorage {
       }
 
       @Override
-      public void submitQuadParticleGroup(QuadParticleRenderState particles) {
+      public void submitParticleGroup(SubmitNodeCollector.ParticleGroupRenderer particles) {
       }
    }
 }

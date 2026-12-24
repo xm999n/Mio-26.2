@@ -22,7 +22,7 @@ public class Options2Mixin {
 
    // Mojang leaves the option parse error lambda unnamed.
    @WrapWithCondition(
-      method = "method_42571(Ljava/lang/String;Lnet/minecraft/client/OptionInstance;Lcom/mojang/serialization/DataResult$Error;)V",
+      method = "lambda$process$0(Ljava/lang/String;Lnet/minecraft/client/OptionInstance;Lcom/mojang/serialization/DataResult$Error;)V",
       at = @At(value = "INVOKE", target = "Lorg/slf4j/Logger;error(Ljava/lang/String;[Ljava/lang/Object;)V", remap = false)
    )
    private static boolean shouldLogOptionParseError(

@@ -9,6 +9,7 @@
 
 package dev.dio.mixin;
 
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.ref.LocalFloatRef;
 import dev.dio.client.events.CameraSetupEvent;
@@ -20,7 +21,9 @@ import dev.dio.client.modules.movement.ElytraFlyModule;
 import dev.dio.client.modules.render.FreeLookModule;
 import dev.dio.client.modules.player.FreecamModule;
 import dev.dio.client.modules.render.NoRenderModule;
+import dev.dio.client.modules.render.ViewModelModule;
 import dev.dio.client.modules.render.ViewClipModule;
+import dev.dio.client.modules.render.ZoomModule;
 import net.minecraft.client.Camera;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.util.Mth;
@@ -49,6 +52,8 @@ public abstract class CameraMixin {
    private static ElytraFlyModule elytrafly = ClientContext.getModule(ElytraFlyModule.class);
    private static FreecamModule freecam = ClientContext.getModule(FreecamModule.class);
    private static FreeLookModule freelook = ClientContext.getModule(FreeLookModule.class);
+   private static ZoomModule zoom = ClientContext.getModule(ZoomModule.class);
+   private static ViewModelModule viewmodel = ClientContext.getModule(ViewModelModule.class);
    @Final
    @Shadow
    private Vector3f forwards;
@@ -82,6 +87,14 @@ public abstract class CameraMixin {
 
    @Shadow
    protected abstract void setRotation(float yaw, float pitch);
+
+   @ModifyExpressionValue(method = "update", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Camera;calculateHudFov(F)F"))
+   private float applyZoomAndViewModelFov(float originalFov) {
+      float zoomScale = 1.0F - zoom.getZoomBlend();
+      return viewmodel.isToggled() && viewmodel.viewModelFovSetting.getValue()
+         ? (viewmodel.fovAmountSetting.getValue()).intValue() * zoomScale
+         : originalFov * zoomScale;
+   }
 
    @Inject(method = "getMaxZoom", at = @At("HEAD"), cancellable = true)
    private void applyViewClipAndFreeLookDistance(

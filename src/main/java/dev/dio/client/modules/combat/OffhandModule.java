@@ -9,8 +9,6 @@
 
 package dev.dio.client.modules.combat;
 
-import net.minecraft.world.entity.EntityTypes;
-
 import dev.dio.client.ClientAccess;
 import dev.dio.client.ClientContext;
 import dev.dio.client.events.PacketEvent;
@@ -228,7 +226,7 @@ public class OffhandModule extends Module implements LethalDamageTracker.LethalC
       if (owner.gappleBindSetting.getValue()) {
          KeyMapping useKey = ClientAccess.dioMinecraft.options.keyUse;
          if (useKey.isDown() && gappleHealthGate) {
-            if (owner.canUseGappleBind(mainhandItem) && ClientAccess.dioMinecraft.gui.screen() == null) {
+            if (owner.canUseGappleBind(mainhandItem) && ClientAccess.dioMinecraft.screen == null) {
                if (owner.itemSetting.getValue() != OffhandItemChoice.Gapple) return OffhandItemChoice.Gapple;
             }
          }
@@ -249,8 +247,8 @@ public class OffhandModule extends Module implements LethalDamageTracker.LethalC
 
       boolean allowCrapple = this.crappleSetting.getValue();
       int chosenContainerSlot = chosenItemChoice.findContainerSlot(allowCrapple);
-      boolean canReusePreviousSlot = !(ClientAccess.dioMinecraft.gui.screen() instanceof AbstractContainerScreen)
-         || ClientAccess.dioMinecraft.gui.screen() instanceof InventoryScreen;
+      boolean canReusePreviousSlot = !(ClientAccess.dioMinecraft.screen instanceof AbstractContainerScreen)
+         || ClientAccess.dioMinecraft.screen instanceof InventoryScreen;
       if (this.previousSwapSlot != -1 && chosenContainerSlot != -1 && canReusePreviousSlot
          && menuClass == this.previousMenuClass) {
          int previousSlot = this.previousSwapSlot;
@@ -265,8 +263,8 @@ public class OffhandModule extends Module implements LethalDamageTracker.LethalC
       }
       if (chosenContainerSlot == -1) return;
 
-      if (!this.containersSetting.getValue() && (ClientAccess.dioMinecraft.gui.screen() instanceof ShulkerBoxScreen
-         || ClientAccess.dioMinecraft.gui.screen() instanceof ContainerScreen)) return;
+      if (!this.containersSetting.getValue() && (ClientAccess.dioMinecraft.screen instanceof ShulkerBoxScreen
+         || ClientAccess.dioMinecraft.screen instanceof ContainerScreen)) return;
       NonNullList menuSlots = ClientAccess.dioMinecraft.player.containerMenu.slots;
       if (chosenContainerSlot >= menuSlots.size()) return;
 
@@ -328,9 +326,9 @@ public class OffhandModule extends Module implements LethalDamageTracker.LethalC
 
    private boolean canUseCurrentMenu() {
       if (this.directSwapSetting.getValue()) return true;
-      return !(ClientAccess.dioMinecraft.gui.screen() instanceof CreativeModeInventoryScreen)
+      return !(ClientAccess.dioMinecraft.screen instanceof CreativeModeInventoryScreen)
          && ClientAccess.dioMinecraft.player.inventoryMenu == ClientAccess.dioMinecraft.player.containerMenu
-         && !(ClientAccess.dioMinecraft.gui.screen() instanceof ContainerScreen);
+         && !(ClientAccess.dioMinecraft.screen instanceof ContainerScreen);
    }
    private void swapSlotToOffhand(int containerSlot) {
       ElapsedTimer delayTimer = this.swapDelayTimer;
@@ -407,7 +405,7 @@ public class OffhandModule extends Module implements LethalDamageTracker.LethalC
       }
       if (event.getPacket() instanceof ClientboundAddEntityPacket addEntityPacket) {
          if (this.lethalDamageTracker.isLethalCheckEnabled()) {
-            if (addEntityPacket.getType() == EntityTypes.END_CRYSTAL) {
+            if (addEntityPacket.getType() == EntityType.END_CRYSTAL) {
                Vec3 crystalPosition = new Vec3(addEntityPacket.getX(), addEntityPacket.getY(), addEntityPacket.getZ());
 
                if (this.lethalDamageTracker.isCrystalLethal(crystalPosition)) {
@@ -474,7 +472,7 @@ public class OffhandModule extends Module implements LethalDamageTracker.LethalC
    }
    void endInventorySwap() {
       ClientContext.inventoryStateManager.setClickBatching(false);
-      if (!(ClientAccess.dioMinecraft.gui.screen() instanceof AbstractContainerScreen)) {
+      if (!(ClientAccess.dioMinecraft.screen instanceof AbstractContainerScreen)) {
          ClientContext.inventoryStateManager.close();
       }
    }

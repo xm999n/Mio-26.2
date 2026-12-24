@@ -143,8 +143,8 @@ public final class ClientInitializer {
       String minecraft = fabric.getModContainer("minecraft")
          .orElseThrow(() -> new IllegalStateException("Minecraft mod container is missing."))
          .getMetadata().getVersion().getFriendlyString();
-      if (!"26.2".equals(minecraft)) {
-         throw new IllegalStateException("Dio requires Minecraft 26.2; found " + minecraft);
+      if (!"26.1.2".equals(minecraft)) {
+         throw new IllegalStateException("Dio requires Minecraft 26.1.2; found " + minecraft);
       }
    }
 }

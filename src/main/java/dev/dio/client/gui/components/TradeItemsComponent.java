@@ -235,7 +235,7 @@ public class TradeItemsComponent extends AbstractComponent {
             }
 
             this.selectorOpen = true;
-            ((ClientScreen)ClientAccess.dioMinecraft.gui.screen())
+            ((ClientScreen)ClientAccess.dioMinecraft.screen)
                .getPanels()
                .add(selector);
          }

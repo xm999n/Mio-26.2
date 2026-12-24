@@ -160,7 +160,7 @@ public class InventorySorterModule extends Module {
          }
       }
       Boolean silent = this.silentSetting.getValue();
-      if (!silent && !(ClientAccess.dioMinecraft.gui.screen() instanceof AbstractContainerScreen)) {
+      if (!silent && !(ClientAccess.dioMinecraft.screen instanceof AbstractContainerScreen)) {
          return true;
       }
       ElapsedTimer timer = this.sortTimer;

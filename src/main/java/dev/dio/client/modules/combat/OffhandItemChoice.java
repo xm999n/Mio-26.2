@@ -65,7 +65,7 @@ public enum OffhandItemChoice implements ClientAccess, NamedEntry {
       if (itemToFind == null) return -1;
 
       if (ClientAccess.dioMinecraft.player.getOffhandItem().is(itemToFind)) return -1;
-      if (ClientAccess.dioMinecraft.gui.screen() instanceof ShulkerBoxScreen || ClientAccess.dioMinecraft.gui.screen() instanceof ContainerScreen) {
+      if (ClientAccess.dioMinecraft.screen instanceof ShulkerBoxScreen || ClientAccess.dioMinecraft.screen instanceof ContainerScreen) {
          NonNullList<Slot> containerSlots = ClientAccess.dioMinecraft.player.containerMenu.slots;
          for (Slot slot : containerSlots) {
             ItemStack slotStack = slot.getItem();

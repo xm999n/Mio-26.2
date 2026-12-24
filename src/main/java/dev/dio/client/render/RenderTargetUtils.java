@@ -12,7 +12,7 @@ package dev.dio.client.render;
 import dev.dio.client.ClientAccess;
 
 import com.mojang.blaze3d.pipeline.RenderTarget;
-import dev.dio.mixin.GameRendererAccessor;
+import dev.dio.mixin.MinecraftAccessor;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
@@ -45,13 +45,13 @@ public final class RenderTargetUtils implements ClientAccess {
    }
 
    public static void overrideRenderTargets(RenderTarget target) {
-      savedMainRenderTarget = ClientAccess.dioMinecraft.gameRenderer.mainRenderTarget();
+      savedMainRenderTarget = ClientAccess.dioMinecraft.getMainRenderTarget();
       pushFramebuffer(target);
       setMainRenderTarget(target);
    }
 
    public static void setMainRenderTarget(RenderTarget target) {
-      ((GameRendererAccessor)ClientAccess.dioMinecraft.gameRenderer).dio$setMainRenderTarget(target);
+      ((MinecraftAccessor)ClientAccess.dioMinecraft).dio$setMainRenderTarget(target);
    }
 
    public static String readShaderSource(String resourcePath) {

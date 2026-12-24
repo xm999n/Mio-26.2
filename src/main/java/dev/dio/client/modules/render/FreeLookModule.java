@@ -97,7 +97,7 @@ public class FreeLookModule extends Module {
       LocalPlayer previousPitchPlayer = ClientAccess.dioMinecraft.player;
       Vector2f previousPitchRotation = this.cameraRotation;
       previousPitchBobPlayer.xBobO = pitchBobPlayer.xBob = previousPitchPlayer.xRotO = previousPitchRotation.y();
-      Camera camera = ClientAccess.dioMinecraft.gameRenderer.mainCamera();
+      Camera camera = ClientAccess.dioMinecraft.gameRenderer.getMainCamera();
       ClientLevel level = ClientAccess.dioMinecraft.level;
       LocalPlayer cameraPlayer = ClientAccess.dioMinecraft.player;
       camera.update(ClientAccess.dioMinecraft.getDeltaTracker());

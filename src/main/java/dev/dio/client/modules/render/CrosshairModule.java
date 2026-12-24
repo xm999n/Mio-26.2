@@ -58,10 +58,10 @@ public class CrosshairModule extends Module {
       Identifier debugCrosshair = DebugScreenEntries.THREE_DIMENSIONAL_CROSSHAIR;
       DebugScreenEntryList debugEntries = ClientAccess.dioMinecraft.debugEntries;
       boolean debugCrosshairEnabled = debugEntries.isCurrentlyEnabled(debugCrosshair);
-      if (this.isWorldUnavailable() || ClientAccess.dioMinecraft.gameRenderer.gameRenderState().guiRenderState.isHudHidden || debugCrosshairEnabled) {
+      if (this.isWorldUnavailable() || ClientAccess.dioMinecraft.options.hideGui || debugCrosshairEnabled) {
          return;
       }
-      Camera camera = ClientAccess.dioMinecraft.gameRenderer.mainCamera();
+      Camera camera = ClientAccess.dioMinecraft.gameRenderer.getMainCamera();
       if (camera.isDetached()) {
          Setting<Boolean> thirdPerson = this.thirdPersonSetting;
          if (!(thirdPerson.getValue())) {

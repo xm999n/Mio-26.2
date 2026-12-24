@@ -222,12 +222,12 @@ public class WaypointsModule extends Module {
 
    @EventHandler
    private void onWorldRender(WorldRenderEvent.Main event) {
-      if (ClientAccess.dioMinecraft.gameRenderer.gameRenderState().guiRenderState.isHudHidden) {
+      if (ClientAccess.dioMinecraft.options.hideGui) {
          return;
       }
 
       PoseStack poseStack = event.getPoseStack();
-      Vec3 cameraPosition = ClientAccess.dioMinecraft.gameRenderer.mainCamera().position();
+      Vec3 cameraPosition = ClientAccess.dioMinecraft.gameRenderer.getMainCamera().position();
       LineMeshRenderer.begin(event, this.lineWidthSetting.getValue());
       for (Waypoint waypoint : this.visibleWaypoints) {
          if (waypoint != null && waypoint.getDimension() != null

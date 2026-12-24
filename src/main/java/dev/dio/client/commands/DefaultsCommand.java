@@ -68,11 +68,11 @@ public final class DefaultsCommand extends Command {
             }
 
             Minecraft client = ClientAccess.dioMinecraft;
-            client.gui.setScreen(null);
+            client.setScreen(null);
          }), resetConfirmationTitle(), Component.nullToEmpty("Continue?"));
          Runnable showConfirmation = () -> {
             Minecraft client = ClientAccess.dioMinecraft;
-            client.gui.setScreen(confirmationScreen);
+            client.setScreen(confirmationScreen);
          };
          this.scheduleRotationTask(showConfirmation);
          return 1;

@@ -51,7 +51,7 @@ public class PlayerModelModule extends HudWidgetModule {
 
    @Override
    public void renderContent(PoseStack poses) {
-      Camera camera = ClientAccess.dioMinecraft.gameRenderer.mainCamera();
+      Camera camera = ClientAccess.dioMinecraft.gameRenderer.getMainCamera();
       if (camera.position() != null) {
          LocalPlayer player = ClientAccess.dioMinecraft.player;
          Quaternionf quaternion = new Quaternionf();
@@ -90,11 +90,11 @@ public class PlayerModelModule extends HudWidgetModule {
       float modelX = modelTranslation.x;
       poses.translate(modelX, modelY, modelZ);
       poses.mulPose(rotation);
-      Lighting lighting = ClientAccess.dioMinecraft.gameRenderer.lighting();
+      Lighting lighting = ClientAccess.dioMinecraft.gameRenderer.getLighting();
       Entry entityLightingEntry = Entry.ENTITY_IN_UI;
       lighting.setupFor(entityLightingEntry);
       SubmitNodeStorage submitNodes = RenderUtils.getSubmitNodeStorage();
-      CameraRenderState cameraState = ClientAccess.dioMinecraft.gameRenderer.gameRenderState().levelRenderState.cameraRenderState;
+      CameraRenderState cameraState = ClientAccess.dioMinecraft.gameRenderer.getGameRenderState().levelRenderState.cameraRenderState;
       Minecraft clientForEntityRenderer = Minecraft.getInstance();
       EntityRenderDispatcher entityRenderer = clientForEntityRenderer.getEntityRenderDispatcher();
       float partialTick = RenderUtils.getPartialTick();
@@ -105,7 +105,7 @@ public class PlayerModelModule extends HudWidgetModule {
          .flushEntities();
       poses.popPose();
       GameRenderer rendererForItemLighting = ClientAccess.dioMinecraft.gameRenderer;
-      lighting = rendererForItemLighting.lighting();
+      lighting = rendererForItemLighting.getLighting();
       Entry itemLightingEntry = Entry.ITEMS_FLAT;
       lighting.setupFor(itemLightingEntry);
       RenderTargetUtils.restoreRenderTargets();

@@ -101,20 +101,6 @@ public abstract class EntityMixin implements EntityMotionAccess {
       }
    }
 
-   @ModifyExpressionValue(
-      method = "updateFluidHeightAndDoFluidPushing",
-      at = @At(
-         value = "INVOKE",
-         target = "Lnet/minecraft/world/level/material/FluidState;getFlow(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/phys/Vec3;"
-      )
-   )
-   private Vec3 modifyFluidPush(Vec3 originalPush) {
-      return velocityModule.isToggled()
-            && velocityModule.liquidsSetting.getValue()
-         ? Vec3.ZERO
-         : originalPush;
-   }
-
    @ModifyExpressionValue(method = "pick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;getViewVector(F)Lnet/minecraft/world/phys/Vec3;"))
    private Vec3 overridePickViewVector(Vec3 originalView) {
       if (!freelook.isToggled()) {

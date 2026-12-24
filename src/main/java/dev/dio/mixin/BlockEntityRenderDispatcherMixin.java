@@ -40,7 +40,7 @@ public class BlockEntityRenderDispatcherMixin {
          } else {
             if (noRenderModule.isToggled()
                && noRenderModule.tileEntitiesSetting.getValue()
-               && renderState.blockPos.distSqr(Minecraft.getInstance().gameRenderer.mainCamera().blockPosition())
+               && renderState.blockPos.distSqr(Minecraft.getInstance().gameRenderer.getMainCamera().blockPosition())
                   > noRenderModule.tileDistanceSetting
                         .getValue()
                      * noRenderModule.tileDistanceSetting

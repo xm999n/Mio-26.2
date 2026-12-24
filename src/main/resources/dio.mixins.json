@@ -24,6 +24,7 @@
     "ConsumableMixin",
     "EndCrystalMixin",
     "EntityMixin",
+    "EntityFluidInteractionMixin",
     "FireworkRocketEntityMixin",
     "FishingHookMixin",
     "LiquidBlockMixin",

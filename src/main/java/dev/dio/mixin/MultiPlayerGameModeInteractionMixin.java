@@ -213,7 +213,7 @@ public abstract class MultiPlayerGameModeInteractionMixin implements ClientAcces
    }
 
    // Mojang leaves the use-on packet prediction lambda unnamed.
-   @ModifyReturnValue(method = "method_41933(Lorg/apache/commons/lang3/mutable/MutableObject;Lnet/minecraft/client/player/LocalPlayer;Lnet/minecraft/world/InteractionHand;Lnet/minecraft/world/phys/BlockHitResult;I)Lnet/minecraft/network/protocol/Packet;", at = @At("RETURN"))
+   @ModifyReturnValue(method = "lambda$useItemOn$0(Lorg/apache/commons/lang3/mutable/MutableObject;Lnet/minecraft/client/player/LocalPlayer;Lnet/minecraft/world/InteractionHand;Lnet/minecraft/world/phys/BlockHitResult;I)Lnet/minecraft/network/protocol/Packet;", at = @At("RETURN"))
    private Packet<?> markImportantUseItemOnPacket(
       Packet<?> packet, @Local(argsOnly = true) LocalPlayer actingPlayer
    ) {
@@ -224,7 +224,7 @@ public abstract class MultiPlayerGameModeInteractionMixin implements ClientAcces
    }
 
    // Mojang leaves the use-item packet prediction lambda unnamed.
-   @Inject(method = "method_41929(Lnet/minecraft/world/InteractionHand;Lnet/minecraft/world/entity/player/Player;Lorg/apache/commons/lang3/mutable/MutableObject;I)Lnet/minecraft/network/protocol/Packet;", at = @At("TAIL"))
+   @Inject(method = "lambda$useItem$0(Lnet/minecraft/world/InteractionHand;Lnet/minecraft/world/entity/player/Player;Lorg/apache/commons/lang3/mutable/MutableObject;I)Lnet/minecraft/network/protocol/Packet;", at = @At("TAIL"))
    private void markImportantUseItemPacket(
       InteractionHand hand, Player actingPlayer, MutableObject result, int sequence, CallbackInfoReturnable<Packet<?>> callback, @Local ServerboundUseItemPacket packet
    ) {
@@ -297,7 +297,7 @@ public abstract class MultiPlayerGameModeInteractionMixin implements ClientAcces
    }
 
    // Mojang leaves the use-item packet prediction lambda unnamed.
-   @ModifyExpressionValue(method = "method_41929(Lnet/minecraft/world/InteractionHand;Lnet/minecraft/world/entity/player/Player;Lorg/apache/commons/lang3/mutable/MutableObject;I)Lnet/minecraft/network/protocol/Packet;", at = @At(value = "NEW", target = "(Lnet/minecraft/world/InteractionHand;IFF)Lnet/minecraft/network/protocol/game/ServerboundUseItemPacket;"))
+   @ModifyExpressionValue(method = "lambda$useItem$0(Lnet/minecraft/world/InteractionHand;Lnet/minecraft/world/entity/player/Player;Lorg/apache/commons/lang3/mutable/MutableObject;I)Lnet/minecraft/network/protocol/Packet;", at = @At(value = "NEW", target = "(Lnet/minecraft/world/InteractionHand;IFF)Lnet/minecraft/network/protocol/game/ServerboundUseItemPacket;"))
    private ServerboundUseItemPacket modifyPredictedUseItemPacket(ServerboundUseItemPacket packet) {
       GameModeUseItemPacketEvent event = new GameModeUseItemPacketEvent(packet);
       ClientAccess.eventBus.post(
@@ -314,7 +314,7 @@ public abstract class MultiPlayerGameModeInteractionMixin implements ClientAcces
    }
 
    // Mojang leaves the block-break prediction lambda unnamed.
-   @ModifyExpressionValue(method = "method_41930(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/Direction;I)Lnet/minecraft/network/protocol/Packet;", at = @At(value = "CONSTANT", args = "floatValue=1.0"), require = 0)
+   @ModifyExpressionValue(method = "lambda$startDestroyBlock$1(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/Direction;I)Lnet/minecraft/network/protocol/Packet;", at = @At(value = "CONSTANT", args = "floatValue=1.0"), require = 0)
    private float modifyPredictedBlockDamageThreshold(float originalThreshold) {
       return autoToolModule.isBlockDamageOverrideActive()
          ? autoToolModule.blockDamageSetting.getValue()

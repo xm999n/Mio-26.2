@@ -114,7 +114,7 @@ public class InventoryCommand extends Command {
 
    private int closeInventory(CommandContext context) {
       Minecraft minecraft = ClientAccess.dioMinecraft;
-      minecraft.gui.setScreen(null);
+      minecraft.setScreen(null);
       return 1;
    }
 

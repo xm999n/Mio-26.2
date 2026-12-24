@@ -54,7 +54,6 @@ import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.AirBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.WeatheringCopper;
 import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -158,10 +157,10 @@ public final class WorldUtils implements ClientAccess {
          Blocks.CRACKED_DEEPSLATE_TILES, Blocks.DEEPSLATE, Blocks.CHISELED_DEEPSLATE, Blocks.SCULK
       );
       TRIAL_CHAMBER_FLOOR_BLOCKS = List.of(
-         Blocks.COPPER_BLOCK.waxed().pick(WeatheringCopper.WeatherState.OXIDIZED),
-         Blocks.CUT_COPPER.waxed().pick(WeatheringCopper.WeatherState.OXIDIZED),
-         Blocks.COPPER_BLOCK.waxed().pick(WeatheringCopper.WeatherState.UNAFFECTED),
-         Blocks.COPPER_GRATE.waxed().pick(WeatheringCopper.WeatherState.OXIDIZED), Blocks.CHISELED_TUFF_BRICKS
+         Blocks.WAXED_OXIDIZED_COPPER,
+         Blocks.WAXED_OXIDIZED_CUT_COPPER,
+         Blocks.WAXED_COPPER_BLOCK,
+         Blocks.WAXED_OXIDIZED_COPPER_GRATE, Blocks.CHISELED_TUFF_BRICKS
       );
    }
 
@@ -180,7 +179,7 @@ public final class WorldUtils implements ClientAccess {
 
    public static void reloadRenderer() {
       if (ClientAccess.dioMinecraft.level != null) {
-         ClientAccess.dioMinecraft.levelRenderer.invalidateCompiledGeometry(ClientAccess.dioMinecraft.level, ClientAccess.dioMinecraft.options, ClientAccess.dioMinecraft.gameRenderer.mainCamera(), ClientAccess.dioMinecraft.getBlockColors());
+         ClientAccess.dioMinecraft.levelRenderer.allChanged();
       }
    }
 

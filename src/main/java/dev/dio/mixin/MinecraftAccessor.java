@@ -30,4 +30,8 @@ public interface MinecraftAccessor {
    @Accessor("rightClickDelay")
    int getItemUseCooldown();
 
+   @Mutable
+   @Accessor("mainRenderTarget")
+   void dio$setMainRenderTarget(RenderTarget mainRenderTarget);
+
 }

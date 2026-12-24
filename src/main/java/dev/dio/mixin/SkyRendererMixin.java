@@ -128,7 +128,7 @@ public class SkyRendererMixin {
 
    @Unique
    private void renderStarsToBloomMask(float brightness, PoseStack poses) {
-      RenderTarget previousTarget = Minecraft.getInstance().gameRenderer.mainRenderTarget();
+      RenderTarget previousTarget = Minecraft.getInstance().getMainRenderTarget();
       RenderUtils.clearColor(
          MaskShaderRenderer.MASK_TARGET,
          skyboxModule.starsColorSetting.getValue()

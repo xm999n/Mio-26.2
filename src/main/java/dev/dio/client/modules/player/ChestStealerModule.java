@@ -341,7 +341,7 @@ public class ChestStealerModule extends Module {
    public void recordTransferAnimation(
       Slot sourceSlot, Slot destinationSlot, ItemStack stack
    ) {
-      AbstractContainerScreenAccessor screenAccessor = (AbstractContainerScreenAccessor)ClientAccess.dioMinecraft.gui.screen();
+      AbstractContainerScreenAccessor screenAccessor = (AbstractContainerScreenAccessor)ClientAccess.dioMinecraft.screen;
       this.transferredThisTick = this.hasTransferred = true;
       if (this.animateSetting.getValue()) {
          this.transferAnimations.add(new InventoryTransferAnimation(
@@ -509,7 +509,7 @@ public class ChestStealerModule extends Module {
       if (ClientAccess.dioMinecraft.player.containerMenu == ClientAccess.dioMinecraft.player.inventoryMenu) {
          return;
       }
-      boolean shulkerScreen = ClientAccess.dioMinecraft.gui.screen() instanceof ShulkerBoxScreen;
+      boolean shulkerScreen = ClientAccess.dioMinecraft.screen instanceof ShulkerBoxScreen;
       Boolean onlyButtonsEnabled = this.onlyButtonsSetting.getValue();
       ChestStealerModeChoice selectedModeValue;
       if (onlyButtonsEnabled) {
@@ -517,8 +517,8 @@ public class ChestStealerModule extends Module {
       } else {
          selectedModeValue = this.modeSetting.getValue();
       }
-      if (!(ClientAccess.dioMinecraft.gui.screen() instanceof ContainerScreen)
-         && !(ClientAccess.dioMinecraft.gui.screen() instanceof ShulkerBoxScreen)) {
+      if (!(ClientAccess.dioMinecraft.screen instanceof ContainerScreen)
+         && !(ClientAccess.dioMinecraft.screen instanceof ShulkerBoxScreen)) {
          return;
       }
       ElapsedTimer delayTimer = this.transferDelayTimer;
@@ -533,10 +533,10 @@ public class ChestStealerModule extends Module {
       if (InventoryStateManager.isClickRateLimited(inventoryCoordinator)) {
          return;
       }
-      if (!this.hasScreenOpenTimedOut() || ClientAccess.dioMinecraft.gui.screen() instanceof ShulkerPreviewScreen) {
+      if (!this.hasScreenOpenTimedOut() || ClientAccess.dioMinecraft.screen instanceof ShulkerPreviewScreen) {
          return;
       }
-      if (!(ClientAccess.dioMinecraft.gui.screen() instanceof ShulkerBoxScreen)
+      if (!(ClientAccess.dioMinecraft.screen instanceof ShulkerBoxScreen)
          && selectedModeValue == ChestStealerModeChoice.REKIT) {
          Boolean requireButtons = this.onlyButtonsSetting.getValue();
          if (!requireButtons) {
@@ -549,7 +549,7 @@ public class ChestStealerModule extends Module {
 
       int slotCount = 27;
       int containerId = menu.containerId;
-      if (ClientAccess.dioMinecraft.gui.screen() instanceof ContainerScreen chestScreen) {
+      if (ClientAccess.dioMinecraft.screen instanceof ContainerScreen chestScreen) {
          ChestMenu chestMenu = (ChestMenu)chestScreen.getMenu();
          slotCount = (9) * chestMenu.getRowCount();
       }
@@ -669,7 +669,7 @@ public class ChestStealerModule extends Module {
          && this.hasTransferred) {
          if (this.shouldCloseAutomatically()) {
             int closeDelay = (int)((ClientContext.serverStateManager.getLatencyMillis() / 5e+01F) + 1.0F);
-            ClientAccess.dioMinecraft.gui.setScreen(null);
+            ClientAccess.dioMinecraft.setScreen(null);
             TaskScheduler closeScheduler = ClientContext.taskScheduler;
             Runnable closeContainer = () -> {
                if (ClientAccess.dioMinecraft.player != null

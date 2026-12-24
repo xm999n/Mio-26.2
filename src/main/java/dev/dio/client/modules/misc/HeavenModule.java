@@ -26,7 +26,7 @@ public class HeavenModule extends Module {
 
    @EventHandler
    private void onCameraSetupEvent(CameraSetupEvent event) {
-      if (!(ClientAccess.dioMinecraft.gui.screen() instanceof DeathScreen)) {
+      if (!(ClientAccess.dioMinecraft.screen instanceof DeathScreen)) {
          return;
       }
       long elapsedSinceDeath = System.currentTimeMillis() - this.deathTimeMillis;

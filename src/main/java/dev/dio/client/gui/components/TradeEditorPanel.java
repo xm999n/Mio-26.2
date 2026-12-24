@@ -125,7 +125,7 @@ public class TradeEditorPanel extends Panel implements ClientAccess {
          );
       ClientContext.tradeRegistry
          .registerTrade(trade);
-      ((ClientScreen)ClientAccess.dioMinecraft.gui.screen())
+      ((ClientScreen)ClientAccess.dioMinecraft.screen)
          .closeWithTransition();
    }
 

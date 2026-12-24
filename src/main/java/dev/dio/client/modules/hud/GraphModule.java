@@ -24,7 +24,7 @@ import dev.dio.client.settings.Setting;
 
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.PrimitiveTopology;
+import com.mojang.blaze3d.vertex.VertexFormat;
 import java.awt.Color;
 import java.util.ArrayList;
 import java.util.List;
@@ -61,7 +61,7 @@ public class GraphModule extends HudWidgetModule {
          return;
       }
       MeshBuffer buffer = MeshDrawContext.getBuffer();
-      buffer.begin(PrimitiveTopology.LINES, DefaultVertexFormat.POSITION_COLOR_NORMAL_LINE_WIDTH);
+      buffer.begin(VertexFormat.Mode.LINES, DefaultVertexFormat.POSITION_COLOR_NORMAL_LINE_WIDTH);
       for (int sampleIndex = 1; sampleIndex < this.speedSamples.size(); sampleIndex++) {
          float previousY = this.getSampleY(this.speedSamples.get(sampleIndex - 1));
          float currentY = this.getSampleY(this.speedSamples.get(sampleIndex));

@@ -28,7 +28,7 @@ public class DepthOfFieldPipeline extends ShaderPipeline {
    }
 
    public DepthOfFieldPipeline() {
-      this(ClientAccess.dioMinecraft.gameRenderer.mainRenderTarget());
+      this(ClientAccess.dioMinecraft.getMainRenderTarget());
    }
 
    public DepthOfFieldPipeline(RenderTarget target) {

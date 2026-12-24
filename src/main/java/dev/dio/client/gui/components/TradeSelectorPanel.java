@@ -44,7 +44,7 @@ public abstract class TradeSelectorPanel<T> extends Panel implements ClientAcces
    @Override
    public void render(PoseStack poseStack, double mouseX, double mouseY) {
       super.render(poseStack, mouseX, mouseY);
-      ClientScreen screen = (ClientScreen)ClientAccess.dioMinecraft.gui.screen();
+      ClientScreen screen = (ClientScreen)ClientAccess.dioMinecraft.screen;
       if (!this.tradeItems
          .isSelectorOpen()) {
          ClientContext.taskScheduler
@@ -61,7 +61,7 @@ public abstract class TradeSelectorPanel<T> extends Panel implements ClientAcces
       super.mouseClicked(mouseX, mouseY, button);
       T selection = this.getSelection();
       if (selection != null) {
-         ClientScreen screen = (ClientScreen)ClientAccess.dioMinecraft.gui.screen();
+         ClientScreen screen = (ClientScreen)ClientAccess.dioMinecraft.screen;
          ClientContext.taskScheduler
             .scheduleRotationTask(
                () -> {

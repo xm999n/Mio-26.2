@@ -53,7 +53,7 @@ public class ConnectionMixin {
       }
    }
 
-   @Inject(method = "channelRead0*", at = @At("HEAD"), cancellable = true)
+   @Inject(method = "channelRead0(Lio/netty/channel/ChannelHandlerContext;Lnet/minecraft/network/protocol/Packet;)V", at = @At("HEAD"), cancellable = true)
    public void onPacketReceive(
       ChannelHandlerContext context, Packet packet, CallbackInfo callback
    ) {

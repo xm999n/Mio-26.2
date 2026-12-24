@@ -9,7 +9,8 @@
 
 package dev.dio.mixin;
 
-import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.mojang.blaze3d.vertex.PoseStack;
 import dev.dio.client.modules.render.AnimationsModule;
 import dev.dio.client.settings.options.AutoCrystalInstantChoice;
@@ -19,11 +20,14 @@ import dev.dio.client.ClientContext;
 import dev.dio.client.utils.combat.EndCrystalState;
 import dev.dio.client.render.EntityRenderStateAccess;
 import dev.dio.client.render.ClientRenderTypes;
+import net.minecraft.client.model.Model;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EndCrystalRenderer;
 import net.minecraft.client.renderer.entity.state.EndCrystalRenderState;
+import net.minecraft.client.renderer.feature.ModelFeatureRenderer.CrumblingOverlay;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.boss.enderdragon.EndCrystal;
@@ -49,7 +53,7 @@ public class EndCrystalRendererMixin {
    @Unique
    private static EndCrystal renderedCrystal;
 
-   @ModifyArgs(method = "submit*", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/vertex/PoseStack;scale(FFF)V", ordinal = 0))
+   @ModifyArgs(method = "submit(Lnet/minecraft/client/renderer/entity/state/EndCrystalRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/level/CameraRenderState;)V", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/vertex/PoseStack;scale(FFF)V", ordinal = 0))
    private void applyCrystalScale(Args arguments) {
       if (animationsModule.isToggled()
          && animationsModule.crystalsSetting.getValue()) {
@@ -71,19 +75,27 @@ public class EndCrystalRendererMixin {
       }
    }
 
-   @ModifyExpressionValue(method = "submit(Lnet/minecraft/client/renderer/entity/state/EndCrystalRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/CameraRenderState;)V", at = @At(value = "FIELD", target = "Lnet/minecraft/client/renderer/entity/EndCrystalRenderer;RENDER_TYPE:Lnet/minecraft/client/renderer/rendertype/RenderType;"))
-   private RenderType selectCrystalRenderType(RenderType originalType) {
-      return chamsModule.isToggled()
-            && chamsModule.shouldRenderEntityInRange(
-               renderedCrystal
-            )
+   @WrapOperation(
+      method = "submit(Lnet/minecraft/client/renderer/entity/state/EndCrystalRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/level/CameraRenderState;)V",
+      at = @At(
+         value = "INVOKE",
+         target = "Lnet/minecraft/client/renderer/SubmitNodeCollector;submitModel(Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/resources/Identifier;IIILnet/minecraft/client/renderer/feature/ModelFeatureRenderer$CrumblingOverlay;)V"
+      )
+   )
+   private void selectCrystalRenderType(
+      SubmitNodeCollector collector, Model model, Object modelState, PoseStack poses, Identifier texture,
+      int lightCoords, int overlayCoords, int outlineColor, CrumblingOverlay crumblingOverlay, Operation<Void> original
+   ) {
+      RenderType renderType = chamsModule.isToggled()
+            && chamsModule.shouldRenderEntityInRange(renderedCrystal)
             && chamsModule.xQZSetting.getValue()
             && !ClientContext.shaderRegistry.renderingIntoTarget
          ? ClientRenderTypes.armorCutoutNoCull(END_CRYSTAL_LOCATION)
-         : originalType;
+         : model.renderType(texture);
+      collector.submitModel(model, modelState, poses, renderType, lightCoords, overlayCoords, -1, (TextureAtlasSprite)null, outlineColor, crumblingOverlay);
    }
 
-   @Inject(method = "submit(Lnet/minecraft/client/renderer/entity/state/EndCrystalRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/CameraRenderState;)V", at = @At("HEAD"), cancellable = true)
+   @Inject(method = "submit(Lnet/minecraft/client/renderer/entity/state/EndCrystalRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/level/CameraRenderState;)V", at = @At("HEAD"), cancellable = true)
    private void onCrystalRenderSubmit(
       EndCrystalRenderState renderState, PoseStack poses, SubmitNodeCollector collector, CameraRenderState cameraState, CallbackInfo callback
    ) {

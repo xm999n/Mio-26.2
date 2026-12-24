@@ -65,7 +65,7 @@ public class ModuleImportConfirmationScreen extends ClientScreen {
       if (this.returnScreen instanceof ClientScreen clientScreen) {
          clientScreen.open();
       } else {
-         ClientAccess.dioMinecraft.gui.setScreen(
+         ClientAccess.dioMinecraft.setScreen(
             this.returnScreen
          );
       }

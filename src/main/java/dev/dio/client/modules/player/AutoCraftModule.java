@@ -369,14 +369,14 @@ public class AutoCraftModule extends Module {
    @EventHandler
    private void craftSelectedItems(LocalPlayerPreTickEvent event) {
       if (this.recipeBookWasOpen != null
-         && !(ClientAccess.dioMinecraft.gui.screen() instanceof CraftingScreen)
+         && !(ClientAccess.dioMinecraft.screen instanceof CraftingScreen)
          && !(ClientAccess.dioMinecraft.player.containerMenu instanceof CraftingMenu)) {
          this.restoreRecipeBook();
       }
       RecipeDisplayEntry recipe = this.findCraftableRecipe();
       if (this.autoOpenSetting.getValue()) {
          if (this.openTimer.hasElapsed(500L)
-            && !(ClientAccess.dioMinecraft.gui.screen() instanceof AbstractContainerScreen)) {
+            && !(ClientAccess.dioMinecraft.screen instanceof AbstractContainerScreen)) {
             ObjectPair craftingTable = this.findCraftingTable();
             if (craftingTable != null && (recipe != null || this.hasPotentialRecipe())) {
                if (this.rotateSetting.getValue()) {
@@ -417,7 +417,7 @@ public class AutoCraftModule extends Module {
       if (!(ClientAccess.dioMinecraft.player.containerMenu instanceof CraftingMenu)
          && !(this.inInventorySetting.getValue()
             && ClientAccess.dioMinecraft.player.containerMenu == ClientAccess.dioMinecraft.player.inventoryMenu
-            && ClientAccess.dioMinecraft.gui.screen() instanceof InventoryScreen)) {
+            && ClientAccess.dioMinecraft.screen instanceof InventoryScreen)) {
          return;
       }
       if ((this.itemsSetting.getValue()).isEmpty()) {

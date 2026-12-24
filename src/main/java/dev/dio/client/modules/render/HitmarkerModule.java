@@ -124,11 +124,11 @@ public class HitmarkerModule extends Module {
             soundManagerCapture.playSound(soundIdentifierCapture, volume);
          }
       }
-      if (ClientAccess.dioMinecraft.gameRenderer.gameRenderState().guiRenderState.isHudHidden) {
+      if (ClientAccess.dioMinecraft.options.hideGui) {
          return;
       }
       GameRenderer gameRenderer = ClientAccess.dioMinecraft.gameRenderer;
-      Camera camera = gameRenderer.mainCamera();
+      Camera camera = gameRenderer.getMainCamera();
       if (camera.isDetached()) {
          return;
       }

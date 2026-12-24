@@ -30,11 +30,11 @@ public class SkyboxShaderPass extends BaseShaderPass implements ReloadableShader
       int screenWidth = (clientInstance.getWindow()).getScreenWidth();
       int screenHeight = (clientInstance.getWindow()).getScreenHeight();
       float aspectRatio = (float)screenWidth / screenHeight;
-      Camera pitchCamera = clientInstance.gameRenderer.mainCamera();
+      Camera pitchCamera = clientInstance.gameRenderer.getMainCamera();
       float cameraRotation = -pitchCamera.xRot();
 
       float normalizedPitch = cameraRotation / 90.0F;
-      cameraRotation = (clientInstance.gameRenderer.mainCamera()).yRot();
+      cameraRotation = clientInstance.gameRenderer.getMainCamera().yRot();
 
       float normalizedYaw = cameraRotation / 180.0F * aspectRatio;
       ShaderUniforms scaleUniformsCapture = this.uniforms;

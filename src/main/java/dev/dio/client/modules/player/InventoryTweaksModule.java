@@ -51,7 +51,7 @@ public class InventoryTweaksModule extends Module {
    private void onDropKey(InputPressEvent event) {
       if (!this.lockSlotSetting.getValue() || this.isWorldUnavailable() || event.isMouse()) return;
       var dropKey = ((KeyMappingAccessor)ClientAccess.dioMinecraft.options.keyDrop).getKey();
-      if (dropKey.getValue() != event.getCode() || ClientAccess.dioMinecraft.gui.screen() != null) return;
+      if (dropKey.getValue() != event.getCode() || ClientAccess.dioMinecraft.screen != null) return;
       if (ClientAccess.dioMinecraft.player.getMainHandItem().getMaxStackSize() != 1 || !this.dropTimer.hasElapsed(300L)) return;
       this.dropTimer.reset();
       event.cancel();
@@ -60,7 +60,7 @@ public class InventoryTweaksModule extends Module {
    private int getClickSlotId(Slot slot) {
       CreativeModeTab selectedTab = CreativeModeInventoryScreen.selectedTab;
       boolean inventoryTab = Type.INVENTORY == selectedTab.getType();
-      if (ClientAccess.dioMinecraft.gui.screen() instanceof CreativeModeInventoryScreen && inventoryTab) {
+      if (ClientAccess.dioMinecraft.screen instanceof CreativeModeInventoryScreen && inventoryTab) {
          return slot.getContainerSlot();
       }
       return slot.index;
@@ -93,18 +93,18 @@ public class InventoryTweaksModule extends Module {
    @EventHandler
    private void onMinecraftRunTickEvent(MinecraftRunTickEvent unusedEvent) {
       Boolean fastMoveEnabled = this.fastMoveSetting.getValue();
-      if (!fastMoveEnabled || !(ClientAccess.dioMinecraft.gui.screen() instanceof AbstractContainerScreen)) {
+      if (!fastMoveEnabled || !(ClientAccess.dioMinecraft.screen instanceof AbstractContainerScreen)) {
          return;
       }
-      if ((this.onlyContainerSetting.getValue()) && !(ClientAccess.dioMinecraft.gui.screen() instanceof ContainerScreen)
-         && !(ClientAccess.dioMinecraft.gui.screen() instanceof ShulkerBoxScreen)) {
+      if ((this.onlyContainerSetting.getValue()) && !(ClientAccess.dioMinecraft.screen instanceof ContainerScreen)
+         && !(ClientAccess.dioMinecraft.screen instanceof ShulkerBoxScreen)) {
          return;
       }
       ItemStack carriedStack = ClientAccess.dioMinecraft.player.containerMenu.getCarried();
       if (!carriedStack.isEmpty()) {
          return;
       }
-      Slot focusedSlot = ((AbstractContainerScreenAccessor)ClientAccess.dioMinecraft.gui.screen()).dio$getFocusedSlot();
+      Slot focusedSlot = ((AbstractContainerScreenAccessor)ClientAccess.dioMinecraft.screen).dio$getFocusedSlot();
       if (focusedSlot == null) {
          return;
       }

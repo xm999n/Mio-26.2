@@ -388,8 +388,8 @@ public class BurrowModule extends Module {
    }
 
    private boolean isContainerScreenOpen() {
-      return ClientAccess.dioMinecraft.gui.screen() != null
-         && !(ClientAccess.dioMinecraft.gui.screen() instanceof InventoryScreen);
+      return ClientAccess.dioMinecraft.screen != null
+         && !(ClientAccess.dioMinecraft.screen instanceof InventoryScreen);
    }
 
    private boolean hasCollisionInBox(AABB bounds) {

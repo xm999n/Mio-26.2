@@ -9,8 +9,6 @@
 
 package dev.dio.client.modules.combat;
 
-import net.minecraft.world.entity.EntityTypes;
-
 import dev.dio.client.ClientAccess;
 import dev.dio.client.ClientContext;
 import dev.dio.client.events.ClientLevelRemoveEntityEvent;
@@ -298,7 +296,7 @@ public class AntiPearlModule extends PlacementModule {
       PacketEvent.Receive event
    ) {
       if (event.getPacket() instanceof ClientboundAddEntityPacket spawnPacket) {
-         if (spawnPacket.getType() == EntityTypes.ENDER_PEARL) {
+         if (spawnPacket.getType() == EntityType.ENDER_PEARL) {
             Vec3 spawnPosition = new Vec3(spawnPacket.getX(), spawnPacket.getY(), spawnPacket.getZ());
             var taskExecutor = ClientAccess.dioMinecraft;
             Runnable processSpawn = () -> {

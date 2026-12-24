@@ -69,7 +69,7 @@ public abstract class FireworkRocketEntityMixin extends Entity {
 
    @Inject(
       method = "tick",
-      at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;setDeltaMovement(Lnet/minecraft/world/phys/Vec3;)V", shift = Shift.AFTER),
+      at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;setDeltaMovement(Lnet/minecraft/world/phys/Vec3;)V", shift = Shift.AFTER, ordinal = 0),
       cancellable = true
    )
    private void applyAdditionalBoost(

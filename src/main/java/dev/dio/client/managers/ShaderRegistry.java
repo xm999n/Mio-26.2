@@ -45,7 +45,20 @@ public final class ShaderRegistry implements ClientAccess {
    public boolean renderingHands;
 
    private static FeatureRenderDispatcher getFeatureDispatcher() {
-      return ClientAccess.dioMinecraft.gameRenderer.featureRenderDispatcher();
+      if (featureDispatcher == null) {
+         var renderBuffers = ClientAccess.dioMinecraft.renderBuffers();
+         featureDispatcher = new FeatureRenderDispatcher(
+            submitNodes,
+            ClientAccess.dioMinecraft.getModelManager(),
+            renderBuffers.bufferSource(),
+            ClientAccess.dioMinecraft.getAtlasManager(),
+            renderBuffers.outlineBufferSource(),
+            renderBuffers.crumblingBufferSource(),
+            ClientAccess.dioMinecraft.font,
+            ClientAccess.dioMinecraft.gameRenderer.getGameRenderState()
+         );
+      }
+      return featureDispatcher;
    }
 
    
@@ -65,7 +78,7 @@ public final class ShaderRegistry implements ClientAccess {
    }
 
    public ShaderRegistry() {
-      this(ClientAccess.dioMinecraft.gameRenderer.mainRenderTarget());
+      this(ClientAccess.dioMinecraft.getMainRenderTarget());
    }
 
    public ShaderRegistry(RenderTarget target) {
@@ -121,7 +134,7 @@ public final class ShaderRegistry implements ClientAccess {
    public static void finishFeatureRendering() {
 
       FeatureRenderDispatcher dispatcher = getFeatureDispatcher();
-      dispatcher.renderAllFeatures(getSubmitNodes());
+      dispatcher.renderAllFeatures();
 
 
    }

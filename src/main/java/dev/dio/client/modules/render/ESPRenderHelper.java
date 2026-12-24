@@ -109,7 +109,7 @@ public class ESPRenderHelper implements ClientAccess {
    protected void drawLabel(
       WorldRenderEvent event, String text, Vec3 position, float scale, Color textColor, Color backgroundColor
    ) {
-      Vec3 cameraPosition = ClientAccess.dioMinecraft.gameRenderer.mainCamera().position();
+      Vec3 cameraPosition = ClientAccess.dioMinecraft.gameRenderer.getMainCamera().position();
       double distanceScale = MathUtils.getDistanceScale(cameraPosition, position, scale);
       if (backgroundColor != null) {
          RenderUtils.INSTANCE.drawWorldRect(
@@ -200,7 +200,7 @@ public class ESPRenderHelper implements ClientAccess {
       if (!RotationManager.isVisible(entity.getBoundingBox().inflate(0.1))) {
          return false;
       }
-      Vec3 cameraPosition = ClientAccess.dioMinecraft.gameRenderer.mainCamera().position();
+      Vec3 cameraPosition = ClientAccess.dioMinecraft.gameRenderer.getMainCamera().position();
       if (entity instanceof ItemEntity) {
          double itemDistance = entity.position().distanceTo(cameraPosition);
          Integer configuredRange = this.module.rangeSetting.getValue();

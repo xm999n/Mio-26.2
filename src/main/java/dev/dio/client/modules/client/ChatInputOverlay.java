@@ -32,7 +32,7 @@ public final class ChatInputOverlay implements ClientAccess {
    private final HUDModule hudModule;
 
    private static boolean isCommandInput() {
-      if (ClientAccess.dioMinecraft.gui.screen() instanceof ChatScreen chatScreen) {
+      if (ClientAccess.dioMinecraft.screen instanceof ChatScreen chatScreen) {
          EditBox input = chatScreen.input;
          String inputText = input.getValue();
 

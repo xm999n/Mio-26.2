@@ -9,7 +9,6 @@
 
 package dev.dio.client.modules.movement;
 
-import net.minecraft.world.entity.EntityTypes;
 
 
 import dev.dio.client.ClientAccess;
@@ -488,7 +487,7 @@ public final class FireworksModule extends Module {
          return;
       }
       if (RaycastUtils.raycastWithEntityTrace(player) instanceof EntityHitResult hit
-         && hit.getEntity().getType() == EntityTypes.END_CRYSTAL) {
+         && hit.getEntity().getType() == EntityType.END_CRYSTAL) {
          return;
       }
       int selectedSlot = InventoryUtils.getSelectedSlot();

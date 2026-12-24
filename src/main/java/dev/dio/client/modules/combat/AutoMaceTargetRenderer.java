@@ -23,7 +23,7 @@ import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.PoseStack.Pose;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.blaze3d.PrimitiveTopology;
+import com.mojang.blaze3d.vertex.VertexFormat;
 import java.awt.Color;
 import java.util.ArrayList;
 import java.util.List;
@@ -114,7 +114,7 @@ public final class AutoMaceTargetRenderer implements ClientAccess {
       this.markers.removeIf(expiredMarker -> System.currentTimeMillis() >= expiredMarker.expiresAtMillis());
       if (!this.markers.isEmpty()) {
          MeshDrawContext.getBuffer()
-            .begin(PrimitiveTopology.LINES, DefaultVertexFormat.POSITION_COLOR_NORMAL_LINE_WIDTH);
+            .begin(VertexFormat.Mode.LINES, DefaultVertexFormat.POSITION_COLOR_NORMAL_LINE_WIDTH);
          for (TargetMarker marker : this.markers) {
             PoseStack poseStack = event.getPoseStack();
             MeshBuffer vertices = MeshDrawContext.getBuffer();

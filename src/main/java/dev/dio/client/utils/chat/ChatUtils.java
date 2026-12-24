@@ -148,7 +148,7 @@ public final class ChatUtils implements ClientAccess {
       Component localizedMessage = LanguageTable.localize(message);
       ClientAccess.dioMinecraft.execute(() -> {
          try {
-            ClientAccess.dioMinecraft.gui.hud.getChat().addPlayerMessage(
+            ClientAccess.dioMinecraft.gui.getChat().addPlayerMessage(
                Component.empty().append(createPrefix()).append(" ").append(localizedMessage), signature, MESSAGE_TAG);
          } catch (RuntimeException failure) {
             LOGGER.warn("Could not display chat message", failure);

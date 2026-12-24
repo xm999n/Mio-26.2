@@ -14,7 +14,7 @@ import org.joml.Vector4f;
 
 import dev.dio.client.render.MeshDrawContext;
 
-import com.mojang.blaze3d.PrimitiveTopology;
+import com.mojang.blaze3d.vertex.VertexFormat;
 
 import dev.dio.client.ClientAccess;
 
@@ -56,6 +56,7 @@ public final class RenderUtils implements ClientAccess {
    private static final net.minecraft.client.renderer.SubmitNodeStorage ENTITY_SUBMIT_NODES = new net.minecraft.client.renderer.SubmitNodeStorage();
    private static float partialTick;
    private static boolean inverseViewBobbing;
+   private static net.minecraft.client.renderer.feature.FeatureRenderDispatcher entityFeatureDispatcher;
 
    public static void setColorAlpha(int alpha) {
       setColorComponents(
@@ -102,13 +103,13 @@ public final class RenderUtils implements ClientAccess {
    ) {
       EntityRenderDispatcher dispatcher = ClientAccess.dioMinecraft.getEntityRenderDispatcher();
       Vec3 cameraPosition = ClientAccess.dioMinecraft.gameRenderer
-         .mainCamera()
+         .getMainCamera()
          .position();
       double entityX = Mth.lerp(partialTick, entity.xOld, entity.getX());
       double entityY = Mth.lerp(partialTick, entity.yOld, entity.getY());
       double entityZ = Mth.lerp(partialTick, entity.zOld, entity.getZ());
       EntityRenderState renderState = dispatcher.extractEntity(entity, partialTick);
-      CameraRenderState cameraRenderState = ClientAccess.dioMinecraft.gameRenderer.gameRenderState().levelRenderState.cameraRenderState;
+      CameraRenderState cameraRenderState = ClientAccess.dioMinecraft.gameRenderer.getGameRenderState().levelRenderState.cameraRenderState;
       dispatcher.submit(
          renderState,
          cameraRenderState,
@@ -121,7 +122,7 @@ public final class RenderUtils implements ClientAccess {
    }
 
    public static void clearColor(RenderTarget target, Color color) {
-      Vector4f clearColor = new Vector4f(color.getRed() / 255.0F, color.getGreen() / 255.0F, color.getBlue() / 255.0F, 0.0F);
+      int clearColor = ARGB.color(0, color.getRed(), color.getGreen(), color.getBlue());
       RenderSystem.getDevice().createCommandEncoder().clearColorTexture(target.getColorTexture(), clearColor);
    }
 
@@ -131,7 +132,7 @@ public final class RenderUtils implements ClientAccess {
 
    public static void translateToCamera(PoseStack poses, Vec3 position) {
       Vec3 cameraPosition = ClientAccess.dioMinecraft.gameRenderer
-         .mainCamera()
+         .getMainCamera()
          .position();
       double relativeX = position.x - cameraPosition.x;
       double relativeY = position.y - cameraPosition.y;
@@ -178,7 +179,7 @@ public final class RenderUtils implements ClientAccess {
       inverseViewBobbing = true;
       if (ClientAccess.dioMinecraft.options.bobView().get()) {
          ((GameRendererAccessor)ClientAccess.dioMinecraft.gameRenderer)
-            .dio$bobView(ClientAccess.dioMinecraft.gameRenderer.gameRenderState().levelRenderState.cameraRenderState, poses);
+            .dio$bobView(ClientAccess.dioMinecraft.gameRenderer.getGameRenderState().levelRenderState.cameraRenderState, poses);
       }
 
       inverseViewBobbing = false;
@@ -189,16 +190,16 @@ public final class RenderUtils implements ClientAccess {
    }
 
    public static void blitToMain(RenderTarget target, RenderPipeline pipeline, FilterMode filter) {
-      AutoStorageIndexBuffer indices = RenderSystem.getSequentialBuffer(PrimitiveTopology.QUADS);
+      AutoStorageIndexBuffer indices = RenderSystem.getSequentialBuffer(VertexFormat.Mode.QUADS);
       GpuBuffer indexBuffer = indices.getBuffer(6);
-      GpuTextureView outputTexture = ClientAccess.dioMinecraft.gameRenderer.mainRenderTarget().getColorTextureView();
+      GpuTextureView outputTexture = ClientAccess.dioMinecraft.getMainRenderTarget().getColorTextureView();
 
-      try (RenderPass renderPass = RenderSystem.getDevice().createCommandEncoder().createRenderPass(() -> "Blit render target", outputTexture, Optional.empty())) {
+      try (RenderPass renderPass = RenderSystem.getDevice().createCommandEncoder().createRenderPass(() -> "Blit render target", outputTexture, OptionalInt.empty())) {
          renderPass.setPipeline(pipeline);
          RenderSystem.bindDefaultUniforms(renderPass);
          renderPass.setIndexBuffer(indexBuffer, indices.type());
          renderPass.bindTexture("InSampler", target.getColorTextureView(), RenderSystem.getSamplerCache().getClampToEdge(filter));
-         renderPass.drawIndexed(6, 1, 0, 0, 0);
+         renderPass.drawIndexed(6, 1, 0, 0);
       }
    }
 
@@ -257,7 +258,7 @@ public final class RenderUtils implements ClientAccess {
          bottom = previousTop;
       }
 
-      BufferBuilder vertices = MeshBuffer.create().begin(PrimitiveTopology.QUADS, DefaultVertexFormat.POSITION_COLOR);
+      BufferBuilder vertices = MeshBuffer.create().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
       vertices.addVertex(poses.last().pose(), left, bottom, z).setColor(color);
       vertices.addVertex(poses.last().pose(), right, bottom, z).setColor(color);
       vertices.addVertex(poses.last().pose(), right, top, z).setColor(color);
@@ -361,7 +362,20 @@ public final class RenderUtils implements ClientAccess {
    }
 
    public void flushEntities() {
-      ClientAccess.dioMinecraft.gameRenderer.featureRenderDispatcher().renderAllFeatures(ENTITY_SUBMIT_NODES);
+      if (entityFeatureDispatcher == null) {
+         var renderBuffers = ClientAccess.dioMinecraft.renderBuffers();
+         entityFeatureDispatcher = new net.minecraft.client.renderer.feature.FeatureRenderDispatcher(
+            ENTITY_SUBMIT_NODES,
+            ClientAccess.dioMinecraft.getModelManager(),
+            renderBuffers.bufferSource(),
+            ClientAccess.dioMinecraft.getAtlasManager(),
+            renderBuffers.outlineBufferSource(),
+            renderBuffers.crumblingBufferSource(),
+            ClientAccess.dioMinecraft.font,
+            ClientAccess.dioMinecraft.gameRenderer.getGameRenderState()
+         );
+      }
+      entityFeatureDispatcher.renderAllFeatures();
 
       ENTITY_BUFFERS.endBatch();
    }
@@ -380,13 +394,13 @@ public final class RenderUtils implements ClientAccess {
    }
 
    public static void applyCameraRotation(PoseStack poses) {
-      Camera camera = ClientAccess.dioMinecraft.gameRenderer.mainCamera();
+      Camera camera = ClientAccess.dioMinecraft.gameRenderer.getMainCamera();
       poses.mulPose(Axis.XP.rotationDegrees(camera.xRot()));
       poses.mulPose(Axis.YP.rotationDegrees(camera.yRot() + 180.0F));
    }
 
    public static void applyCameraRotation(Matrix4f matrix) {
-      Camera camera = ClientAccess.dioMinecraft.gameRenderer.mainCamera();
+      Camera camera = ClientAccess.dioMinecraft.gameRenderer.getMainCamera();
       matrix.rotate(Axis.XP.rotationDegrees(camera.xRot()));
       matrix.rotate(Axis.YP.rotationDegrees(camera.yRot() + 180.0F));
    }

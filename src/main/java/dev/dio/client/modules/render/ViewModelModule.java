@@ -149,7 +149,7 @@ public class ViewModelModule extends Module {
          if (openAdjust) {
             Minecraft minecraft = ClientAccess.dioMinecraft;
             ViewModelEditorScreen screen = new ViewModelEditorScreen(this);
-            minecraft.gui.setScreen(screen);
+            minecraft.setScreen(screen);
             this.adjustSetting.setValue(false);
          }
       };

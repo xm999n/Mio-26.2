@@ -21,13 +21,21 @@ import net.minecraft.client.renderer.rendertype.RenderType;
 public final class NameTagItemRenderer {
    private static final SubmitNodeStorage submitNodes = new SubmitNodeStorage();
    private static final NameTagBufferSource buffers = new NameTagBufferSource();
-   private static final FeatureRenderDispatcher featureDispatcher = new FeatureRenderDispatcher(
-      ClientAccess.dioMinecraft.gameRenderer.renderBuffers(),
-      ClientAccess.dioMinecraft.getModelManager(),
-      ClientAccess.dioMinecraft.getAtlasManager(),
-      ClientAccess.dioMinecraft.font,
-      ClientAccess.dioMinecraft.gameRenderer.gameRenderState()
-   );
+   private static final FeatureRenderDispatcher featureDispatcher = createFeatureDispatcher();
+
+   private static FeatureRenderDispatcher createFeatureDispatcher() {
+      var renderBuffers = ClientAccess.dioMinecraft.renderBuffers();
+      return new FeatureRenderDispatcher(
+         submitNodes,
+         ClientAccess.dioMinecraft.getModelManager(),
+         renderBuffers.bufferSource(),
+         ClientAccess.dioMinecraft.getAtlasManager(),
+         renderBuffers.outlineBufferSource(),
+         renderBuffers.crumblingBufferSource(),
+         ClientAccess.dioMinecraft.font,
+         ClientAccess.dioMinecraft.gameRenderer.getGameRenderState()
+      );
+   }
 
    private NameTagItemRenderer() {
    }
@@ -37,7 +45,7 @@ public final class NameTagItemRenderer {
    }
 
    public static void flush() {
-      featureDispatcher.renderAllFeatures(submitNodes);
+      featureDispatcher.renderAllFeatures();
       buffers.endBatch();
 
    }

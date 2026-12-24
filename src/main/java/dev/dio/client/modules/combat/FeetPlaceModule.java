@@ -9,8 +9,6 @@
 
 package dev.dio.client.modules.combat;
 
-import net.minecraft.world.entity.EntityTypes;
-
 import dev.dio.client.ClientAccess;
 import dev.dio.client.ClientContext;
 import dev.dio.client.events.PacketEvent;
@@ -648,7 +646,7 @@ public class FeetPlaceModule extends PlacementModule {
          }
       }
       if (event.getPacket() instanceof ClientboundAddEntityPacket entityPacket) {
-         if (entityPacket.getType() == EntityTypes.END_CRYSTAL) {
+         if (entityPacket.getType() == EntityType.END_CRYSTAL) {
             if (this.smartFaceSetting.getValue()) {
                double spawnX = entityPacket.getX();
                double spawnY = entityPacket.getY();

@@ -48,7 +48,7 @@ public final class MathUtils implements ClientAccess {
    public static float cameraRotationDifference(Vec3 targetPosition) {
       GameRenderer renderer = ClientAccess.dioMinecraft.gameRenderer;
 
-      Camera camera = renderer.mainCamera();
+      Camera camera = renderer.getMainCamera();
       float[] targetRotations = RotationManager.getRotationsToPosition(targetPosition);
       float cameraYaw = camera.yaw();
       float targetYaw = targetRotations[0];
@@ -154,7 +154,7 @@ public final class MathUtils implements ClientAccess {
    public static double getDistanceScale(Vec3 targetPosition, double scale) {
       GameRenderer renderer = ClientAccess.dioMinecraft.gameRenderer;
 
-      Camera camera = renderer.mainCamera();
+      Camera camera = renderer.getMainCamera();
       Vec3 cameraPosition = camera.position();
       return getDistanceScale(cameraPosition, targetPosition, scale);
    }
@@ -187,7 +187,7 @@ public final class MathUtils implements ClientAccess {
    public static double distanceToCamera(Vec3 targetPosition) {
       GameRenderer renderer = ClientAccess.dioMinecraft.gameRenderer;
 
-      Camera camera = renderer.mainCamera();
+      Camera camera = renderer.getMainCamera();
       Vec3 cameraPosition = camera.position();
       return cameraPosition.distanceTo(targetPosition);
    }

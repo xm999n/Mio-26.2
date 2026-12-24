@@ -26,7 +26,7 @@ import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.PoseStack.Pose;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.blaze3d.PrimitiveTopology;
+import com.mojang.blaze3d.vertex.VertexFormat;
 import java.awt.Color;
 import net.minecraft.client.Camera;
 import net.minecraft.util.ARGB;
@@ -168,11 +168,11 @@ final class AuraTargetRenderer implements ClientAccess {
 
    private void drawWireBox(WorldRenderEvent event, AABB bounds, int fillColor, int outlineColor) {
       MeshBuffer buffer = MeshDrawContext.getBuffer();
-      buffer.begin(PrimitiveTopology.QUADS, DefaultVertexFormat.POSITION_COLOR);
+      buffer.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
       PoseStack poseStack = event.getPoseStack();
       this.drawTargetVertices(poseStack, buffer, true, bounds, 32, fillColor, 1.0F);
       buffer.draw(ClientRenderTypes.worldFill());
-      buffer.begin(PrimitiveTopology.LINES, DefaultVertexFormat.POSITION_COLOR_NORMAL_LINE_WIDTH);
+      buffer.begin(VertexFormat.Mode.LINES, DefaultVertexFormat.POSITION_COLOR_NORMAL_LINE_WIDTH);
       poseStack = event.getPoseStack();
       this.drawTargetVertices(poseStack, buffer, false, bounds, 32, outlineColor, this.aura.lineWidthSetting.getValue());
       buffer.draw(ClientRenderTypes.worldLines());

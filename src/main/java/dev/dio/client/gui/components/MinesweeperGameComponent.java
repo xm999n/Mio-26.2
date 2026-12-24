@@ -22,7 +22,7 @@ import dev.dio.client.settings.options.MinesweeperDifficulty;
 
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.PrimitiveTopology;
+import com.mojang.blaze3d.vertex.VertexFormat;
 import java.awt.Color;
 import java.util.ArrayDeque;
 import java.util.HashSet;
@@ -212,7 +212,7 @@ public class MinesweeperGameComponent extends GridGameComponent {
          RenderStateManager.THROUGH_WALLS
       );
       SPRITE_BUFFER.begin(
-         PrimitiveTopology.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR
+         VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR
       );
       this.drawCellSprite(
          poseStack,

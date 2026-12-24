@@ -16,7 +16,7 @@ import com.mojang.blaze3d.pipeline.RenderTarget;
 public class BlurMaskPipeline extends ShaderPipeline {
 
    public BlurMaskPipeline() {
-      this(ClientAccess.dioMinecraft.gameRenderer.mainRenderTarget());
+      this(ClientAccess.dioMinecraft.getMainRenderTarget());
    }
 
    public BlurMaskPipeline(RenderTarget target) {

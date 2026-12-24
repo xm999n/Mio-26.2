@@ -57,7 +57,7 @@ public class VoidESPModule extends Module {
 
    private boolean shouldRemoveVoidBlock(BlockPos position) {
       GameRenderer gameRenderer = ClientAccess.dioMinecraft.gameRenderer;
-      Vec3 cameraPosition = (gameRenderer.mainCamera()).position();
+      Vec3 cameraPosition = (gameRenderer.getMainCamera()).position();
       Integer radiusValue = this.radiusSetting.getValue();
       if (!position.closerToCenterThan(cameraPosition, radiusValue.intValue())) {
          return true;
@@ -113,7 +113,7 @@ public class VoidESPModule extends Module {
 
       this.voidBlocks.removeIf((java.util.function.Predicate<net.minecraft.core.BlockPos>)this::shouldRemoveVoidBlock);
       GameRenderer gameRenderer = ClientAccess.dioMinecraft.gameRenderer;
-      Vec3 cameraPosition = (gameRenderer.mainCamera()).position();
+      Vec3 cameraPosition = (gameRenderer.getMainCamera()).position();
       float scanRadius = (this.radiusSetting.getValue()).intValue();
       Stream voidBlockStream = WorldUtils.streamSphereBlocks(cameraPosition, scanRadius).filter((java.util.function.Predicate<net.minecraft.core.BlockPos>)this::isVoidBlock);
       Set destinationBlocks = this.voidBlocks;
@@ -134,7 +134,7 @@ public class VoidESPModule extends Module {
 
          if (RotationManager.isVisible(box)) {
             GameRenderer gameRenderer = ClientAccess.dioMinecraft.gameRenderer;
-            Vec3 cameraPosition = (gameRenderer.mainCamera()).position();
+            Vec3 cameraPosition = (gameRenderer.getMainCamera()).position();
             Color fillColor = this.fillSetting.getValue();
             Color lineColor = this.lineSetting.getValue();
             Vec3 blockCenter = Vec3.atCenterOf(position);

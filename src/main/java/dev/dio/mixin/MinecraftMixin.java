@@ -187,8 +187,8 @@ public class MinecraftMixin {
    private boolean confirmGameClose(Minecraft client) {
       if (antiQuitModule.isToggled()
          && antiQuitModule.gameCloseSetting.getValue()) {
-         if (!(client.gui.screen() instanceof ConfirmGameCloseScreen)) {
-            client.gui.setScreen(new ConfirmGameCloseScreen());
+         if (!(client.screen instanceof ConfirmGameCloseScreen)) {
+            client.setScreen(new ConfirmGameCloseScreen());
          }
 
          return false;

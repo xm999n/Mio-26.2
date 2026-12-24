@@ -65,7 +65,7 @@ public class TracersModule extends Module {
 
    public boolean shouldSkip(Player player) {
       GameRenderer gameRenderer = ClientAccess.dioMinecraft.gameRenderer;
-      Vec3 capturedCameraPosition = (gameRenderer.mainCamera()).position();
+      Vec3 capturedCameraPosition = (gameRenderer.getMainCamera()).position();
       Vec3 playerPosition = player.position();
       double distance = capturedCameraPosition.distanceTo(playerPosition);
       if (player == ClientAccess.dioMinecraft.player) {

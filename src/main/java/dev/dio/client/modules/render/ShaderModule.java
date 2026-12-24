@@ -158,7 +158,7 @@ public class ShaderModule extends Module {
    private GpuBufferSlice getHandProjectionBuffer() {
       DeltaTracker deltaTracker = ClientAccess.dioMinecraft.getDeltaTracker();
       float partialTick = deltaTracker.getGameTimeDeltaPartialTick(true);
-      Camera camera = ClientAccess.dioMinecraft.gameRenderer.mainCamera();
+      Camera camera = ClientAccess.dioMinecraft.gameRenderer.getMainCamera();
       ProjectionMatrixBuffer projectionBuffer = ClientAccess.dioMinecraft.gameRenderer.hud3dProjectionMatrixBuffer;
       int width = (ClientAccess.dioMinecraft.getWindow()).getWidth();
       int height = (ClientAccess.dioMinecraft.getWindow()).getHeight();
@@ -180,8 +180,8 @@ public class ShaderModule extends Module {
       }
 
       PoseStack poseStack = event.getPoseStack();
-      CameraRenderState cameraState = ClientAccess.dioMinecraft.gameRenderer.gameRenderState().levelRenderState.cameraRenderState;
-      Vec3 cameraPosition = (ClientAccess.dioMinecraft.gameRenderer.mainCamera()).position();
+      CameraRenderState cameraState = ClientAccess.dioMinecraft.gameRenderer.getGameRenderState().levelRenderState.cameraRenderState;
+      Vec3 cameraPosition = (ClientAccess.dioMinecraft.gameRenderer.getMainCamera()).position();
       float partialTick = event.getPartialTick();
       double xPartialTick = partialTick;
       double previousX = entity.xOld;
@@ -267,7 +267,7 @@ public class ShaderModule extends Module {
       ClientLevel level = ClientAccess.dioMinecraft.level;
       for (Entity entity : level.entitiesForRendering()) {
          if (this.isShaderTarget(entity)) {
-            Vec3 cameraPosition = (ClientAccess.dioMinecraft.gameRenderer.mainCamera()).position();
+            Vec3 cameraPosition = (ClientAccess.dioMinecraft.gameRenderer.getMainCamera()).position();
             Vec3 entityPosition = entity.position();
             double negativeDistanceSquared = -cameraPosition.distanceToSqr(entityPosition);
             ObjectArrayList<RenderTargetEntry> targetsForAdd = this.renderTargets;
@@ -289,8 +289,8 @@ public class ShaderModule extends Module {
       if (nameTagsEnabled) {
          NameTagsModule nameTagsForBlit = nameTagsModule;
          if (nameTagsForBlit.isToggled()) {
-            GpuTextureView mainColorTexture = (ClientAccess.dioMinecraft.gameRenderer.mainRenderTarget()).getColorTextureView();
-            nameTagTarget.blitAndBlendToTexture(mainColorTexture, ClientAccess.dioMinecraft.gameRenderer.mainRenderTarget().getDepthTextureView());
+            GpuTextureView mainColorTexture = (ClientAccess.dioMinecraft.getMainRenderTarget()).getColorTextureView();
+            nameTagTarget.blitAndBlendToTexture(mainColorTexture);
          }
       }
 
@@ -449,12 +449,12 @@ public class ShaderModule extends Module {
       GpuBufferSlice projectionBuffer = this.getHandProjectionBuffer();
       ProjectionType projectionType = ProjectionType.PERSPECTIVE;
       RenderSystem.setProjectionMatrix(projectionBuffer, projectionType);
-      Quaternionf cameraRotation = (ClientAccess.dioMinecraft.gameRenderer.mainCamera()).rotation();
+      Quaternionf cameraRotation = (ClientAccess.dioMinecraft.gameRenderer.getMainCamera()).rotation();
       Quaternionf inverseRotationDestination = new Quaternionf();
       Quaternionf inverseCameraRotation = cameraRotation.conjugate(inverseRotationDestination);
       Matrix4f viewMatrix = new Matrix4f();
       viewMatrix.rotation(inverseCameraRotation);
-      ClientAccess.dioMinecraft.gameRenderer.renderItemInHand(ClientAccess.dioMinecraft.gameRenderer.gameRenderState().levelRenderState.cameraRenderState, event.getPartialTick(), viewMatrix);
+      ClientAccess.dioMinecraft.gameRenderer.renderItemInHand(ClientAccess.dioMinecraft.gameRenderer.getGameRenderState().levelRenderState.cameraRenderState, event.getPartialTick(), viewMatrix);
       RenderSystem.restoreProjectionMatrix();
    }
 
@@ -482,7 +482,7 @@ public class ShaderModule extends Module {
          return false;
       }
 
-      boolean detachedView = (ClientAccess.dioMinecraft.gameRenderer.mainCamera()).isDetached();
+      boolean detachedView = (ClientAccess.dioMinecraft.gameRenderer.getMainCamera()).isDetached();
       if (!detachedView) {
          FreecamModule freecamForToggle = freecamModule;
          detachedView = freecamForToggle.isToggled();

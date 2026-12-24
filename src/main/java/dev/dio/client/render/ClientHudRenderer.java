@@ -27,7 +27,7 @@ public final class ClientHudRenderer implements ClientAccess {
       NameProtectModule.replacementBypassed = false;
 
       PoseStack poses = GuiProjectionUtils.toPoseStack(graphics);
-      if (!dioMinecraft.gameRenderer.gameRenderState().guiRenderState.isHudHidden
+      if (!dioMinecraft.options.hideGui
          && !dioMinecraft.debugEntries.isOverlayVisible()) {
          ClientAccess.eventBus.post(HudRenderEvent.Before.create(poses, graphics, RenderUtils.getPartialTick()));
          ClientAccess.eventBus.post(HudRenderEvent.create(poses, graphics, RenderUtils.getPartialTick()));

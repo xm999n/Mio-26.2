@@ -37,8 +37,4 @@ public interface GameRendererAccessor {
 
    @Invoker("bobHurt")
    void dio$bobViewHurt(CameraRenderState cameraState, PoseStack poses);
-
-   @Mutable
-   @Accessor("mainRenderTarget")
-   void dio$setMainRenderTarget(RenderTarget mainRenderTarget);
 }

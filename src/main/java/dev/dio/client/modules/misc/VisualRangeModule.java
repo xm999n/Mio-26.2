@@ -9,8 +9,6 @@
 
 package dev.dio.client.modules.misc;
 
-import net.minecraft.world.entity.EntityTypes;
-
 import dev.dio.client.ClientAccess;
 import dev.dio.client.ClientContext;
 import dev.dio.client.events.ClientChunkCacheReplaceWithPacketDataEvent;
@@ -297,7 +295,7 @@ public class VisualRangeModule extends Module {
       PacketEvent.Receive event
    ) {
       if (!(event.getPacket() instanceof ClientboundAddEntityPacket packet)
-         || packet.getType() != EntityTypes.ENDER_PEARL) {
+         || packet.getType() != EntityType.ENDER_PEARL) {
          return;
       }
       Setting<Boolean> enderPearlsOption = this.enderPearlsSetting;

@@ -200,7 +200,7 @@ public final class FontRenderer implements ClientAccess {
       ImmediateDioBufferSource buffers = new ImmediateDioBufferSource(2048);
       prepared.visit(new net.minecraft.client.gui.Font.GlyphVisitor() {
          @Override
-         public void acceptRenderable(net.minecraft.client.gui.font.TextRenderable renderable) {
+         public void acceptGlyph(net.minecraft.client.gui.font.TextRenderable.Styled renderable) {
             net.minecraft.client.renderer.rendertype.RenderType renderType = renderable.renderType(displayMode);
             renderable.render(poses.last().pose(), buffers.getBuffer(renderType), 15728880, false);
          }

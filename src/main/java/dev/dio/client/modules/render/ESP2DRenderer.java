@@ -55,7 +55,7 @@ final class ESP2DRenderer implements ClientAccess {
    }
 
    void render(HudRenderEvent event, Iterable<Entity> entities) {
-      Vec3 camera = dioMinecraft.gameRenderer.mainCamera().position();
+      Vec3 camera = dioMinecraft.gameRenderer.getMainCamera().position();
       this.targets.clear();
       for (Entity entity : entities) {
          if (this.module.renderHelper.shouldRenderEntity(entity) && !(entity instanceof net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownEnderpearl)) {

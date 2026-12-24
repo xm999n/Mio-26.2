@@ -32,7 +32,7 @@ public class DisconnectConfirmationScreen extends ConfirmScreen {
       ClientAccess {
       @Override
       public void accept(boolean confirmed) {
-         ClientAccess.dioMinecraft.gui.setScreen(null);
+         ClientAccess.dioMinecraft.setScreen(null);
          if (confirmed) {
             this.confirmationAction.run();
          }

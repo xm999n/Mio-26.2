@@ -1259,7 +1259,7 @@ public class SpeedMineModule extends Module {
       boolean lastBreakWasShulker = this.extraBreakTracker.getLastBlock() instanceof ShulkerBoxBlock;
 
       boolean blockedByContainer = RotationManager.is2b2tMode()
-         && ClientAccess.dioMinecraft.gui.screen() instanceof AbstractContainerScreen;
+         && ClientAccess.dioMinecraft.screen instanceof AbstractContainerScreen;
       currentMiningPosition = this.miningPos;
 
       boolean canContinueMining = WorldUtils.canMineBlock(currentMiningPosition);

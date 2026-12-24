@@ -176,7 +176,7 @@ public class ClientScreen extends Screen implements ClientAccess {
          }
 
          if (this.parentScreen != null) {
-            ClientAccess.dioMinecraft.gui.setScreen(
+            ClientAccess.dioMinecraft.setScreen(
                this.parentScreen
             );
          } else {
@@ -589,7 +589,7 @@ public class ClientScreen extends Screen implements ClientAccess {
    }
 
    public void open() {
-      if (ClientAccess.dioMinecraft.gui.screen() instanceof ClientScreen previousScreen) {
+      if (ClientAccess.dioMinecraft.screen instanceof ClientScreen previousScreen) {
          this.setParentScreen(
             previousScreen.parentScreen
          );
@@ -597,11 +597,11 @@ public class ClientScreen extends Screen implements ClientAccess {
          this.skipOpeningTransition = true;
       } else {
          this.setParentScreen(
-            ClientAccess.dioMinecraft.gui.screen()
+            ClientAccess.dioMinecraft.screen
          );
       }
 
-      ClientAccess.dioMinecraft.gui.setScreen(this);
+      ClientAccess.dioMinecraft.setScreen(this);
    }
 
    public void closeWithTransition() {

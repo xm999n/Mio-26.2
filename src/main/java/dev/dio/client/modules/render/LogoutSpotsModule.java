@@ -357,7 +357,7 @@ public class LogoutSpotsModule extends Module {
                if (dimension == WorldUtils.getDimension()) {
                   AABB distanceBox = entry.getValue().boundingBox;
                   Vec3 capturedBoxCenter = distanceBox.getCenter();
-                  Vec3 cameraPosition = (ClientAccess.dioMinecraft.gameRenderer.mainCamera()).position();
+                  Vec3 cameraPosition = (ClientAccess.dioMinecraft.gameRenderer.getMainCamera()).position();
                   double distance = capturedBoxCenter.distanceTo(cameraPosition);
                   Float maximumDistance = this.distanceSetting.getValue();
                   if (distance > maximumDistance.floatValue()) {
@@ -402,7 +402,7 @@ public class LogoutSpotsModule extends Module {
                         );
                         RenderUtils modelRenderer = RenderUtils.INSTANCE;
 
-                        RenderBuffers renderBuffers = ClientAccess.dioMinecraft.gameRenderer.renderBuffers();
+                        RenderBuffers renderBuffers = ClientAccess.dioMinecraft.renderBuffers();
                         modelRenderer.renderEntity(
                            playerModel, 1.0F, poses, RenderUtils.getEntityBuffers()
                         );
@@ -471,7 +471,7 @@ public class LogoutSpotsModule extends Module {
                      }
 
                      GameRenderer tagGameRenderer = ClientAccess.dioMinecraft.gameRenderer;
-                     Camera tagCamera = tagGameRenderer.mainCamera();
+                     Camera tagCamera = tagGameRenderer.getMainCamera();
                      Vec3 capturedTagCameraPosition = tagCamera.position();
                      Setting<Float> textScaleOption = this.textScaleSetting;
                      Float configuredTextScale = textScaleOption.getValue();

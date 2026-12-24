@@ -36,7 +36,7 @@ public class KeyboardHandlerMixin {
    private void postKeyPressEvent(
       long windowHandle, int action, KeyEvent keyEvent, CallbackInfo callback
    ) {
-      if (keyEvent.key() >= 0 && this.minecraft.gui.screen() == null && action == 1) {
+      if (keyEvent.key() >= 0 && this.minecraft.screen == null && action == 1) {
          InputPressEvent event = new InputPressEvent(keyEvent.key(), false);
          ClientAccess.eventBus
             .post(event);
@@ -50,7 +50,7 @@ public class KeyboardHandlerMixin {
    public void postCharTypedEvent(
       long windowHandle, CharacterEvent characterEvent, CallbackInfo callback
    ) {
-      if (this.minecraft.gui.screen() == null && windowHandle == this.minecraft.getWindow().handle()) {
+      if (this.minecraft.screen == null && windowHandle == this.minecraft.getWindow().handle()) {
          KeyboardHandlerCharTypedEvent event = new KeyboardHandlerCharTypedEvent(characterEvent.codepoint());
          ClientAccess.eventBus
             .post(event);

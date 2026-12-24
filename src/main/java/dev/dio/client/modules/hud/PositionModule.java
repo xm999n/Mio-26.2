@@ -191,7 +191,7 @@ public class PositionModule extends HudWidgetModule {
                Vec3 displayPosition = ClientAccess.dioMinecraft.player.position();
                FreecamModule freecamForEnabledCheck = freecam;
                if (freecamForEnabledCheck.isToggled()) {
-                  Camera camera = ClientAccess.dioMinecraft.gameRenderer.mainCamera();
+                  Camera camera = ClientAccess.dioMinecraft.gameRenderer.getMainCamera();
                   Vec3 cameraPosition = camera.position();
                   double playerHeight = ClientAccess.dioMinecraft.player.getBbHeight();
                   displayPosition = cameraPosition.subtract(0.0D, playerHeight, 0.0D);

@@ -10,7 +10,7 @@
 package dev.dio.client.render;
 
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import com.mojang.blaze3d.PrimitiveTopology;
+import com.mojang.blaze3d.vertex.VertexFormat;
 import java.util.function.BiConsumer;
 
 public enum EntityRenderRelation {
@@ -19,7 +19,7 @@ public enum EntityRenderRelation {
    ENEMY;
 
    private final MeshBuffer meshBuffer = MeshBuffer.create()
-      .setFormat(PrimitiveTopology.QUADS, DefaultVertexFormat.POSITION_TEX);
+      .setFormat(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
 
    public MeshBuffer getMeshBuffer() {
       return this.meshBuffer;

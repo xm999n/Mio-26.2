@@ -112,7 +112,7 @@ public final class HighlightCommand extends Command {
    public void onWorldRender(WorldRenderEvent.Main event) {
       if (this.trackedPosition != null) {
          GameRenderer gameRenderer = ClientAccess.dioMinecraft.gameRenderer;
-         Camera camera = gameRenderer.mainCamera();
+         Camera camera = gameRenderer.getMainCamera();
          Vec3 cameraPosition = camera.position();
          Vec3 targetPosition = this.trackedPosition;
 

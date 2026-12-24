@@ -208,7 +208,7 @@ public class MapModule extends HudWidgetModule {
       PoseStack poses, ChunkPos chunk, Color color
    ) {
       GameRenderer gameRenderer = ClientAccess.dioMinecraft.gameRenderer;
-      Camera camera = gameRenderer.mainCamera();
+      Camera camera = gameRenderer.getMainCamera();
       Vec3 cameraPosition = camera.position();
       double cameraCoordinate = cameraPosition.x;
       float cameraOffsetX = (float)(cameraCoordinate - chunk.getMinBlockX());
@@ -267,7 +267,7 @@ public class MapModule extends HudWidgetModule {
 
             float rotationOffset = 45.0F;
             GameRenderer gameRenderer = ClientAccess.dioMinecraft.gameRenderer;
-            Camera camera = gameRenderer.mainCamera();
+            Camera camera = gameRenderer.getMainCamera();
             float rotationDegrees = rotationOffset + camera.yRot();
             Quaternionf arrowRotation = rotationAxis.rotationDegrees(rotationDegrees);
             poses.mulPose((Quaternionfc)arrowRotation);
@@ -293,7 +293,7 @@ public class MapModule extends HudWidgetModule {
                256,
                pointerArgb
             );
-            RenderBuffers renderBuffers = ClientAccess.dioMinecraft.gameRenderer.renderBuffers();
+            RenderBuffers renderBuffers = ClientAccess.dioMinecraft.renderBuffers();
             DioBufferSource bufferSource = RenderUtils.getEntityBuffers();
             bufferSource.endBatch();
          }

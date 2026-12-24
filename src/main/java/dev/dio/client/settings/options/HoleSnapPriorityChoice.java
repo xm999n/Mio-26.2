@@ -33,7 +33,7 @@ public enum HoleSnapPriorityChoice implements ClientAccess, NamedEntry {
    })),
    CROSSHAIR("Crosshair", Comparator.comparing((HoleInfo hole) -> {
       GameRenderer gameRenderer = ClientAccess.dioMinecraft.gameRenderer;
-      Camera camera = gameRenderer.mainCamera();
+      Camera camera = gameRenderer.getMainCamera();
       float cameraYaw = camera.yaw();
 
       BlockPos block = hole.pos();

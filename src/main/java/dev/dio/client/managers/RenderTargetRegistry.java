@@ -29,7 +29,7 @@ public final class RenderTargetRegistry implements ClientAccess {
 
    public static RenderTarget createRenderTarget(String name, int scale) {
       Window window = ClientAccess.dioMinecraft.getWindow();
-      TextureTarget target = new TextureTarget(name, Math.max(1, window.getWidth() / scale), Math.max(1, window.getHeight() / scale), true, com.mojang.blaze3d.GpuFormat.RGBA8_UNORM);
+      TextureTarget target = new TextureTarget(name, Math.max(1, window.getWidth() / scale), Math.max(1, window.getHeight() / scale), true);
       renderTargets.add(new ScaledTarget(target, scale));
       return target;
    }

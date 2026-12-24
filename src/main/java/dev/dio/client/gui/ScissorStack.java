@@ -116,8 +116,8 @@ public final class ScissorStack implements ClientAccess {
             .mul(framebufferScale)
             .sub(0.0, 0.0, 0.0, 1.0);
 
-         int targetWidth = ClientAccess.dioMinecraft.gameRenderer.mainRenderTarget().width;
-         int targetHeight = ClientAccess.dioMinecraft.gameRenderer.mainRenderTarget().height;
+         int targetWidth = ClientAccess.dioMinecraft.getMainRenderTarget().width;
+         int targetHeight = ClientAccess.dioMinecraft.getMainRenderTarget().height;
          int x0 = Math.max((int)framebufferBoundsScratch.x, 0);
          int y0 = Math.max((int)framebufferBoundsScratch.y, 0);
          int x1 = Math.min((int)framebufferBoundsScratch.x + (int)framebufferBoundsScratch.z, targetWidth);

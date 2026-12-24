@@ -188,7 +188,7 @@ public final class CommandRegistry extends Registry<Command> implements ClientAc
       }
       Minecraft minecraft = ClientAccess.dioMinecraft;
       ChatScreen chatScreen = new ChatScreen("", false);
-      minecraft.gui.setScreen(chatScreen);
+      minecraft.setScreen(chatScreen);
    }
 
    private Optional<LiteralArgumentBuilder> createMatchingModuleCommand(Command command) {

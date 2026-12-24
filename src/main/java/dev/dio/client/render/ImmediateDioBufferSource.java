@@ -34,7 +34,7 @@ public final class ImmediateDioBufferSource implements DioBufferSource {
    @Override
    public VertexConsumer getBuffer(RenderType renderType) {
       return this.buffers.computeIfAbsent(renderType, type -> MeshBuffer.create(this.capacity)
-         .setFormat(type.primitiveTopology(), type.format()));
+         .setFormat(type.mode(), type.format()));
    }
 
    @Override

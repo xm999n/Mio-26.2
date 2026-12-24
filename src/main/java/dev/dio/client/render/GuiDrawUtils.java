@@ -17,7 +17,7 @@ import com.mojang.blaze3d.platform.Lighting.Entry;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.blaze3d.PrimitiveTopology;
+import com.mojang.blaze3d.vertex.VertexFormat;
 import java.awt.Color;
 import net.minecraft.network.chat.Component;
 import net.minecraft.CrashReport;
@@ -53,10 +53,10 @@ public final class GuiDrawUtils implements ClientAccess {
 
    static {
       quadBuffer.setFormat(
-         PrimitiveTopology.QUADS, DefaultVertexFormat.POSITION_COLOR
+         VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR
       );
       lineBuffer.setFormat(
-         PrimitiveTopology.LINES, DefaultVertexFormat.POSITION_COLOR_NORMAL_LINE_WIDTH
+         VertexFormat.Mode.LINES, DefaultVertexFormat.POSITION_COLOR_NORMAL_LINE_WIDTH
       );
    }
 
@@ -119,12 +119,12 @@ public final class GuiDrawUtils implements ClientAccess {
          int depthScale = 1;
          if (renderState.usesBlockLight()) {
             ClientAccess.dioMinecraft.gameRenderer
-               .lighting()
+               .getLighting()
                .setupFor(Entry.ITEMS_3D);
             depthScale = 16;
          } else {
             ClientAccess.dioMinecraft.gameRenderer
-               .lighting()
+               .getLighting()
                .setupFor(Entry.ITEMS_FLAT);
          }
 

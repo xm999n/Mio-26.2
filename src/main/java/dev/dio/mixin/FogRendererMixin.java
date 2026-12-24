@@ -10,7 +10,7 @@
 package dev.dio.mixin;
 
 import com.llamalad7.mixinextras.sugar.Local;
-import com.mojang.blaze3d.buffers.GpuBufferSlice.MappedView;
+import com.mojang.blaze3d.buffers.GpuBuffer.MappedView;
 import com.mojang.blaze3d.systems.RenderSystem;
 import dev.dio.client.ClientContext;
 import dev.dio.client.modules.render.NoRenderModule;
@@ -28,7 +28,6 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.At.Shift;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
@@ -53,12 +52,7 @@ public abstract class FogRendererMixin {
 
    @Inject(
       method = "setupFog",
-      at = @At(
-         value = "INVOKE",
-         target = "Lcom/mojang/blaze3d/systems/RenderSystem;getDevice()Lcom/mojang/blaze3d/systems/GpuDevice;",
-         shift = Shift.BEFORE,
-         remap = false
-      )
+      at = @At("RETURN")
    )
    private void applyNoRenderFogSettings(
       Camera camera, int renderDistance, DeltaTracker deltaTracker, float ignoredSetupFloat, ClientLevel level, CallbackInfoReturnable<FogData> callback, @Local FogData fogData
@@ -91,9 +85,9 @@ public abstract class FogRendererMixin {
          Color backgroundColor = skyboxModule.backgroundSetting.getValue();
          Vector4f skyColor = new Vector4f(backgroundColor.getRed(), backgroundColor.getGreen(), backgroundColor.getBlue(), backgroundColor.getAlpha()).div(255.0F);
 
-         try (MappedView mappedBuffer = skyboxModule.getSkyFogBuffer()
-               .currentBuffer()
-               .map(false, true)) {
+         try (MappedView mappedBuffer = RenderSystem.getDevice()
+               .createCommandEncoder()
+               .mapBuffer(skyboxModule.getSkyFogBuffer().currentBuffer(), false, true)) {
             this.updateBuffer(
                mappedBuffer.data(),
                0,

@@ -48,10 +48,10 @@ import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.LevelTargetBundle;
-
-
+import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.WeatherEffectRenderer;
+import net.minecraft.client.renderer.chunk.ChunkSectionsToRender;
 import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
@@ -105,10 +105,14 @@ public abstract class LevelRendererMixin implements ClientAccess, LevelRendererF
    private Stack<RenderTarget> entityOutlineTargetStack;
    @Unique
    private Stack<ResourceHandle<RenderTarget>> entityOutlineHandleStack;
+   @Unique
+   private LevelRenderState dio$outlineState;
+   @Unique
+   private boolean dio$outlineCancelled;
 
    // Mojang leaves the weather render pass lambda unnamed.
    @WrapWithCondition(
-      method = "method_62216(Lcom/mojang/blaze3d/buffers/GpuBufferSlice;IF)V",
+      method = "lambda$addWeatherPass$0(Lcom/mojang/blaze3d/buffers/GpuBufferSlice;I)V",
       at = @At(
          value = "INVOKE",
          target = "Lnet/minecraft/client/renderer/WeatherEffectRenderer;render(Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/client/renderer/state/level/WeatherRenderState;)V"
@@ -123,7 +127,7 @@ public abstract class LevelRendererMixin implements ClientAccess, LevelRendererF
             != AmbienceModule.WeatherChoice.CLEAR;
    }
 
-   @Inject(method = "render", at = @At("RETURN"))
+   @Inject(method = "renderLevel", at = @At("RETURN"))
    private void renderWorldEvents(
       GraphicsResourceAllocator allocator,
       DeltaTracker deltaTracker,
@@ -133,6 +137,7 @@ public abstract class LevelRendererMixin implements ClientAccess, LevelRendererF
       GpuBufferSlice inputBuffer,
       Vector4f inputColor,
       boolean renderFlag2,
+      ChunkSectionsToRender chunkSections,
       CallbackInfo callback
    ) {
       PoseStack poses = new PoseStack();
@@ -152,7 +157,7 @@ public abstract class LevelRendererMixin implements ClientAccess, LevelRendererF
          beforeDepthEvent
       );
       RenderUtils.clearDepth(
-         ClientAccess.dioMinecraft.gameRenderer.mainRenderTarget()
+         ClientAccess.dioMinecraft.getMainRenderTarget()
       );
       RenderUtils.setRenderColor(1.0F, 1.0F, 1.0F, 1.0F);
       WorldRenderEvent.Main mainEvent = WorldRenderEvent.Main.create(
@@ -162,7 +167,7 @@ public abstract class LevelRendererMixin implements ClientAccess, LevelRendererF
          mainEvent
       );
       RenderUtils.clearDepth(
-         ClientAccess.dioMinecraft.gameRenderer.mainRenderTarget()
+         ClientAccess.dioMinecraft.getMainRenderTarget()
       );
       WorldRenderEvent.Overlay overlayEvent = WorldRenderEvent.Overlay.create(
          poses, partialTick
@@ -174,26 +179,9 @@ public abstract class LevelRendererMixin implements ClientAccess, LevelRendererF
       RenderSystem.setShaderFog(previousFog);
    }
 
-   // 26.2 submits everything through SubmitNodeStorage instead of a BufferSource:
-   // submitFeatures(...) is the equivalent "entities are about to be submitted" anchor.
-   @Inject(
-      method = "render",
-      at = @At(
-         value = "INVOKE",
-         target = "Lnet/minecraft/client/renderer/LevelRenderer;submitFeatures(Lnet/minecraft/client/renderer/state/level/LevelRenderState;Lnet/minecraft/client/renderer/SubmitNodeCollector;Z)V",
-         shift = Shift.BEFORE
-      )
-   )
+   @Inject(method = "submitEntities", at = @At("HEAD"))
    private void postBeforeBufferSourceEvent(
-      GraphicsResourceAllocator allocator,
-      DeltaTracker deltaTracker,
-      boolean renderFlag1,
-      CameraRenderState cameraState,
-      Matrix4fc inputMatrix,
-      GpuBufferSlice inputBuffer,
-      Vector4f inputColor,
-      boolean renderFlag2,
-      CallbackInfo callback
+      PoseStack poseStack, LevelRenderState renderState, SubmitNodeCollector collector, CallbackInfo callback
    ) {
       PoseStack poses = new PoseStack();
       RenderUtils.applyCameraRotation(poses);
@@ -209,7 +197,7 @@ public abstract class LevelRendererMixin implements ClientAccess, LevelRendererF
       method = "renderLevel",
       at = @At(
          value = "INVOKE",
-         target = "Lnet/minecraft/client/renderer/LevelRenderer;addMainPass(Lcom/mojang/blaze3d/framegraph/FrameGraphBuilder;Lnet/minecraft/client/renderer/culling/Frustum;Lorg/joml/Matrix4f;Lcom/mojang/blaze3d/buffers/GpuBufferSlice;ZLnet/minecraft/client/renderer/state/LevelRenderState;Lnet/minecraft/client/DeltaTracker;Lnet/minecraft/util/profiling/ProfilerFiller;)V",
+         target = "Lnet/minecraft/client/renderer/LevelRenderer;addMainPass(Lcom/mojang/blaze3d/framegraph/FrameGraphBuilder;Lnet/minecraft/client/renderer/culling/Frustum;Lorg/joml/Matrix4fc;Lcom/mojang/blaze3d/buffers/GpuBufferSlice;ZLnet/minecraft/client/renderer/state/level/LevelRenderState;Lnet/minecraft/client/DeltaTracker;Lnet/minecraft/util/profiling/ProfilerFiller;Lnet/minecraft/client/renderer/chunk/ChunkSectionsToRender;)V",
          shift = Shift.BEFORE
       )
    )
@@ -217,13 +205,12 @@ public abstract class LevelRendererMixin implements ClientAccess, LevelRendererF
       GraphicsResourceAllocator allocator,
       DeltaTracker deltaTracker,
       boolean renderFlag1,
-      Camera camera,
-      Matrix4f inputMatrix1,
-      Matrix4f inputMatrix2,
-      Matrix4f inputMatrix3,
+      CameraRenderState cameraState,
+      Matrix4fc inputMatrix,
       GpuBufferSlice inputBuffer,
       Vector4f inputColor,
       boolean renderFlag2,
+      ChunkSectionsToRender chunkSections,
       CallbackInfo callback,
       @Local FrameGraphBuilder frameGraph
    ) {
@@ -251,42 +238,40 @@ public abstract class LevelRendererMixin implements ClientAccess, LevelRendererF
       }
    }
 
-   // Mojang leaves the world render pass lambda unnamed.
-   @WrapWithCondition(
-      method = "method_62214(Lcom/mojang/blaze3d/buffers/GpuBufferSlice;Lnet/minecraft/client/renderer/state/LevelRenderState;Lnet/minecraft/util/profiling/ProfilerFiller;Lorg/joml/Matrix4f;Lcom/mojang/blaze3d/resource/ResourceHandle;Lcom/mojang/blaze3d/resource/ResourceHandle;ZLcom/mojang/blaze3d/resource/ResourceHandle;Lcom/mojang/blaze3d/resource/ResourceHandle;)V",
-      at = @At(
-         value = "INVOKE",
-         target = "Lnet/minecraft/client/renderer/LevelRenderer;submitBlockOutline(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/level/LevelRenderState;)V"
-      )
-   )
-   private boolean shouldRenderBlockOutline(
-      LevelRenderer renderer, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, LevelRenderState renderState
+   @Inject(method = "renderBlockOutline", at = @At("HEAD"), cancellable = true)
+   private void shouldRenderBlockOutline(
+      MultiBufferSource.BufferSource bufferSource, PoseStack poseStack, boolean renderOnTop, LevelRenderState renderState, CallbackInfo callback
    ) {
-      if (!(ClientAccess.dioMinecraft.hitResult instanceof BlockHitResult)) {
-         return true;
+      if (this.dio$outlineState != renderState) {
+         this.dio$outlineState = renderState;
+         this.dio$outlineCancelled = false;
+         if (ClientAccess.dioMinecraft.hitResult instanceof BlockHitResult) {
+            BlockPos blockPos = ((BlockHitResult)ClientAccess.dioMinecraft.hitResult)
+               .getBlockPos();
+            BlockOutlineRenderEvent event = new BlockOutlineRenderEvent(
+               poseStack, null, blockPos, ClientAccess.dioMinecraft.level.getBlockState(blockPos)
+            );
+            ClientAccess.eventBus.post(
+               event
+            );
+            this.dio$outlineCancelled = event.isCancelled();
+         }
       }
-
-      BlockPos blockPos = ((BlockHitResult)ClientAccess.dioMinecraft.hitResult)
-         .getBlockPos();
-      BlockOutlineRenderEvent event = new BlockOutlineRenderEvent(
-         poseStack, null, blockPos, ClientAccess.dioMinecraft.level.getBlockState(blockPos)
-      );
-      ClientAccess.eventBus.post(
-         event
-      );
-      return !event.isCancelled();
+      if (this.dio$outlineCancelled) {
+         callback.cancel();
+      }
    }
 
    // 26.2 的「失明/黑暗遮挡天空」已移到 Camera.extractRenderState，对应注入见 CameraMixin。
 
-   @ModifyExpressionValue(method = "renderLevel", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/LocalPlayer;isSpectator()Z"))
+   @ModifyExpressionValue(method = "update", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/LocalPlayer;isSpectator()Z"))
    private boolean applyCameraSpectatorOverride(boolean originalSpectator) {
       return freecam.isToggled()
-         || (viewClip.isToggled() && ClientAccess.dioMinecraft.gameRenderer.mainCamera().isDetached())
+         || (viewClip.isToggled() && ClientAccess.dioMinecraft.gameRenderer.getMainCamera().isDetached())
          || originalSpectator;
    }
 
-   @Inject(method = "render", at = @At("HEAD"))
+   @Inject(method = "renderLevel", at = @At("HEAD"))
    private void captureWorldRenderState(
       GraphicsResourceAllocator allocator,
       DeltaTracker deltaTracker,
@@ -296,17 +281,19 @@ public abstract class LevelRendererMixin implements ClientAccess, LevelRendererF
       GpuBufferSlice inputBuffer,
       Vector4f inputColor,
       boolean renderFlag2,
+      ChunkSectionsToRender chunkSections,
       CallbackInfo callback
    ) {
       RenderUtils.setPartialTick(deltaTracker.getGameTimeDeltaPartialTick(false));
       this.worldPoseStack = new PoseStack();
+      this.dio$outlineState = null;
       if (cameraState.cullFrustum != null) {
          RotationManager.setFrustum(cameraState.cullFrustum);
       }
    }
 
    // Mojang leaves the background color render pass lambda unnamed.
-   @ModifyExpressionValue(method = "method_62218(Lorg/joml/Vector4f;)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/ARGB;colorFromFloat(FFFF)I"))
+   @ModifyExpressionValue(method = "lambda$renderLevel$0(Lorg/joml/Vector4f;)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/ARGB;colorFromFloat(FFFF)I"))
    private int applySkyboxBackgroundColor(int originalColor) {
       return skyboxModule.isToggled()
             && skyboxModule.isCurrentDimensionEnabled()
@@ -320,7 +307,7 @@ public abstract class LevelRendererMixin implements ClientAccess, LevelRendererF
 
    // Mojang leaves the sky render pass lambda unnamed.
    @ModifyArgs(
-      method = "method_62215(Lcom/mojang/blaze3d/buffers/GpuBufferSlice;Lnet/minecraft/client/renderer/state/SkyRenderState;Lnet/minecraft/client/renderer/SkyRenderer;)V",
+      method = "lambda$addSkyPass$0(Lcom/mojang/blaze3d/buffers/GpuBufferSlice;Lnet/minecraft/client/renderer/state/level/SkyRenderState;Lnet/minecraft/client/renderer/SkyRenderer;)V",
       at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/systems/RenderSystem;setShaderFog(Lcom/mojang/blaze3d/buffers/GpuBufferSlice;)V")
    )
    private static void applySkyFogSlice(Args arguments) {
@@ -338,7 +325,7 @@ public abstract class LevelRendererMixin implements ClientAccess, LevelRendererF
       method = "submitEntities",
       at = @At(
          value = "INVOKE",
-         target = "Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;submit(Lnet/minecraft/client/renderer/entity/state/EntityRenderState;Lnet/minecraft/client/renderer/state/CameraRenderState;DDDLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;)V"
+         target = "Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;submit(Lnet/minecraft/client/renderer/entity/state/EntityRenderState;Lnet/minecraft/client/renderer/state/level/CameraRenderState;DDDLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;)V"
       )
    )
    private boolean shouldSubmitVisibleEntity(
@@ -380,7 +367,7 @@ public abstract class LevelRendererMixin implements ClientAccess, LevelRendererF
    }
 
    @ModifyExpressionValue(
-      method = "renderLevel",
+      method = "extractLevel",
       at = @At(value = "INVOKE", target = "Lnet/minecraft/world/attribute/EnvironmentAttributeProbe;getValue(Lnet/minecraft/world/attribute/EnvironmentAttribute;F)Ljava/lang/Object;", ordinal = 1)
    )
    private Object applyCloudHeight(Object originalHeight) {
@@ -388,7 +375,7 @@ public abstract class LevelRendererMixin implements ClientAccess, LevelRendererF
    }
 
    @ModifyExpressionValue(
-      method = "renderLevel",
+      method = "extractLevel",
       at = @At(value = "INVOKE", target = "Lnet/minecraft/world/attribute/EnvironmentAttributeProbe;getValue(Lnet/minecraft/world/attribute/EnvironmentAttribute;F)Ljava/lang/Object;", ordinal = 0)
    )
    private Object applyCloudColor(Object originalColor) {
@@ -399,7 +386,7 @@ public abstract class LevelRendererMixin implements ClientAccess, LevelRendererF
          : originalColor;
    }
 
-   @Inject(method = "render", at = @At("HEAD"))
+   @Inject(method = "renderLevel", at = @At("HEAD"))
    private void hideGuiForFreecamHands(
       GraphicsResourceAllocator allocator,
       DeltaTracker deltaTracker,
@@ -409,18 +396,19 @@ public abstract class LevelRendererMixin implements ClientAccess, LevelRendererF
       GpuBufferSlice inputBuffer,
       Vector4f inputColor,
       boolean renderFlag2,
+      ChunkSectionsToRender chunkSections,
       CallbackInfo callback
    ) {
       if (freecam.shouldHideHands()
          && IrisShaderBridge.isHandRendererAvailable()) {
          this.savedHideGui = new AtomicBoolean();
          this.savedHideGui
-            .setPlain(ClientAccess.dioMinecraft.gameRenderer.gameRenderState().guiRenderState.isHudHidden);
-         ClientAccess.dioMinecraft.gameRenderer.gameRenderState().guiRenderState.isHudHidden = true;
+            .setPlain(ClientAccess.dioMinecraft.gameRenderer.getGameRenderState().optionsRenderState.hideGui);
+         ClientAccess.dioMinecraft.gameRenderer.getGameRenderState().optionsRenderState.hideGui = true;
       }
    }
 
-   @Inject(method = "render", at = @At("RETURN"))
+   @Inject(method = "renderLevel", at = @At("RETURN"))
    private void restoreGuiAfterFreecamHands(
       GraphicsResourceAllocator allocator,
       DeltaTracker deltaTracker,
@@ -430,42 +418,27 @@ public abstract class LevelRendererMixin implements ClientAccess, LevelRendererF
       GpuBufferSlice inputBuffer,
       Vector4f inputColor,
       boolean renderFlag2,
+      ChunkSectionsToRender chunkSections,
       CallbackInfo callback
    ) {
       if (freecam.shouldHideHands()
          && this.savedHideGui != null) {
-         ClientAccess.dioMinecraft.gameRenderer.gameRenderState().guiRenderState.isHudHidden = this.savedHideGui
+         ClientAccess.dioMinecraft.gameRenderer.getGameRenderState().optionsRenderState.hideGui = this.savedHideGui
             .getPlain();
          this.savedHideGui = null;
       }
    }
 
-   @Inject(
-      method = "renderLevel",
-      at = @At(
-         value = "INVOKE_ASSIGN",
-         target = "Lnet/minecraft/client/renderer/LevelRenderer;prepareCullFrustum(Lorg/joml/Matrix4f;Lorg/joml/Matrix4f;Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/client/renderer/culling/Frustum;"
-      )
-   )
-   private void captureCullFrustum(
-      GraphicsResourceAllocator allocator,
-      DeltaTracker deltaTracker,
-      boolean renderFlag1,
-      Camera camera,
-      Matrix4f inputMatrix1,
-      Matrix4f inputMatrix2,
-      Matrix4f inputMatrix3,
-      GpuBufferSlice inputBuffer,
-      Vector4f inputColor,
-      boolean renderFlag2,
-      CallbackInfo callback,
-      @Local Frustum frustum
-   ) {
-      RotationManager.setFrustum(frustum);
-   }
-
    @Inject(method = "<init>", at = @At("TAIL"))
-   private void initializeFramebufferStacks(CallbackInfo callback) {
+   private void initializeFramebufferStacks(
+      net.minecraft.client.Minecraft minecraft,
+      EntityRenderDispatcher entityRenderDispatcher,
+      net.minecraft.client.renderer.blockentity.BlockEntityRenderDispatcher blockEntityRenderDispatcher,
+      net.minecraft.client.renderer.RenderBuffers renderBuffers,
+      net.minecraft.client.renderer.state.GameRenderState gameRenderState,
+      net.minecraft.client.renderer.feature.FeatureRenderDispatcher featureRenderDispatcher,
+      CallbackInfo callback
+   ) {
       this.entityOutlineTargetStack = new ObjectArrayList<>();
       this.entityOutlineHandleStack = new ObjectArrayList<>();
    }

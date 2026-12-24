@@ -181,7 +181,7 @@ public class ArrowsModule extends Module {
                if (!effectTimes.containsKey(recentEffect)) {
                   MobEffect effectValueSnapshot = (MobEffect)effectType.value();
                   int amplifier;
-                  if (!effectValueSnapshot.isInstantaneous()) {
+                  if (!effectValueSnapshot.isInstantenous()) {
                      amplifier = effect.getAmplifier();
                   } else {
                      amplifier = 0;

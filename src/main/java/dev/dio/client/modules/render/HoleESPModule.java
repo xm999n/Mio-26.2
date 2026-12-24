@@ -69,7 +69,7 @@ public class HoleESPModule extends Module {
       double currentPlayerY = ClientAccess.dioMinecraft.player.getY();
 
       double interpolatedPlayerY = Mth.lerp(renderPartialTick, previousPlayerY, currentPlayerY);
-      Vec3 cameraPosition = (ClientAccess.dioMinecraft.gameRenderer.mainCamera()).position();
+      Vec3 cameraPosition = (ClientAccess.dioMinecraft.gameRenderer.getMainCamera()).position();
 
       AABB ownBlockBounds = new AABB(ownBlockPosition());
       HoleManager holeManagerSnapshot = ClientContext.holeManager;

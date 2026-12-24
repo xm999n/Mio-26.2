@@ -9,8 +9,6 @@
 
 package dev.dio.client.modules.render;
 
-import net.minecraft.world.entity.EntityTypes;
-
 import dev.dio.client.ClientAccess;
 import dev.dio.client.events.CameraSetupEvent;
 import dev.dio.client.events.EventHandler;
@@ -85,7 +83,7 @@ public class AnimationsModule extends Module {
 
    public void resetCrystalModelVisibility() {
       EndCrystal crystal = new EndCrystal(
-         EntityTypes.END_CRYSTAL, ClientAccess.dioMinecraft.level
+         EntityType.END_CRYSTAL, ClientAccess.dioMinecraft.level
       );
       EntityRenderDispatcher dispatcherSnapshot = ClientAccess.dioMinecraft.getEntityRenderDispatcher();
       EndCrystalRenderer renderer = (EndCrystalRenderer)dispatcherSnapshot.<EndCrystal>getRenderer(crystal);
@@ -192,7 +190,7 @@ public class AnimationsModule extends Module {
       Vec3 currentPosition = this.cameraPosition;
       Vec3 interpolatedPosition = this.previousCameraPosition.lerp(currentPosition, partialTick);
       GameRenderer gameRenderer = ClientAccess.dioMinecraft.gameRenderer;
-      Camera camera = gameRenderer.mainCamera();
+      Camera camera = gameRenderer.getMainCamera();
       float currentEyeHeight = camera.eyeHeight;
       float previousEyeHeight = camera.eyeHeightOld;
       float eyeHeight = Mth.lerp(partialTick, previousEyeHeight, currentEyeHeight);

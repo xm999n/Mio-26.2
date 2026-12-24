@@ -113,7 +113,7 @@ public class ActionCommand extends Command {
 
             Runnable attackAction = () -> ((MinecraftAccessor)ClientAccess.dioMinecraft)
                .attack();
-            if (ClientAccess.dioMinecraft.gui.screen() instanceof ChatScreen) {
+            if (ClientAccess.dioMinecraft.screen instanceof ChatScreen) {
                this.scheduleRotationTask(attackAction);
             } else {
                attackAction.run();
@@ -132,7 +132,7 @@ public class ActionCommand extends Command {
 
             Runnable interactAction = () -> ((MinecraftAccessor)ClientAccess.dioMinecraft)
                .interact();
-            if (ClientAccess.dioMinecraft.gui.screen() instanceof ChatScreen) {
+            if (ClientAccess.dioMinecraft.screen instanceof ChatScreen) {
                this.scheduleRotationTask(interactAction);
             } else {
                interactAction.run();

@@ -9,8 +9,6 @@
 
 package dev.dio.client.gui.registry;
 
-import net.minecraft.world.entity.EntityTypes;
-
 import dev.dio.client.gui.panels.Panel;
 import dev.dio.client.render.GuiDrawUtils;
 import dev.dio.client.gui.components.ComponentFlag;
@@ -227,7 +225,7 @@ class RegistryEntryComponent<E> extends ButtonComponent {
 
    private static ItemStack createIconStack(Identifier identifier, Object entry) {
       if (entry instanceof EntityType entityType) {
-         if (entityType == EntityTypes.ITEM) {
+         if (entityType == EntityType.ITEM) {
             return Items.STICK.getDefaultInstance();
          }
 

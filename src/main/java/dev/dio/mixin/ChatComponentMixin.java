@@ -99,7 +99,7 @@ public abstract class ChatComponentMixin implements ClientAccess, VisibleChatLin
          this.pendingMessageSignature = messageSignature;
          if (messageSignature != null && messageSignature.asByteBuffer().getInt() < 0) {
             try {
-               ClientAccess.dioMinecraft.gui.hud.getChat()
+               ClientAccess.dioMinecraft.gui.getChat()
                   .trimmedMessages
                   .removeIf(candidateLine -> candidateLine != null && ((ChatLineAccess)(Object)candidateLine).getSignature() != null && ((ChatLineAccess)(Object)candidateLine).getSignature().equals(messageSignature));
             } catch (ConcurrentModificationException ignoredConcurrentModification) {

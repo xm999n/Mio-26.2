@@ -9,8 +9,6 @@
 
 package dev.dio.client.modules.render;
 
-import com.mojang.blaze3d.PrimitiveTopology;
-
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -157,7 +155,7 @@ public class TrajectoriesModule extends Module {
       if (paths.isEmpty()) return;
       Color color = this.colorSetting.getValue();
       float lineWidth = this.lineWidthSetting.getValue();
-      BufferBuilder buffer = MeshBuffer.create().begin(PrimitiveTopology.LINES, DefaultVertexFormat.POSITION_COLOR_NORMAL_LINE_WIDTH);
+      BufferBuilder buffer = MeshBuffer.create().begin(VertexFormat.Mode.LINES, DefaultVertexFormat.POSITION_COLOR_NORMAL_LINE_WIDTH);
       RenderType previousRenderType = MeshDrawContext.getRenderType();
       try {
          for (TrajectoryPath path : paths) path.render(event, buffer, color, lineWidth);

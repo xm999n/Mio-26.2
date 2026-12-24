@@ -11,8 +11,6 @@ package dev.dio.client.render;
 
 import dev.dio.client.render.MeshDrawContext;
 
-import com.mojang.blaze3d.PrimitiveTopology;
-
 import dev.dio.client.managers.RenderStateManager;
 
 import dev.dio.client.ClientAccess;
@@ -59,7 +57,7 @@ public class RenderTargetShaderStage implements ClientAccess, ShaderStage {
 
    protected void drawFullscreenQuad() {
       VertexFormat vertexFormat = DefaultVertexFormat.POSITION;
-      PrimitiveTopology quadMode = PrimitiveTopology.QUADS;
+      VertexFormat.Mode quadMode = VertexFormat.Mode.QUADS;
 
       BufferBuilder vertices = MeshBuffer.create().begin(quadMode, vertexFormat);
 

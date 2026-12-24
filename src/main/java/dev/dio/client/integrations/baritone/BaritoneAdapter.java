@@ -137,7 +137,7 @@ public final class BaritoneAdapter implements ClientAccess, BaritoneBridge {
          siblings = copiedMessage.getSiblings();
          siblings.addFirst(ChatUtils.createPrefix());
          Gui gui = ClientAccess.dioMinecraft.gui;
-         ChatComponent chat = gui.hud.getChat();
+         ChatComponent chat = gui.getChat();
          GuiMessageTag tag = ChatUtils.MESSAGE_TAG;
          chat.addPlayerMessage(copiedMessage, null, tag);
       };

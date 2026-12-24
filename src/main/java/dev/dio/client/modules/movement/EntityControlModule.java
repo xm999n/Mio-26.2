@@ -127,7 +127,7 @@ public class EntityControlModule extends Module {
             boat.setNoGravity(true);
          }
          boolean descend = KeyUtils.isPhysicallyDown(ClientAccess.dioMinecraft.options.keySprint);
-         if (ClientAccess.dioMinecraft.gui.screen() instanceof ChatScreen || ClientAccess.dioMinecraft.gui.screen() instanceof ClientScreen) {
+         if (ClientAccess.dioMinecraft.screen instanceof ChatScreen || ClientAccess.dioMinecraft.screen instanceof ClientScreen) {
             descend = false;
          }
          if (pathMotion != null) {

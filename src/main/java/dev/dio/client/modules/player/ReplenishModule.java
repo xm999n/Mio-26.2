@@ -87,7 +87,7 @@ public class ReplenishModule extends Module {
             source = candidate;
          }
       }
-      if (xCarryModule.isToggled() && !(ClientAccess.dioMinecraft.gui.screen() instanceof InventoryScreen)) {
+      if (xCarryModule.isToggled() && !(ClientAccess.dioMinecraft.screen instanceof InventoryScreen)) {
          CraftingContainer crafting = ClientAccess.dioMinecraft.player.inventoryMenu.getCraftSlots();
          for (int slot = 0; slot < 4; slot++) {
             ItemStack candidate = crafting.getItem(slot);
@@ -135,7 +135,7 @@ public class ReplenishModule extends Module {
       if (MovementPhysics.isLocalPlayerMoving() && this.motionSetting.getValue()) return;
       if (player.getDeltaMovement().y() > 0.0D && this.fallingSetting.getValue()) return;
       if (multiTaskModule.isItemUseRestricted()) return;
-      boolean containerOpen = ClientAccess.dioMinecraft.gui.screen() instanceof AbstractContainerScreen;
+      boolean containerOpen = ClientAccess.dioMinecraft.screen instanceof AbstractContainerScreen;
       for (int slot = 0; slot < 9; slot++) {
          ItemStack stack = player.getInventory().getItem(slot);
          RememberedStack remembered = this.rememberedHotbar.get(slot);
@@ -147,7 +147,7 @@ public class ReplenishModule extends Module {
          }
          this.rememberedHotbar.set(slot, RememberedStack.from(stack));
       }
-      if (containerOpen && !(ClientAccess.dioMinecraft.gui.screen() instanceof InventoryScreen)) return;
+      if (containerOpen && !(ClientAccess.dioMinecraft.screen instanceof InventoryScreen)) return;
       for (int slot = 0; slot < 9; slot++) {
          if (this.replenishStack(slot)) {
             this.replenishTimer.reset();

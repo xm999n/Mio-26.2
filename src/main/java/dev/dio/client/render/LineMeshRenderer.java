@@ -14,7 +14,7 @@ import dev.dio.client.events.WorldRenderEvent;
 
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.PrimitiveTopology;
+import com.mojang.blaze3d.vertex.VertexFormat;
 import java.awt.Color;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
@@ -52,7 +52,7 @@ public final class LineMeshRenderer implements ClientAccess {
    }
 
    public static void begin(PoseStack poses, float width) {
-      vertices.begin(PrimitiveTopology.LINES, DefaultVertexFormat.POSITION_COLOR_NORMAL_LINE_WIDTH);
+      vertices.begin(VertexFormat.Mode.LINES, DefaultVertexFormat.POSITION_COLOR_NORMAL_LINE_WIDTH);
       poseStack = poses;
       pendingVertex = false;
       lineWidth = width;

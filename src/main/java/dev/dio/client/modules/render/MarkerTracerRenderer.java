@@ -26,7 +26,7 @@ import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.PoseStack.Pose;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.blaze3d.PrimitiveTopology;
+import com.mojang.blaze3d.vertex.VertexFormat;
 import com.mojang.math.Axis;
 import java.awt.Color;
 import java.util.Iterator;
@@ -126,7 +126,7 @@ public final class MarkerTracerRenderer extends TracerRenderer {
       Vec3 localPosition = ClientAccess.dioMinecraft.player.getPosition(tickDelta);
       if (cameraEntity != null) {
          MeshDrawContext.getBuffer().begin(
-            PrimitiveTopology.TRIANGLES, DefaultVertexFormat.POSITION_COLOR
+            VertexFormat.Mode.TRIANGLES, DefaultVertexFormat.POSITION_COLOR
          );
          ClientLevel level = ClientAccess.dioMinecraft.level;
          Iterator players = level.players().iterator();

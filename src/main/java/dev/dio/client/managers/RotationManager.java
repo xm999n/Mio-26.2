@@ -405,7 +405,7 @@ public final class RotationManager implements ClientAccess {
 
    public void requestRotation(float[] angles, int priority, boolean force) {
       if (antiCheat.is2b2tEnabled()
-         && ClientAccess.dioMinecraft.gui.screen() instanceof AbstractContainerScreen
+         && ClientAccess.dioMinecraft.screen instanceof AbstractContainerScreen
          && !force) {
          return;
       }

@@ -11,8 +11,6 @@ package dev.dio.client.render;
 
 import dev.dio.client.render.MeshDrawContext;
 
-import com.mojang.blaze3d.PrimitiveTopology;
-
 import dev.dio.client.managers.RenderStateManager;
 import dev.dio.client.managers.RenderTargetRegistry;
 import dev.dio.client.managers.ShaderRegistry;
@@ -119,7 +117,7 @@ public class PostProcessShaderPass extends BaseShaderPass {
 
    private void drawFullscreenQuad() {
       VertexFormat vertexFormat = DefaultVertexFormat.POSITION;
-      PrimitiveTopology quadMode = PrimitiveTopology.QUADS;
+      VertexFormat.Mode quadMode = VertexFormat.Mode.QUADS;
       BufferBuilder vertices = MeshBuffer.create().begin(quadMode, vertexFormat);
 
       vertices.addVertex(-1.0F, -1.0F, 0.0F);

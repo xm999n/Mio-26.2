@@ -9,8 +9,6 @@
 
 package dev.dio.client.modules.combat;
 
-import net.minecraft.world.entity.EntityTypes;
-
 import dev.dio.client.ClientAccess;
 import dev.dio.client.ClientContext;
 import dev.dio.client.events.AuraAttackEvent;
@@ -316,8 +314,8 @@ public final class AuraModule extends Module {
          this.sendAttack(capturedAttackTarget);
 
          boolean useMagnet = this.magnetSetting.getValue()
-         && this.target.getType() != EntityTypes.CREEPER
-         && this.target.getType() != EntityTypes.END_CRYSTAL;
+         && this.target.getType() != EntityType.CREEPER
+         && this.target.getType() != EntityType.END_CRYSTAL;
 
          if (this.rotateSetting.getValue() && useMagnet) {
             float[] rotations = RotationManager.getRotationsToEntity(this.target);
@@ -548,7 +546,7 @@ public final class AuraModule extends Module {
       if (RotationManager.is2b2tMode() && RotationManager.isMovementSyncEnabled() && wasSprinting && changeSprint) {
          changeSprint = false;
       }
-      if (target.getType() == EntityTypes.END_CRYSTAL) {
+      if (target.getType() == EntityType.END_CRYSTAL) {
          changeSprint = false;
       }
       if (changeSprint) {

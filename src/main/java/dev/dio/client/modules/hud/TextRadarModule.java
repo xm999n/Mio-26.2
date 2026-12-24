@@ -227,7 +227,7 @@ public class TextRadarModule extends HudWidgetModule {
          case 1:
             ToDoubleFunction<Entity> angleMetric = entity -> {
                GameRenderer gameRenderer = ClientAccess.dioMinecraft.gameRenderer;
-               Camera camera = gameRenderer.mainCamera();
+               Camera camera = gameRenderer.getMainCamera();
                float cameraYaw = camera.yRot();
 
                float targetYaw = RotationManager.getRotationsToEntity(entity)[0];

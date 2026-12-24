@@ -13,8 +13,6 @@ import dev.dio.client.render.MeshBuffer;
 
 import dev.dio.client.render.MeshDrawContext;
 
-import com.mojang.blaze3d.PrimitiveTopology;
-
 import java.util.Set;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -95,7 +93,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownEnderpearl;
 import net.minecraft.world.item.Item;
@@ -183,7 +180,7 @@ public class ESPModule extends Module {
    private final LootedStorageTracker lootedStorage;
    private Block currentlyRenderingBlock;
    private void refreshBlockEntityCache() {
-      Vec3 cameraPosition = ClientAccess.dioMinecraft.gameRenderer.mainCamera().position();
+      Vec3 cameraPosition = ClientAccess.dioMinecraft.gameRenderer.getMainCamera().position();
       this.visibleBlockEntities.clear();
       Iterator<BlockEntity> blockEntities = ClientContext.worldStateManager.getBlockEntities().iterator();
       while (blockEntities.hasNext()) {
@@ -254,7 +251,7 @@ public class ESPModule extends Module {
          Vec3 positionSnapshot = groupBounds.getCenter();
          Vec3 labelPosition = positionSnapshot.add(0.0, 0.5D, 0.0);
          GameRenderer gameRenderer = ClientAccess.dioMinecraft.gameRenderer;
-         positionSnapshot = (gameRenderer.mainCamera()).position();
+         positionSnapshot = (gameRenderer.getMainCamera()).position();
          double scaleAsDouble = (this.scaleSetting.getValue()).floatValue();
          Vec3 cameraForScale = positionSnapshot;
          double labelScale = MathUtils.getDistanceScale(cameraForScale, labelPosition, scaleAsDouble);
@@ -320,7 +317,7 @@ public class ESPModule extends Module {
       Vec3 cameraPosition = ClientAccess.dioMinecraft.getEntityRenderDispatcher().camera.position();
       PoseStack poses = event.getPoseStack();
       VertexFormat lineFormat = DefaultVertexFormat.POSITION_COLOR_NORMAL_LINE_WIDTH;
-      PrimitiveTopology lineMode = PrimitiveTopology.LINES;
+      VertexFormat.Mode lineMode = VertexFormat.Mode.LINES;
       BufferBuilder lineBuffer = MeshBuffer.create().begin(lineMode, lineFormat);
       LevelLightEngine levelLightEngine = ClientAccess.dioMinecraft.level.getLightEngine();
       LightLayer blockLightLayer = LightLayer.BLOCK;
@@ -337,10 +334,10 @@ public class ESPModule extends Module {
                ResourceKey<Biome> mushroomFields = Biomes.MUSHROOM_FIELDS;
                boolean mushroomBiome = biome.is(mushroomFields);
                ClientLevel spawnLevel = ClientAccess.dioMinecraft.level;
-               EntityType<?> spawnType = EntityTypes.ZOMBIE;
+               EntityType<?> spawnType = EntityType.ZOMBIE;
                if (state.isValidSpawn(spawnLevel, position, spawnType)
                   && !mushroomBiome) {
-                  Vec3 distanceCameraPosition = (ClientAccess.dioMinecraft.gameRenderer.mainCamera()).position();
+                  Vec3 distanceCameraPosition = (ClientAccess.dioMinecraft.gameRenderer.getMainCamera()).position();
                   Vec3 blockCenter = Vec3.atCenterOf(position);
                   double cameraDistance = distanceCameraPosition.distanceTo(blockCenter);
                   double distancePastFadeStart = cameraDistance - 8.0D;
@@ -401,7 +398,7 @@ public class ESPModule extends Module {
       if (!ListFilterMode.matches(itemSelection, selectedItem, itemListOption.getValue())) {
          return;
       }
-      Vec3 cameraPosition = (ClientAccess.dioMinecraft.gameRenderer.mainCamera()).position();
+      Vec3 cameraPosition = (ClientAccess.dioMinecraft.gameRenderer.getMainCamera()).position();
       double itemDistance = (itemEntity.position()).distanceTo(cameraPosition);
       Integer configuredRange = this.rangeSetting.getValue();
       if (itemDistance > configuredRange.intValue()) {
@@ -550,8 +547,8 @@ public class ESPModule extends Module {
       (event.getPoseStack()).pushPose();
 
       this.renderingBlockEntities = true;
-      CameraRenderState cameraRenderState = ClientAccess.dioMinecraft.gameRenderer.gameRenderState().levelRenderState.cameraRenderState;
-      Vec3 cameraPosition = ClientAccess.dioMinecraft.gameRenderer.mainCamera().position();
+      CameraRenderState cameraRenderState = ClientAccess.dioMinecraft.gameRenderer.getGameRenderState().levelRenderState.cameraRenderState;
+      Vec3 cameraPosition = ClientAccess.dioMinecraft.gameRenderer.getMainCamera().position();
       ColorOutlineBufferSource renderTarget = ShaderRegistry.getBufferSource();
       EntityCullingOverrides.disableCulling();
       if (this.blockRefreshTimer.hasElapsedAndReset(10L)) {
@@ -585,7 +582,7 @@ public class ESPModule extends Module {
             renderTarget.setColorArgb(opaqueColor.hashCode());
             BlockEntityRenderDispatcher extractDispatcherSnapshot = ClientAccess.dioMinecraft.getBlockEntityRenderDispatcher();
             float partialTick = event.getPartialTick();
-            BlockEntityRenderState blockRenderState = extractDispatcherSnapshot.tryExtractRenderState(blockEntity, partialTick, null, false);
+            BlockEntityRenderState blockRenderState = extractDispatcherSnapshot.tryExtractRenderState(blockEntity, partialTick, null);
             if (blockRenderState != null) {
                BlockEntityRenderDispatcher rendererLookupDispatcherSnapshot = ClientAccess.dioMinecraft.getBlockEntityRenderDispatcher();
                if (rendererLookupDispatcherSnapshot.getRenderer(blockRenderState) != null) {
@@ -603,7 +600,6 @@ public class ESPModule extends Module {
             java.util.List<net.minecraft.client.renderer.block.dispatch.BlockStateModelPart> fallbackParts = fallbackModel.setupModel(new Matrix4f(), false);
             net.minecraft.client.renderer.block.BlockStateModelSet fallbackModelSet = ClientAccess.dioMinecraft.getModelManager().getBlockStateModelSet();
             fallbackModelSet.get(fallbackState).collectParts(net.minecraft.util.RandomSource.create(fallbackState.getBlock().hashCode()), fallbackParts);
-            fallbackModel.blockLightCoords = net.minecraft.util.LightCoordsUtil.FULL_BRIGHT;
             PoseStack fallbackPoses = event.getPoseStack();
             ColorSubmitNodeStorage fallbackNodes = ShaderRegistry.getSubmitNodes();
             fallbackModel.submit(fallbackPoses, fallbackNodes, net.minecraft.util.LightCoordsUtil.FULL_BRIGHT, 0, opaqueColor.hashCode());

@@ -16,13 +16,12 @@ import com.mojang.blaze3d.vertex.ByteBufferBuilder;
 import com.mojang.blaze3d.vertex.MeshData;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.VertexFormat;
-import com.mojang.blaze3d.PrimitiveTopology;
 import net.minecraft.client.renderer.rendertype.RenderType;
 
 public class MeshBuffer implements VertexConsumer {
    private final ByteBufferBuilder byteBuffer;
    protected BufferBuilder builder;
-   private PrimitiveTopology mode;
+   private VertexFormat.Mode mode;
    private VertexFormat format;
 
    public static MeshBuffer create(int capacity) {
@@ -98,7 +97,7 @@ public class MeshBuffer implements VertexConsumer {
    }
 
    public MeshBuffer setFormat(
-      PrimitiveTopology mode, VertexFormat format
+      VertexFormat.Mode mode, VertexFormat format
    ) {
       this.mode = mode;
       this.format = format;
@@ -123,7 +122,7 @@ public class MeshBuffer implements VertexConsumer {
       }
    }
 
-   public BufferBuilder begin(PrimitiveTopology mode, VertexFormat format) {
+   public BufferBuilder begin(VertexFormat.Mode mode, VertexFormat format) {
       this.builder = new BufferBuilder(
          this.byteBuffer, mode, format
       );

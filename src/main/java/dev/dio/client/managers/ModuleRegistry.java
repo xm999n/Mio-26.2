@@ -417,7 +417,7 @@ public final class ModuleRegistry extends Registry<Module> implements ClientAcce
          if (keybind.mode() == Keybind.Mode.TOGGLE) {
             continue;
          }
-         if (ClientAccess.dioMinecraft.gui.screen() != null && module.isToggled() != holdBinding) {
+         if (ClientAccess.dioMinecraft.screen != null && module.isToggled() != holdBinding) {
             continue;
          }
          boolean shouldToggle = holdBinding == KeyUtils.isPhysicallyDown(keybind);

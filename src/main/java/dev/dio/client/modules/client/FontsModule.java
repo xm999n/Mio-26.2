@@ -51,7 +51,7 @@ public class FontsModule extends Module {
 
    private static final Runnable RELOAD_RENDERER = () -> {
       if (ClientAccess.dioMinecraft.player != null
-         || ClientAccess.dioMinecraft.gui.screen() instanceof ClientScreen) {
+         || ClientAccess.dioMinecraft.screen instanceof ClientScreen) {
          FontRenderer.INSTANCE.setRenderer(FontRenderer.INSTANCE.createRenderer());
       }
    };

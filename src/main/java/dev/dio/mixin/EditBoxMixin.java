@@ -17,7 +17,7 @@ import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(EditBox.class)
 public class EditBoxMixin {
-   @ModifyExpressionValue(method = "renderWidget", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/components/EditBox;isBordered()Z", ordinal = 0))
+   @ModifyExpressionValue(method = "extractWidgetRenderState", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/components/EditBox;isBordered()Z", ordinal = 0))
    public boolean dio$hideSearchBoxBorder(boolean original) {
       EditBox editBox = (EditBox)(Object)this;
       return editBox == ChestSearchController.searchBox ? false : original;

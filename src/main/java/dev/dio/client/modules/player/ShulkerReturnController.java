@@ -65,7 +65,7 @@ public class ShulkerReturnController extends ChestStealerController {
    }
 
    public void onContainerSlotUpdate(int containerId, ItemStack stack) {
-      Screen screen = ClientAccess.dioMinecraft.gui.screen();
+      Screen screen = ClientAccess.dioMinecraft.screen;
       if (!InventoryUtils.isEnderChestScreen(screen)) {
          if (containerId == ClientAccess.dioMinecraft.player.inventoryMenu.containerId) {
             for (TrackedShulker trackedShulker : this.trackedShulkers) {
@@ -80,7 +80,7 @@ public class ShulkerReturnController extends ChestStealerController {
    public void onInventoryMouseClick(
       MultiPlayerGameModeHandleInventoryMouseClickEvent event
    ) {
-      Screen screen = ClientAccess.dioMinecraft.gui.screen();
+      Screen screen = ClientAccess.dioMinecraft.screen;
       if (InventoryUtils.isEnderChestScreen(screen)
          && !this.handlingReturnClick) {
          AbstractContainerMenu menu = ClientAccess.dioMinecraft.player.containerMenu;
@@ -199,7 +199,7 @@ public class ShulkerReturnController extends ChestStealerController {
 
    public void tick() {
       this.returnedThisTick = false;
-      Screen screen = ClientAccess.dioMinecraft.gui.screen();
+      Screen screen = ClientAccess.dioMinecraft.screen;
       if (!InventoryUtils.isEnderChestScreen(screen)) {
          this.leftEnderChest = true;
          while (!this.pendingShulkers.isEmpty()) {

@@ -131,7 +131,7 @@ public final class BaritoneCommand extends Command {
 
             BaritoneBridge pathingController = ClientContext.baritoneBridge;
             GameRenderer renderer = ClientAccess.dioMinecraft.gameRenderer;
-            Camera camera = renderer.mainCamera();
+            Camera camera = renderer.getMainCamera();
             BlockPos cameraPosition = camera.blockPosition();
             pathingController.pathTo(cameraPosition);
             return 1;

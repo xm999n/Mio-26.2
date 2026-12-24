@@ -9,8 +9,6 @@
 
 package dev.dio.client.modules.combat;
 
-import net.minecraft.world.entity.EntityTypes;
-
 import dev.dio.client.modules.movement.ElytraFlyModule.InfDurabilityChoice;
 import dev.dio.client.modules.movement.ElytraFlyModule.ModeChoice;
 
@@ -240,7 +238,7 @@ public class AutoArmorModule extends Module {
 
    private static void updateJumpToggle(AutoArmorModule owner) {
       KeyMapping jumpKey = ClientAccess.dioMinecraft.options.keyJump;
-      boolean jumpDown = jumpKey.isDown() && ClientAccess.dioMinecraft.gui.screen() == null;
+      boolean jumpDown = jumpKey.isDown() && ClientAccess.dioMinecraft.screen == null;
 
       if (ClientContext.playerStateTracker.getGroundedTicks() > 1) {
          owner.jumpToggleActive = false;
@@ -271,7 +269,7 @@ public class AutoArmorModule extends Module {
       }
       this.updateNearestAdultPiglinDistance();
       this.updateArmorSafetyState();
-      Screen currentScreen = ClientAccess.dioMinecraft.gui.screen();
+      Screen currentScreen = ClientAccess.dioMinecraft.screen;
 
       if (!this.isArmorScreenAllowed(currentScreen)) return;
       ElapsedTimer delayTimer = this.swapDelayTimer;
@@ -420,7 +418,7 @@ public class AutoArmorModule extends Module {
       DataComponentType<Equippable> equippableType = DataComponents.EQUIPPABLE;
       Object equippableComponent = stack.get(equippableType);
       if (equippableComponent instanceof Equippable equippable) {
-         EntityType playerType = EntityTypes.PLAYER;
+         EntityType playerType = EntityType.PLAYER;
          if (equippable.canBeEquippedBy(playerType.builtInRegistryHolder())) {
             if (!(stack.getItem() instanceof BlockItem)) {
                EquipmentSlot equipmentSlot = equippable.slot();

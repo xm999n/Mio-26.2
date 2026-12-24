@@ -56,7 +56,6 @@ import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.protocol.game.ClientboundPlayerCombatKillPacket;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -119,7 +118,7 @@ public class KillEffectsModule extends Module {
          }
 
          LightningBolt lightning = new LightningBolt(
-            EntityTypes.LIGHTNING_BOLT, ClientAccess.dioMinecraft.level
+            EntityType.LIGHTNING_BOLT, ClientAccess.dioMinecraft.level
          );
          lightning.setPos(position);
          lightning.snapTo(position);

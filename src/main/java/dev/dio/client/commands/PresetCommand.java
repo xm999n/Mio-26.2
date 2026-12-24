@@ -191,7 +191,7 @@ public final class PresetCommand extends Command {
          command.scheduleRotationTask((Runnable)() -> {
             Minecraft minecraft = ClientAccess.dioMinecraft;
             PresetScreen screen = new PresetScreen();
-            minecraft.gui.setScreen(screen);
+            minecraft.setScreen(screen);
          });
          return 1;
       });

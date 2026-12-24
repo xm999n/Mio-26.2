@@ -217,7 +217,7 @@ public class TooltipsModule extends Module {
                         ShulkerPreviewScreen previewScreen = new ShulkerPreviewScreen(
                            previewMenu, previewInventory, previewTitle, event.getScreen()
                         );
-                        capturedScreenClient.gui.setScreen(previewScreen);
+                        capturedScreenClient.setScreen(previewScreen);
                      }
                   }
 
@@ -362,7 +362,7 @@ public class TooltipsModule extends Module {
 
    @EventHandler
    private void onLocalPlayerTickEvent(LocalPlayerTickEvent event) {
-      Screen screen = ClientAccess.dioMinecraft.gui.screen();
+      Screen screen = ClientAccess.dioMinecraft.screen;
       if (!(screen instanceof AbstractContainerScreen) || ((AbstractContainerScreenAccessor)screen).dio$getFocusedSlot() == null) {
 
          this.setTooltipColor(null);

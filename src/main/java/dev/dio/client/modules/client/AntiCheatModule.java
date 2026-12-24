@@ -203,7 +203,7 @@ public class AntiCheatModule extends PermanentModule {
                copiedItems.forEach(this::reverseBundleContents);
                List<net.minecraft.world.item.ItemStackTemplate> reversedTemplates = copiedItems.reversed()
                   .stream()
-                  .map(net.minecraft.world.item.ItemStackTemplate::fromStack)
+                  .map(net.minecraft.world.item.ItemStackTemplate::fromNonEmptyStack)
                   .toList();
                BundleContents replacement = new BundleContents(reversedTemplates);
                stack.set(DataComponents.BUNDLE_CONTENTS, replacement);

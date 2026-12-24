@@ -27,7 +27,7 @@ public class ScreenshotMixin {
    private static ExtraScreenshotModule extraScreenshotModule = ClientContext.getModule(ExtraScreenshotModule.class);
 
    // Mojang leaves the screenshot save lambda unnamed.
-   @Inject(method = "method_22691(Lcom/mojang/blaze3d/platform/NativeImage;Ljava/io/File;Ljava/util/function/Consumer;)V", at = @At("HEAD"), cancellable = true)
+   @Inject(method = "lambda$grab$1(Lcom/mojang/blaze3d/platform/NativeImage;Ljava/io/File;Ljava/util/function/Consumer;)V", at = @At("HEAD"), cancellable = true)
    private static void processExtraScreenshot(
       NativeImage image, File directory, Consumer messageConsumer, CallbackInfo callback
    ) {

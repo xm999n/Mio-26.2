@@ -44,7 +44,7 @@ import net.minecraft.client.gui.screens.ChatScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.ItemInHandRenderer;
-
+import net.minecraft.client.renderer.RenderBuffers;
 import net.minecraft.client.renderer.ScreenEffectRenderer;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -99,9 +99,9 @@ public abstract class GameRendererMixin {
 
    @Inject(method = "<init>", at = @At("RETURN"))
    public void initializeShaderRegistry(
-      Minecraft client, ItemInHandRenderer handRenderer, net.minecraft.client.resources.model.ModelManager modelManager, CallbackInfo callback
+      Minecraft client, ItemInHandRenderer handRenderer, RenderBuffers renderBuffers, net.minecraft.client.resources.model.ModelManager modelManager, CallbackInfo callback
    ) {
-      ClientContext.shaderRegistry = new ShaderRegistry(((GameRenderer)(Object)this).mainRenderTarget());
+      ClientContext.shaderRegistry = new ShaderRegistry(client.getMainRenderTarget());
    }
 
    @Inject(method = "bobHurt", at = @At("HEAD"), cancellable = true)
@@ -134,10 +134,7 @@ public abstract class GameRendererMixin {
    private void captureWorldProjectionMatrix(
       DeltaTracker deltaTracker,
       CallbackInfo callback,
-      @Local(ordinal = 0) Matrix4f projectionMatrix,
-      @Local(ordinal = 1) Matrix4f unusedSecondMatrix,
-      @Local(ordinal = 1) float unusedRenderFloat,
-      @Local PoseStack poses
+      @Local(ordinal = 0) Matrix4f projectionMatrix
    ) {
       RenderUtils.WORLD_PROJECTION_MATRIX.set(projectionMatrix);
    }
@@ -167,20 +164,6 @@ public abstract class GameRendererMixin {
 
       poseStack.translate(x * multiplier, y * multiplier, z * multiplier);
       return false;
-   }
-
-   @ModifyReturnValue(method = "getFov", at = @At(value = "RETURN", ordinal = 1))
-   private float applyZoomAndViewModelFov(
-      float originalFov, @Local(argsOnly = true) boolean useFovSetting
-   ) {
-      if (useFovSetting) {
-         return originalFov;
-      }
-
-      float zoomScale = 1.0F - zoom.getZoomBlend();
-      return viewmodel.isToggled() && viewmodel.viewModelFovSetting.getValue()
-         ? (viewmodel.fovAmountSetting.getValue()).intValue() * zoomScale
-         : originalFov * zoomScale;
    }
 
    @Inject(method = "renderItemInHand", at = @At("HEAD"), cancellable = true)
@@ -223,7 +206,7 @@ public abstract class GameRendererMixin {
          : originalLight;
    }
 
-   @WrapWithCondition(method = "renderLevel", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/ScreenEffectRenderer;submit(ZZFLnet/minecraft/client/renderer/SubmitNodeCollector;Z)V"))
+   @WrapWithCondition(method = "renderLevel", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/ScreenEffectRenderer;renderScreenEffect(ZZFLnet/minecraft/client/renderer/SubmitNodeCollector;Z)V"))
    private boolean shouldRenderScreenEffects(
       ScreenEffectRenderer renderer, boolean firstPerson, boolean sleeping, float partialTick, SubmitNodeCollector collector, boolean hideGui
    ) {
@@ -242,14 +225,14 @@ public abstract class GameRendererMixin {
       int mouseY = (int)minecraft.mouseHandler.getScaledYPos(window);
       GuiGraphicsExtractor graphics = new GuiGraphicsExtractor(
          minecraft,
-         ((GuiAccessor)minecraft.gui).dio$getGuiRenderState(),
+         minecraft.gameRenderer.getGameRenderState().guiRenderState,
          mouseX,
          mouseY
       );
-      Screen screen = minecraft.gui.screen();
+      Screen screen = minecraft.screen;
       RenderSystem.getScissorStateForRenderTypeDraws().disable();
       if (screen instanceof ClientScreen clientScreen) {
-         RenderUtils.clearDepth(minecraft.gameRenderer.mainRenderTarget());
+         RenderUtils.clearDepth(minecraft.getMainRenderTarget());
          GuiProjectionUtils.beginGuiProjection();
          try {
             clientScreen.dio$renderDeferred(graphics, mouseX, mouseY, RenderUtils.getPartialTick());
@@ -257,9 +240,9 @@ public abstract class GameRendererMixin {
             GuiProjectionUtils.restoreProjection();
          }
       } else if (screen == null && minecraft.level != null
-         && !minecraft.gameRenderer.gameRenderState().guiRenderState.isHudHidden
+         && !minecraft.gameRenderer.getGameRenderState().optionsRenderState.hideGui
          && !minecraft.debugEntries.isOverlayVisible()) {
-         RenderUtils.clearDepth(minecraft.gameRenderer.mainRenderTarget());
+         RenderUtils.clearDepth(minecraft.getMainRenderTarget());
          GuiProjectionUtils.beginGuiProjection();
          try {
             ClientHudRenderer.render(graphics);
@@ -275,7 +258,7 @@ public abstract class GameRendererMixin {
       DeltaTracker deltaTracker, boolean renderLevel, CallbackInfo callback
    ) {
       hud.updateChatInputHeight(
-         ClientAccess.dioMinecraft.gui.screen() instanceof ChatScreen
+         ClientAccess.dioMinecraft.screen instanceof ChatScreen
             ? 12.0F
             : 0.0F
       );

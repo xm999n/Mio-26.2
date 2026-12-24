@@ -94,7 +94,7 @@ public class FreecamModule extends Module {
       );
       resetInputEvent.reset();
       GameRenderer gameRenderer = ClientAccess.dioMinecraft.gameRenderer;
-      Camera camera = gameRenderer.mainCamera();
+      Camera camera = gameRenderer.getMainCamera();
       this.previousCameraPosition = this.cameraPosition = camera.position();
 
       float[] savedRotation = new float[2];
@@ -329,7 +329,7 @@ public class FreecamModule extends Module {
    }
 
    public double getInterpolatedYaw(float partialTick) {
-      if (ClientAccess.dioMinecraft.gui.screen() != null) {
+      if (ClientAccess.dioMinecraft.screen != null) {
          return this.cameraYaw;
       }
 
@@ -340,7 +340,7 @@ public class FreecamModule extends Module {
    }
 
    public double getInterpolatedPitch(float partialTick) {
-      if (ClientAccess.dioMinecraft.gui.screen() != null) {
+      if (ClientAccess.dioMinecraft.screen != null) {
          return this.cameraPitch;
       }
 

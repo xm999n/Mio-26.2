@@ -217,7 +217,7 @@ public class NoSlowModule extends Module {
    }
 
     public boolean isGuiMoveAllowed() {
-        if (ClientAccess.dioMinecraft.gui.screen() instanceof ClickGuiScreen) {
+        if (ClientAccess.dioMinecraft.screen instanceof ClickGuiScreen) {
             Iterator<Panel> iterator = ClientContext.getClickGui().getPanels().iterator();
             while (iterator.hasNext()) {
                 Panel panel = iterator.next();
@@ -234,18 +234,18 @@ public class NoSlowModule extends Module {
                 return false;
             }
         }
-        if (ClientAccess.dioMinecraft.gui.screen() instanceof AbstractContainerScreen containerScreen) {
+        if (ClientAccess.dioMinecraft.screen instanceof AbstractContainerScreen containerScreen) {
             if (!this.containersSetting.getValue()) {
                 return containerScreen.getMenu()
                     == ClientAccess.dioMinecraft.player.inventoryMenu;
             }
         }
-        if (ClientAccess.dioMinecraft.gui.screen() != null
-            && !(ClientAccess.dioMinecraft.gui.screen() instanceof ChatScreen)
-            && !(ClientAccess.dioMinecraft.gui.screen() instanceof SignEditScreen)
-            && !(ClientAccess.dioMinecraft.gui.screen() instanceof AnvilScreen)
-            && !(ClientAccess.dioMinecraft.gui.screen() instanceof AbstractCommandBlockEditScreen)
-            && !(ClientAccess.dioMinecraft.gui.screen() instanceof StructureBlockEditScreen)) {
+        if (ClientAccess.dioMinecraft.screen != null
+            && !(ClientAccess.dioMinecraft.screen instanceof ChatScreen)
+            && !(ClientAccess.dioMinecraft.screen instanceof SignEditScreen)
+            && !(ClientAccess.dioMinecraft.screen instanceof AnvilScreen)
+            && !(ClientAccess.dioMinecraft.screen instanceof AbstractCommandBlockEditScreen)
+            && !(ClientAccess.dioMinecraft.screen instanceof StructureBlockEditScreen)) {
             if (ChestSearchController.searchBox == null) {
                 return true;
             }
@@ -349,8 +349,8 @@ public class NoSlowModule extends Module {
       }
       LocalPlayer player = ClientAccess.dioMinecraft.player;
       if (this.isGuiMoveAllowed()
-         && !(ClientAccess.dioMinecraft.gui.screen() instanceof ClickGuiScreen)
-         && !(ClientAccess.dioMinecraft.gui.screen() instanceof HudEditorScreen)) {
+         && !(ClientAccess.dioMinecraft.screen instanceof ClickGuiScreen)
+         && !(ClientAccess.dioMinecraft.screen instanceof HudEditorScreen)) {
          if (this.isKeyPressed(GLFW.GLFW_KEY_DOWN)) {
             float pitch = Mth.lerp(event.getPartialTick(), player.xRotO, player.getXRot());
             this.pitchInterpolation.setTarget(Math.min(pitch + 8.0F, MathConstants.NINETY_DEGREES));

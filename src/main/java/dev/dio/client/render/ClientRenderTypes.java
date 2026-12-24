@@ -49,7 +49,7 @@ public final class ClientRenderTypes {
             new RenderSetup(
                pipeline, state.textures, state.useLightmap, state.useOverlay,
                state.layeringTransform, OutputTarget.MAIN_TARGET, state.textureTransform,
-               RenderSetup.OutlineProperty.NONE, false, state.sortOnUpload
+               RenderSetup.OutlineProperty.NONE, false, state.sortOnUpload, state.bufferSize
             )
          );
       }

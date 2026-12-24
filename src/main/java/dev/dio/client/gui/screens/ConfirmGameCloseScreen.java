@@ -34,7 +34,7 @@ public class ConfirmGameCloseScreen extends ConfirmScreen {
       public void accept(boolean confirmed) {
          if (!((dev.dio.mixin.GuiAccessor)ClientAccess.dioMinecraft.gui).dio$isDisconnecting()) {
             Minecraft client = ClientAccess.dioMinecraft;
-            client.gui.setScreen(null);
+            client.setScreen(null);
          }
 
          if (confirmed) {

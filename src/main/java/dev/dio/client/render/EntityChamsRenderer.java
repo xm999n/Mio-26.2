@@ -20,7 +20,7 @@ import dev.dio.client.events.ModelFeatureRendererRenderModelEvent;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.blaze3d.PrimitiveTopology;
+import com.mojang.blaze3d.vertex.VertexFormat;
 import java.awt.Color;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.Model;
@@ -44,11 +44,25 @@ import net.minecraft.world.phys.Vec3;
 
 public final class EntityChamsRenderer implements ClientAccess {
    public static final MeshBuffer fillMesh = MeshBuffer.create()
-      .setFormat(PrimitiveTopology.QUADS, DefaultVertexFormat.POSITION_COLOR);
+      .setFormat(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
    public static final MeshBuffer outlineMesh = MeshBuffer.create()
-      .setFormat(PrimitiveTopology.LINES, DefaultVertexFormat.POSITION_COLOR_NORMAL_LINE_WIDTH);
+      .setFormat(VertexFormat.Mode.LINES, DefaultVertexFormat.POSITION_COLOR_NORMAL_LINE_WIDTH);
    private static final SubmitNodeStorage submitNodes = new SubmitNodeStorage();
-   private static final FeatureRenderDispatcher featureDispatcher = ClientAccess.dioMinecraft.gameRenderer.featureRenderDispatcher();
+   private static final FeatureRenderDispatcher featureDispatcher = createFeatureDispatcher();
+
+   private static FeatureRenderDispatcher createFeatureDispatcher() {
+      var renderBuffers = ClientAccess.dioMinecraft.renderBuffers();
+      return new FeatureRenderDispatcher(
+         submitNodes,
+         ClientAccess.dioMinecraft.getModelManager(),
+         renderBuffers.bufferSource(),
+         ClientAccess.dioMinecraft.getAtlasManager(),
+         renderBuffers.outlineBufferSource(),
+         renderBuffers.crumblingBufferSource(),
+         ClientAccess.dioMinecraft.font,
+         ClientAccess.dioMinecraft.gameRenderer.getGameRenderState()
+      );
+   }
    static Color fillColor;
    static Color outlineColor;
    private static float lineWidth;
@@ -67,7 +81,7 @@ public final class EntityChamsRenderer implements ClientAccess {
     * @return true 表示已接管，调用方应取消原绘制
     */
    @SuppressWarnings({"unchecked", "rawtypes"})
-   public static boolean captureModel(ModelFeatureRenderer.Submit<?> submit) {
+   public static boolean captureModel(SubmitNodeStorage.ModelSubmit<?> submit, RenderType renderType) {
       if (!renderingEntity) {
          return false;
       }
@@ -75,7 +89,7 @@ public final class EntityChamsRenderer implements ClientAccess {
       PoseStack poseStack = new PoseStack();
       poseStack.last().set(submit.pose());
 
-      VertexConsumer buffer = ChamsBufferSource.INSTANCE.getBuffer(submit.renderType());
+      VertexConsumer buffer = ChamsBufferSource.INSTANCE.getBuffer(renderType);
       if (submit.sprite() != null) {
          buffer = submit.sprite().wrap(buffer);
       }
@@ -169,9 +183,9 @@ public final class EntityChamsRenderer implements ClientAccess {
     */
    public static void renderEntity(PoseStack poses, Entity entity) {
       renderingEntity = true;
-      CameraRenderState cameraState = ClientAccess.dioMinecraft.gameRenderer.gameRenderState().levelRenderState.cameraRenderState;
+      CameraRenderState cameraState = ClientAccess.dioMinecraft.gameRenderer.getGameRenderState().levelRenderState.cameraRenderState;
       Vec3 cameraPosition = ClientAccess.dioMinecraft.gameRenderer
-         .mainCamera()
+         .getMainCamera()
          .position();
       float partialTick = RenderUtils.getPartialTick();
       if (entity instanceof SidePlayer) {
@@ -193,7 +207,7 @@ public final class EntityChamsRenderer implements ClientAccess {
       submitPoses.translate(renderX, renderY, renderZ);
       renderer.submit(renderState, submitPoses, submitNodes, cameraState);
       submitPoses.popPose();
-      featureDispatcher.renderAllFeatures(submitNodes);
+      featureDispatcher.renderAllFeatures();
 
       renderingEntity = false;
    }

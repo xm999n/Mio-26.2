@@ -159,7 +159,7 @@ public abstract class HudWidgetModule extends Module {
    }
 
    protected boolean isInHudEditor() {
-      return ClientAccess.dioMinecraft.gui.screen() instanceof HudEditorScreen;
+      return ClientAccess.dioMinecraft.screen instanceof HudEditorScreen;
    }
 
 }

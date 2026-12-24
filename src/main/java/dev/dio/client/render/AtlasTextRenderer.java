@@ -16,7 +16,7 @@ import com.mojang.blaze3d.vertex.ByteBufferBuilder;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.blaze3d.PrimitiveTopology;
+import com.mojang.blaze3d.vertex.VertexFormat;
 import dev.dio.client.ClientContext;
 import dev.dio.client.modules.client.FontsModule;
 import dev.dio.client.settings.options.FontsStyleChoice;
@@ -140,7 +140,7 @@ public final class AtlasTextRenderer {
          poses.translate(FontRenderer.getTranslate(), FontRenderer.getShift(), 0.0F);
          poses.scale(ATLAS_SCALE, ATLAS_SCALE, 1.0F);
          if (!glyphMesh.isBuilding()) {
-            glyphMesh.begin(PrimitiveTopology.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
+            glyphMesh.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
          }
          boolean formattingCode = false;
          for (char character : text.toCharArray()) {

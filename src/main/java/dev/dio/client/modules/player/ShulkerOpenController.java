@@ -68,7 +68,7 @@ public class ShulkerOpenController extends ChestStealerController {
 
    @EventHandler
    public void openPendingShulker() {
-      Screen screen = ClientAccess.dioMinecraft.gui.screen();
+      Screen screen = ClientAccess.dioMinecraft.screen;
       if (!InventoryUtils.isEnderChestScreen(screen)) {
          LocalPlayer player = ClientAccess.dioMinecraft.player;
          ItemStack heldStack = player.getMainHandItem();

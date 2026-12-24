@@ -66,10 +66,10 @@ public final class PanicCommand extends Command {
       }
 
       Gui recentChatGui = ClientAccess.dioMinecraft.gui;
-      ChatComponent recentChat = recentChatGui.hud.getChat();
+      ChatComponent recentChat = recentChatGui.getChat();
       recentChat.getRecentChat().removeIf((Predicate<String>)message -> message.startsWith(previousPrefix));
       Gui visibleChatGui = ClientAccess.dioMinecraft.gui;
-      ((VisibleChatLinesAccess)visibleChatGui.hud.getChat()).getVisible().removeIf((Predicate<Line>)line -> {
+      ((VisibleChatLinesAccess)visibleChatGui.getChat()).getVisible().removeIf((Predicate<Line>)line -> {
          ChatLineAccess access = (ChatLineAccess)(Object)line;
          if (access.getSignature() != null) {
             MessageSignature signature = access.getSignature();
@@ -81,7 +81,7 @@ public final class PanicCommand extends Command {
          return false;
       });
       Gui remainingChatGui = ClientAccess.dioMinecraft.gui;
-      ChatComponent remainingChat = remainingChatGui.hud.getChat();
+      ChatComponent remainingChat = remainingChatGui.getChat();
       remainingChat.getRecentChat().removeIf((Predicate<String>)message -> message.startsWith(previousPrefix));
    }
 
@@ -96,12 +96,12 @@ public final class PanicCommand extends Command {
                      this.unload();
                   }
                   Minecraft currentMinecraft = ClientAccess.dioMinecraft;
-                  currentMinecraft.gui.setScreen(null);
+                  currentMinecraft.setScreen(null);
                }),
                Component.literal("Unload the client."),
                Component.literal("Continue?")
             );
-            minecraft.gui.setScreen(confirmationScreen);
+            minecraft.setScreen(confirmationScreen);
          });
          return 1;
       };

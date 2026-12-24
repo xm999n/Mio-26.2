@@ -34,7 +34,7 @@ import dev.dio.client.settings.Setting;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.PoseStack.Pose;
-import com.mojang.blaze3d.PrimitiveTopology;
+import com.mojang.blaze3d.vertex.VertexFormat;
 import java.awt.Color;
 import java.util.List;
 import java.util.Set;
@@ -267,10 +267,10 @@ public class HighlightModule extends Module {
       Boolean depthEnabled = depthSetting.getValue();
       if (depthEnabled) {
          FILL_BUFFER.begin(
-            PrimitiveTopology.QUADS, DefaultVertexFormat.POSITION_COLOR
+            VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR
          );
          OUTLINE_BUFFER.begin(
-            PrimitiveTopology.LINES, DefaultVertexFormat.POSITION_COLOR_NORMAL_LINE_WIDTH
+            VertexFormat.Mode.LINES, DefaultVertexFormat.POSITION_COLOR_NORMAL_LINE_WIDTH
          );
          PoseStack highlightPoseStack = event.getPoseStack();
          HighlightModule.BoxRenderer renderer = (poseStack, box, blockPos) -> {

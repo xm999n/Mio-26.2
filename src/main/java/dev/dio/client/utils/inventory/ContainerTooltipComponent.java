@@ -126,7 +126,7 @@ public record ContainerTooltipComponent(List<ItemStack> items)
       }
 
       Matrix3x2fStack poses = graphics.pose();
-      RenderBuffers renderBuffers = ClientAccess.dioMinecraft.gameRenderer.renderBuffers();
+      RenderBuffers renderBuffers = ClientAccess.dioMinecraft.renderBuffers();
       DioBufferSource buffers = RenderUtils.getEntityBuffers();
       poses.pushMatrix();
       poses.translate(x, y);

@@ -13,7 +13,6 @@ import dev.dio.client.render.MeshBuffer;
 
 import dev.dio.client.render.MeshDrawContext;
 
-import com.mojang.blaze3d.PrimitiveTopology;
 
 
 import dev.dio.client.ClientAccess;
@@ -112,7 +111,7 @@ public class SkyboxModule extends Module {
 
    public void drawShaderQuad() {
       VertexFormat positionFormat = DefaultVertexFormat.POSITION;
-      PrimitiveTopology quadMode = PrimitiveTopology.QUADS;
+      VertexFormat.Mode quadMode = VertexFormat.Mode.QUADS;
       BufferBuilder buffer = MeshBuffer.create().begin(quadMode, positionFormat);
 
       buffer.addVertex(-1.0F, -1.0F, 0.0F);

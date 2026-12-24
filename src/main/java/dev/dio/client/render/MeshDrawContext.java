@@ -9,15 +9,11 @@
 
 package dev.dio.client.render;
 
-import com.mojang.blaze3d.IndexType;
-import com.mojang.blaze3d.buffers.GpuBuffer;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.systems.ScissorState;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.MeshData;
 import dev.dio.client.gui.ScissorStack;
-import java.nio.ByteBuffer;
-import net.minecraft.client.renderer.rendertype.PreparedRenderType;
 import net.minecraft.client.renderer.rendertype.RenderType;
 
 public final class MeshDrawContext {
@@ -64,32 +60,11 @@ public final class MeshDrawContext {
       }
 
       try {
-         PreparedRenderType prepared = renderType.prepare();
-         GpuBuffer vertexBuffer = RenderSystem.getDevice()
-            .createBuffer(() -> "Dio mesh vertices", GpuBuffer.USAGE_VERTEX, mesh.vertexBuffer());
-         ByteBuffer indexData = mesh.indexBuffer();
-         GpuBuffer indexBuffer;
-         IndexType indexType;
-         if (indexData != null) {
-            indexBuffer = RenderSystem.getDevice()
-               .createBuffer(() -> "Dio mesh indices", GpuBuffer.USAGE_INDEX, indexData);
-            indexType = state.indexType();
-         } else {
-            RenderSystem.AutoStorageIndexBuffer sequential = RenderSystem.getSequentialBuffer(state.primitiveTopology());
-            indexBuffer = sequential.getBuffer(state.indexCount());
-            indexType = sequential.type();
-         }
-
-         prepared.drawFromBuffer(vertexBuffer, indexBuffer, indexType, 0, 0, state.indexCount());
-         if (indexData != null) {
-            indexBuffer.close();
-         }
-         vertexBuffer.close();
+         renderType.draw(mesh);
       } finally {
          if (worldDraw && scissorEnabled) {
             scissor.enable(scissorX, scissorY, scissorWidth, scissorHeight);
          }
-         mesh.close();
       }
    }
 

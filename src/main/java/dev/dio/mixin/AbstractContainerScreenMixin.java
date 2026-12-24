@@ -96,7 +96,7 @@ public class AbstractContainerScreenMixin implements ClientAccess {
          .runTickCallback();
    }
 
-   @Inject(method = "renderTooltip", at = @At("HEAD"))
+   @Inject(method = "extractTooltip", at = @At("HEAD"))
    private void dio$postContainerScreenEvent(
       GuiGraphicsExtractor graphics, int mouseX, int mouseY, CallbackInfo callback
    ) {
@@ -111,7 +111,7 @@ public class AbstractContainerScreenMixin implements ClientAccess {
       );
    }
 
-   @Inject(method = "renderContents", at = @At("HEAD"))
+   @Inject(method = "extractContents", at = @At("HEAD"))
    private void dio$captureHoveredSlotAndMouse(
       GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick, CallbackInfo callback
    ) {
@@ -162,7 +162,7 @@ public class AbstractContainerScreenMixin implements ClientAccess {
 
    @ModifyArgs(
       method = "mouseReleased",
-      at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;slotClicked(Lnet/minecraft/world/inventory/Slot;IILnet/minecraft/world/inventory/ContainerInput;)V", ordinal = 9)
+      at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;slotClicked(Lnet/minecraft/world/inventory/Slot;IILnet/minecraft/world/inventory/ContainerInput;)V", ordinal = 6)
    )
    private void dio$swapBundleReleaseButton(Args arguments) {
       Slot slot = arguments.get(0);
@@ -179,7 +179,7 @@ public class AbstractContainerScreenMixin implements ClientAccess {
    }
 
    @WrapWithCondition(
-      method = "renderTooltip",
+      method = "extractTooltip",
       at = @At(
          value = "INVOKE",
          target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;setTooltipForNextFrame(Lnet/minecraft/client/gui/Font;Ljava/util/List;Ljava/util/Optional;IILnet/minecraft/resources/Identifier;)V"
@@ -225,7 +225,7 @@ public class AbstractContainerScreenMixin implements ClientAccess {
       return false;
    }
 
-   @Inject(method = "renderSlot", at = @At("HEAD"))
+   @Inject(method = "extractSlot", at = @At("HEAD"))
    private void dio$captureSlotMapData(
       GuiGraphicsExtractor graphics, Slot slot, int mouseX, int mouseY, CallbackInfo callback
    ) {
@@ -241,7 +241,7 @@ public class AbstractContainerScreenMixin implements ClientAccess {
       }
    }
 
-   @WrapWithCondition(method = "renderSlot", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;renderItem(Lnet/minecraft/world/item/ItemStack;III)V"))
+   @WrapWithCondition(method = "extractSlot", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;item(Lnet/minecraft/world/item/ItemStack;III)V"))
    private boolean dio$shouldRenderSlotItem(
       GuiGraphicsExtractor graphics, ItemStack stack, int itemX, int itemY, int seed
    ) {
@@ -251,8 +251,8 @@ public class AbstractContainerScreenMixin implements ClientAccess {
    }
 
    @WrapWithCondition(
-      method = "renderSlot",
-      at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;renderItemDecorations(Lnet/minecraft/client/gui/Font;Lnet/minecraft/world/item/ItemStack;IILjava/lang/String;)V")
+      method = "extractSlot",
+      at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;itemDecorations(Lnet/minecraft/client/gui/Font;Lnet/minecraft/world/item/ItemStack;IILjava/lang/String;)V")
    )
    private boolean dio$renderMapOverlay(
       GuiGraphicsExtractor graphics, Font font, ItemStack stack, int itemX, int itemY, String countText, @Local(argsOnly = true) Slot slot

@@ -58,7 +58,7 @@ public final class AutoTemplateModule extends Module {
 
    @EventHandler
    private void onPlayerTick(LocalPlayerPreTickEvent event) {
-      if (this.isWorldUnavailable() || !(ClientAccess.dioMinecraft.gui.screen() instanceof SmithingScreen)) return;
+      if (this.isWorldUnavailable() || !(ClientAccess.dioMinecraft.screen instanceof SmithingScreen)) return;
       AbstractContainerMenu menu = ClientAccess.dioMinecraft.player.containerMenu;
       if (!this.actionTimer.hasElapsed((this.delaySetting.getValue()).longValue())) return;
       if (!menu.getSlot(3).getItem().isEmpty()) {

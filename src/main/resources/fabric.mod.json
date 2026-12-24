@@ -21,12 +21,12 @@
   },
   "depends": {
     "fabricloader": ">=0.20.1",
-    "minecraft": "26.2",
+    "minecraft": "26.1.2",
     "java": ">=25",
     "fabric-api": "*"
   },
   "suggests": {
-    "baritone-meteor": "26.2-SNAPSHOT",
+    "baritone-meteor": "26.1.2-SNAPSHOT",
     "viafabricplus": "4.4.9",
     "entityculling": "*",
     "sodium": "*",
